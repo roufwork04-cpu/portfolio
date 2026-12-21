@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kala Katha, a living archive for indigenous craft · Rouf Ahmed</title>
+  <meta name="description" content="Kala Katha: a community-led, AI-assisted framework that lets indigenous craft communities document, preserve and share their own craft knowledge, on the web and through WhatsApp. Case study by Rouf Ahmed.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project.css">
+  <link rel="stylesheet" href="assets/kala-katha.css">
+</head>
+<body class="pj kk nav-top one-page" style="--pj: #B14E27; --pj-ink: #693F29; --pj-soft: #F5DFCF;">
+
+  <div class="pj-progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- Top Bar -->
+  <header class="section topbar">
+    <a class="brand" href="index.html">Rouf Ahmed</a>
+    <!-- Same top nav as the home page; these link back to its sections. Work is marked as the current area. -->
+    <nav class="rt-bar rt-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="index.html#profile">Profile</a>
+      <a class="on" href="index.html#work" aria-current="page">Work</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="clock" id="clock" data-tz="Asia/Kolkata"><b>--:--</b> in India</div>
+      <a class="btn btn-dark btn-sm" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">Let’s Connect!</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="section pj-hero">
+      <div class="pj-hero-top">
+        <p class="pj-kicker"><span class="pj-dot"></span>UI/UX, AI, Craft · Academic project</p>
+        <a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a>
+      </div>
+      <h1 class="sr-only">Kala Katha, a living archive for indigenous craft communities</h1>
+
+      <figure class="pj-cover zoom kk-cover">
+        <div class="pj-cover-glow" aria-hidden="true"></div>
+        <img src="images/kala-katha/cover.jpg" width="2400" height="1350" alt="A laptop on sunlit stone steps showing the Kala Katha home page: A living archive of India’s indigenous craft">
+        <figcaption class="kk-cover-tag"><span class="kk-cover-name">Kala Katha</span><span>A living archive for indigenous craft communities</span></figcaption>
+        <span class="kk-ribbon" aria-hidden="true"></span>
+      </figure>
+
+      <dl class="pj-meta">
+        <div><dt>Role</dt><dd>Research, UX/UI, brand identity, AI prototype</dd></div>
+        <div><dt>Context</dt><dd>M.Des project, Design Space, NIFT Mumbai</dd></div>
+        <div><dt>Guide</dt><dd>Dr. Susmita Das</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Tripo3D, Supabase, Twilio, model-viewer</dd></div>
+      </dl>
+
+      <div class="pj-actions">
+        <a class="btn btn-soft" href="#whatsapp">See the WhatsApp Flow</a>
+      </div>
+    </section>
+
+    <div class="section pj-layout">
+      <!-- Section index -->
+      <div class="pj-side">
+        <a class="pj-back" href="index.html#work"><span aria-hidden="true">←</span>All Works</a>
+        <nav class="pj-nav" id="pj-nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#research">Research</a>
+          <a href="#field">Case studies</a>
+          <a href="#people">People</a>
+          <a href="#concept">The concept</a>
+          <a href="#design">Design</a>
+          <a href="#build">Build</a>
+          <a href="#testing">Testing</a>
+          <a href="#outcome">Conclusion</a>
+          <span class="pj-nav-pill" aria-hidden="true"></span>
+        </nav>
+      </div>
+
+      <div class="pj-body">
+
+        <!-- Overview -->
+        <section class="pj-sec" id="overview">
+          <h2 class="pj-h">Overview</h2>
+          <p class="pj-big">Craft is not just an object. It is knowledge, memory and identity, passed down through <em class="kk-em">hands, tools and practice</em> rather than text.</p>
+
+          <figure class="kk-remember" data-kk-reveal>
+            <img class="kk-remember-bg" src="images/kala-katha/artisan.jpg" width="800" height="450" alt="An elderly artisan weaving a basket from dry grass, seated on the floor of a thatched workshop" loading="lazy">
+            <img class="kk-remember-fan" src="images/kala-katha/fan.webp" width="192" height="261" alt="" loading="lazy">
+            <figcaption>
+              <p class="kk-remember-q">Do you remember this product?</p>
+              <button type="button" class="kk-remember-btn" aria-expanded="false">Tap to remember</button>
+              <p class="kk-remember-a">A hand-woven palm-leaf fan. Most of us grew up with one, yet few of us know who made it, how, or what the maker knew. That knowledge lives only in the maker’s hands.</p>
+            </figcaption>
+          </figure>
+
+          <h3 class="pj-h3">Craft is…</h3>
+          <div class="kk-objects" aria-hidden="true"><img src="images/kala-katha/obj-pot.webp" width="170" height="208" alt="" loading="lazy" style="--i:0"><img src="images/kala-katha/obj-basket.webp" width="204" height="197" alt="" loading="lazy" style="--i:1"><img src="images/kala-katha/obj-embroidery.webp" width="333" height="261" alt="" loading="lazy" style="--i:2"><img src="images/kala-katha/obj-wheel.webp" width="409" height="317" alt="" loading="lazy" style="--i:3"><img src="images/kala-katha/obj-idol.webp" width="181" height="289" alt="" loading="lazy" style="--i:4"><img src="images/kala-katha/obj-block.webp" width="352" height="272" alt="" loading="lazy" style="--i:5"><img src="images/kala-katha/obj-textiles.webp" width="400" height="347" alt="" loading="lazy" style="--i:6"><img src="images/kala-katha/obj-lidded.webp" width="164" height="172" alt="" loading="lazy" style="--i:7"><img src="images/kala-katha/obj-plate.webp" width="328" height="332" alt="" loading="lazy" style="--i:8"><img src="images/kala-katha/obj-bowl.webp" width="191" height="188" alt="" loading="lazy" style="--i:9"><img src="images/kala-katha/obj-bamboo.webp" width="379" height="485" alt="" loading="lazy" style="--i:10"></div>
+          <div class="pj-cards kk-four">
+            <article class="pj-card kk-stitch">
+              <span class="kk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h6a2 2 0 0 1 2 2V19a1.6 1.6 0 0 0-1.6-1.6H4zM20 5.5h-6a2 2 0 0 0-2 2V19a1.6 1.6 0 0 1 1.6-1.6H20z"/></svg></span>
+              <p class="strong">A knowledge system</p>
+              <p class="small">Encodes material science, technique and tacit decision-making.</p>
+            </article>
+            <article class="pj-card kk-stitch">
+              <span class="kk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14 10h4M14 13h3"/></svg></span>
+              <p class="strong">An identity marker</p>
+              <p class="small">Signals community, region, lineage, ritual role and worldview.</p>
+            </article>
+            <article class="pj-card kk-stitch">
+              <span class="kk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5s-1.2 5.9-3.6 8.5c-2.4-2.6-3.6-5.4-3.6-8.5S9.6 6.1 12 3.5z"/></svg></span>
+              <p class="strong">An economic lifeline</p>
+              <p class="small">Supports millions of households across rural and tribal India.</p>
+            </article>
+            <article class="pj-card kk-stitch">
+              <span class="kk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-9.2A3.8 3.8 0 0 1 12 8.6a3.8 3.8 0 0 1 7 2.2c0 5-7 9.2-7 9.2z"/><path d="M8.5 4.5 12 7l3.5-2.5"/></svg></span>
+              <p class="strong">A living archive</p>
+              <p class="small">Stores history that was never written down, only practised.</p>
+            </article>
+          </div>
+
+          <h3 class="pj-h3">The economic weight of craft</h3>
+          <div class="kk-ledger">
+            <div class="kk-ledger-row"><b>7M+</b><span>artisans in India</span></div>
+            <div class="kk-ledger-row"><b>705</b><span>Scheduled Tribes in India</span></div>
+            <div class="kk-ledger-row"><b>$4.5–5B</b><span>India’s handicraft market today, heading to about $8–8.5B by 2033</span></div>
+            <div class="kk-ledger-row"><b>$750–800B</b><span>global craft market today, heading to about $1.3T by 2032</span></div>
+          </div>
+          <p class="pj-hint small">Source: IBEF, Handicrafts industry in India.</p>
+        </section>
+
+        <!-- Problem -->
+        <section class="pj-sec" id="problem">
+          <h2 class="pj-h">Problem</h2>
+          <blockquote class="pj-quote kk-quote">Craft documentation today is institutional, top-down and run from outside. Artisans are treated as subjects, not authors, so they lose ownership and their knowledge is captured only in part.</blockquote>
+
+          <h3 class="pj-h3">Most craft is invisible</h3>
+          <p>Institutions document only a fraction of craft practice. Switch between the global and the Indian picture: the uncoloured thread is everything with no formal record at all.</p>
+          <div class="kk-weave" data-kk-weave>
+            <div class="kk-weave-bar" role="group" aria-label="Choose a picture">
+              <button type="button" aria-pressed="true" data-set="global">Global</button>
+              <button type="button" aria-pressed="false" data-set="india">India</button>
+            </div>
+            <p class="kk-weave-total" aria-live="polite"></p>
+            <div class="kk-weave-loom" aria-hidden="true"></div>
+            <ul class="kk-weave-key"></ul>
+            <script type="application/json" class="kk-weave-data">
+              {
+                "global": { "total": "Of about 370,000 craft traditions worldwide (UNESCO / World Crafts Council estimate)",
+                  "parts": [["UNESCO recognised", 3], ["GI or legally protected", 8], ["Institutionally documented", 14], ["Completely invisible", 75]] },
+                "india": { "total": "Of 7,000+ craft traditions in India. 318 have GI tags, 455 are formally classified (IBEF 2025, GoI Craft Census)",
+                  "parts": [["GI tag granted", 5], ["Documented by INTACH, NID, NIFT", 8], ["Covered by a government scheme", 10], ["No formal recognition", 77]] }
+              }
+            </script>
+          </div>
+
+          <h3 class="pj-h3">The loss is speeding up</h3>
+          <div class="pj-cards two kk-loss">
+            <article class="pj-card kk-stitch"><p class="strong">Oral knowledge is fragile</p><p class="small">Most craft knowledge exists only in practice and memory.</p></article>
+            <article class="pj-card kk-stitch"><p class="strong">Knowledge holders are ageing</p><p class="small">Many master artisans have no formal successors.</p></article>
+            <article class="pj-card kk-stitch"><p class="strong">Young people are migrating</p><p class="small">Economic pressure is pulling youth away from traditional practice.</p></article>
+            <article class="pj-card kk-stitch"><p class="strong">Knowledge disappears faster than it is recorded</p><p class="small">Digital tools have improved, but artisans still can’t easily use them.</p></article>
+          </div>
+
+          <div class="pj-split">
+            <div>
+              <p class="pj-label">Aim</p>
+              <p>Design an accessible, community-led framework that lets indigenous craft communities document, preserve and share their own knowledge, without depending on institutions or advanced technical skills.</p>
+            </div>
+            <div>
+              <p class="pj-label">Objectives</p>
+              <ol class="pj-steps">
+                <li>Understand existing documentation practices</li>
+                <li>Identify barriers in current systems</li>
+                <li>Study community needs and trust issues</li>
+                <li>Explore accessible technology</li>
+                <li>Design a participatory documentation framework</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="kk-rq">
+            <p class="pj-label">Research questions</p>
+            <ol>
+              <li><b>RQ 01</b>How can emerging technology create a low-barrier, community-run framework for craft documentation?</li>
+              <li><b>RQ 02</b>What do indigenous craft communities need from documentation that institutional approaches miss?</li>
+              <li><b>RQ 03</b>How can such a framework protect cultural authenticity and community ownership while reaching global audiences?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Research -->
+        <section class="pj-sec" id="research">
+          <h2 class="pj-h">Research</h2>
+          <p>A pragmatist approach: combine whatever methods help solve the real problem. Artisans took part as co-researchers, not subjects, and the framework was tested and refined with them.</p>
+
+          <ol class="kk-thread" aria-label="Research methods">
+            <li><span class="kk-knot" aria-hidden="true"></span><b>Literature review</b></li>
+            <li><span class="kk-knot" aria-hidden="true"></span><b>Surveys</b></li>
+            <li><span class="kk-knot" aria-hidden="true"></span><b>Interviews</b></li>
+            <li><span class="kk-knot" aria-hidden="true"></span><b>Case studies</b></li>
+            <li><span class="kk-knot" aria-hidden="true"></span><b>Prototype</b></li>
+            <li><span class="kk-knot" aria-hidden="true"></span><b>Testing</b></li>
+          </ol>
+          <div class="pj-cards three">
+            <article class="pj-card"><p class="strong">Mixed methods</p><p class="small">Quantitative and qualitative together: surveys, observation and interviews.</p></article>
+            <article class="pj-card"><p class="strong">Participatory action research</p><p class="small">Community members are co-researchers, not research subjects.</p></article>
+            <article class="pj-card"><p class="strong">Practice-led design research</p><p class="small">The framework is tested, refined and validated through making, in dialogue with the community.</p></article>
+          </div>
+
+          <div class="pj-tabs" data-tabs>
+            <div class="pj-tabbar" role="tablist">
+              <button role="tab" aria-selected="true">Literature</button>
+              <button role="tab">Theory</button>
+              <button role="tab">Existing systems</button>
+              <span class="pj-tabpill" aria-hidden="true"></span>
+            </div>
+            <div class="pj-panels">
+              <div class="pj-panel" role="tabpanel" aria-label="Literature insights">
+                <div class="pj-panel-head"><p class="pj-panel-note">Seven papers across heritage studies, design anthropology, indigenous knowledge and communication design. Four patterns came out of them.</p></div>
+                <div class="kk-lit">
+                  <div class="kk-insights">
+                    <article><p class="strong">Institutional bias</p><p class="small">Most documentation is built for institutions, not communities. Artisans rarely own or even see their documented heritage.</p></article>
+                    <article><p class="strong">Participation is critical</p><p class="small">Preservation only lasts when communities are active custodians, not passive subjects.</p></article>
+                    <article><p class="strong">Digital: promise and peril</p><p class="small">Digital tools bring scale, but risk stripping context, imposing outside categories and excluding the very people documented.</p></article>
+                    <article><p class="strong">Narrative is the medium</p><p class="small">Oral tradition, demonstration and visual storytelling carry craft knowledge. Text-and-image catalogues flatten it.</p></article>
+                  </div>
+                  <aside class="kk-papers" aria-label="The seven papers">
+                    <p class="kk-papers-h">The seven papers</p>
+                    <ol>
+                    <li>Dasmohapatra, P. (2025). Digital archives and preservation of traditional knowledge. <i>Indian Journal of Integrated Research in Law</i>.</li>
+                    <li>Dutta, U. (2019). Digital preservation of indigenous culture and narratives from the Global South. <i>Humanities</i>.</li>
+                    <li>Banda, L. O. L. (2024). Preserving cultural heritage: a community-centric approach through participatory research. <i>Heliyon</i>.</li>
+                    <li>Perera, K. (2023). Digital preservation of traditional cultural heritage in Sri Lanka. <i>ISPRS Archives</i>.</li>
+                    <li>Gontor, P. (2025). Digital preservation and documentation of indigenous knowledge in Africa. <i>Journal of African Philosophy and Indigenous Knowledge</i>.</li>
+                    <li>Digital preservation of indigenous knowledge in Kerala (2025). <i>Inspira Journal</i>.</li>
+                    <li>Digital preservation of traditional crafts (2026). <i>International Journal of Research in Cultural Studies</i>.</li>
+                  </ol>
+                  </aside>
+                </div>
+              </div>
+              <div class="pj-panel" role="tabpanel" aria-label="Theoretical foundations" hidden>
+                <div class="pj-panel-head"><p class="pj-panel-note">Six ideas that shaped the framework.</p></div>
+                <div class="kk-theory">
+                  <article><p class="strong">ICH as living practice</p><p class="small">Heritage is kept alive in context, not frozen in an archive.</p><p class="kk-cite">UNESCO (2003)</p></article>
+                  <article><p class="strong">Co-design</p><p class="small">Artisans are experts of their own experience. This project designs <b>with</b> them.</p><p class="kk-cite">Sanders &amp; Stappers (2008)</p></article>
+                  <article><p class="strong">Indigenous digital heritage</p><p class="small">Consent, data sovereignty and IP are built into the structure, not added later.</p><p class="kk-cite">Srinivasan et al. (2009)</p></article>
+                  <article><p class="strong">Decolonising methodology</p><p class="small">Research starts from community-defined protocols, not extractive sampling.</p><p class="kk-cite">Smith (2012); Chilisa (2012)</p></article>
+                  <article><p class="strong">3D and AI in heritage</p><p class="small">Photogrammetry and AI image-to-3D give accurate records, but must stay accessible.</p><p class="kk-cite">Liang et al. (2022); Chen et al. (2024)</p></article>
+                  <article><p class="strong">Universal design</p><p class="small">Easy navigation, voice input at every text field, AR that degrades gracefully.</p><p class="kk-cite">WCAG 2.1</p></article>
+                </div>
+              </div>
+              <div class="pj-panel" role="tabpanel" aria-label="Existing documentation approaches" hidden>
+                <div class="pj-panel-head"><p class="pj-panel-note">How craft is documented today, and how much of it the community can actually touch.</p></div>
+                <div class="kk-sys">
+                <div class="kk-table" role="table" aria-label="Existing documentation approaches">
+                  <div class="kk-tr kk-th" role="row"><span role="columnheader">Approach</span><span role="columnheader">Key limitation</span><span role="columnheader">Community access</span></div>
+                  <div class="kk-tr" role="row"><span role="cell"><b>Physical archives</b><small>INTACH, state museums, NID Craft Atlas</small></span><span role="cell">Far from the communities, physically and digitally</span><span role="cell"><i class="kk-acc lo">Read only</i></span></div>
+                  <div class="kk-tr" role="row"><span role="cell"><b>Photography and PDF</b><small>Government schemes, NGO projects</small></span><span role="cell">Captures how it looks, not process or context</span><span role="cell"><i class="kk-acc lo">Read only, no ownership</i></span></div>
+                  <div class="kk-tr" role="row"><span role="cell"><b>Ethnographic film</b><small>IGNCA, FTII, Doordarshan</small></span><span role="cell">Needs specialist kit, post-production and funding</span><span role="cell"><i class="kk-acc lo">Rarely get copies</i></span></div>
+                  <div class="kk-tr" role="row"><span role="cell"><b>Museum 3D scanning</b><small>Smithsonian, V&amp;A, LACMA</small></span><span role="cell">Hardware costs ₹15L+, the object must travel</span><span role="cell"><i class="kk-acc no">No</i></span></div>
+                  <div class="kk-tr" role="row"><span role="cell"><b>Research digital twins</b><small>npj Heritage Science (2024)</small></span><span role="cell">Specialist modelling and computing</span><span role="cell"><i class="kk-acc no">No</i></span></div>
+                  <div class="kk-tr" role="row"><span role="cell"><b>Mukurtu CMS</b><small>Indigenous communities, USA and Australia</small></span><span role="cell">Great for consent and IP, but needs servers and setup</span><span role="cell"><i class="kk-acc mid">Yes, with a high bar</i></span></div>
+                </div>
+                <p class="kk-note">No existing approach is mobile-first, community-initiated, AI-assisted and protective of low-literacy artisans all at once.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Platforms I audited</h3>
+          <p>Government archives, NGOs and marketplaces each do one thing well. None let the community write its own record.</p>
+          <div class="chips kk-chips"><span>IGNCA</span><span>DC Handicrafts</span><span>Crafts Council of India</span><span>INTACH</span><span>Sahapedia</span><span>Dastkari Haat Samiti</span><span>AIACA</span><span>Gaatha</span><span>Okhai</span><span>UNESCO ICH</span><span>Mukurtu CMS</span><span>PARI</span></div>
+          <div class="pj-rail" data-rail tabindex="0" aria-label="Platform audits, scroll sideways">
+            <figure class="zoom"><img src="images/kala-katha/audit-mukurtu.jpg" width="1600" height="820" alt="Annotated audit of Mukurtu CMS: academic interface, too many metadata fields, complex upload, hard for low digital literacy users" loading="lazy"><figcaption>Mukurtu CMS · academic feel, too many fields, complex upload</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/audit-pari.jpg" width="1600" height="820" alt="Annotated audit of the People’s Archive of Rural India: high reading density, publication-oriented, 15 Indian languages" loading="lazy"><figcaption>PARI · dense reading, publication first, but 15 languages</figcaption></figure>
+          </div>
+          <p class="pj-hint small">Drag or scroll sideways</p>
+
+          <div class="pj-split kk-gap">
+            <div>
+              <p class="pj-label">Research gap</p>
+              <p>No existing system is at once <mark class="pj-hl">community-initiated</mark> without institutional permission, <mark class="pj-hl">mobile-first</mark> and <mark class="pj-hl">AI-assisted</mark>.</p>
+            </div>
+            <div>
+              <p class="pj-label">Opportunity</p>
+              <p>A low-cost, accessible AI pipeline that lets artisans and communities document and preserve their own craft knowledge in immersive formats.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Case studies -->
+        <section class="pj-sec" id="field">
+          <h2 class="pj-h">Case studies</h2>
+          <p>Two crafts from opposite ends of the spectrum, to compare how knowledge is passed on, what the craft is valued for, and what threatens it.</p>
+
+          <div class="kk-versus">
+            <div class="kk-versus-end a"><span class="pj-label">Culture-led</span><b>Bodo musical instruments</b><small>Assam</small></div>
+            <div class="kk-versus-mid" aria-hidden="true"><i></i></div>
+            <div class="kk-versus-end b"><span class="pj-label">Culture + economy</span><b>Sawantwadi woodcraft</b><small>Maharashtra</small></div>
+            <dl class="kk-versus-rows">
+              <div><dt>Knowledge</dt><dd class="a">Oral</dd><dd class="b">Structured, within families</dd></div>
+              <div><dt>Value</dt><dd class="a">Ritual</dd><dd class="b">Commercial</dd></div>
+              <div><dt>Threat</dt><dd class="a">Cultural loss</dd><dd class="b">Economic pressure</dd></div>
+            </dl>
+          </div>
+
+          <div class="pj-tabs kk-cases" data-tabs>
+            <div class="pj-tabbar" role="tablist">
+              <button role="tab" aria-selected="true">01 · Bodo instruments</button>
+              <button role="tab">02 · Sawantwadi woodcraft</button>
+              <span class="pj-tabpill" aria-hidden="true"></span>
+            </div>
+            <div class="pj-panels">
+              <div class="pj-panel kk-case bodo" role="tabpanel" aria-label="Case study 1: Bodo musical instruments">
+                <div class="kk-case-head">
+                  <div>
+                    <p class="kk-case-no">Case study 01 · Kokrajhar, Assam</p>
+                    <p class="kk-case-t">Who are the Bodos?</p>
+                    <p class="small">One of the largest indigenous ethnolinguistic groups of Northeast India, living mostly in the Bodoland Territorial Region of Assam. Tibeto-Burman speakers, recognised as a Scheduled Tribe. Their instruments live inside rituals, festivals and oral tradition, with little market around them.</p>
+                  </div>
+                  <img class="kk-case-map" src="images/kala-katha/map-assam.webp" width="523" height="356" alt="Map of Assam with the Bodoland region highlighted" loading="lazy">
+                </div>
+                <p class="pj-label">Traditional instruments · tap one</p>
+                <div class="kk-shelf" data-kk-shelf>
+                  <button type="button" aria-pressed="true" data-name="Serja" data-note="Four-string fiddle, carved from jackfruit wood."><img src="images/kala-katha/inst-serja.webp" width="278" height="129" alt="" loading="lazy"><span>Serja</span></button>
+                  <button type="button" aria-pressed="false" data-name="Kham" data-note="Long drum of jackfruit wood and leather."><img src="images/kala-katha/inst-kham.webp" width="264" height="127" alt="" loading="lazy"><span>Kham</span></button>
+                  <button type="button" aria-pressed="false" data-name="Sifung" data-note="Bamboo flute with five holes plus one."><img src="images/kala-katha/inst-sifung.webp" width="320" height="190" alt="" loading="lazy"><span>Sifung</span></button>
+                  <button type="button" aria-pressed="false" data-name="Gongona" data-note="Bamboo jaw harp, a women’s tradition."><img src="images/kala-katha/inst-gongona.webp" width="128" height="304" alt="" loading="lazy"><span>Gongona</span></button>
+                  <button type="button" aria-pressed="false" data-name="Jotha" data-note="A pair of struck metal basins."><img src="images/kala-katha/inst-jotha.webp" width="259" height="177" alt="" loading="lazy"><span>Jotha</span></button>
+                  <button type="button" aria-pressed="false" data-name="Thorkha" data-note="Split-bamboo clapper."><img src="images/kala-katha/inst-thorkha.webp" width="136" height="299" alt="" loading="lazy"><span>Thorkha</span></button>
+                  <p class="kk-shelf-card" aria-live="polite"><b></b><span></span></p>
+                </div>
+                <p class="kk-cite">Hornbostel–Sachs classification. Sharma (2018), Ethnomusicology Forum India; GI Registry, GoI (2024).</p>
+              </div>
+              <div class="pj-panel kk-case saw" role="tabpanel" aria-label="Case study 2: Sawantwadi woodcraft" hidden>
+                <div class="kk-case-head">
+                  <div>
+                    <p class="kk-case-no">Case study 02 · Sindhudurg, Maharashtra</p>
+                    <p class="kk-case-t">Who makes Sawantwadi woodcraft?</p>
+                    <p class="small">Mostly the Chitari artisan community of Sawantwadi, known for woodcraft, lacquerware and Ganjifa painting. Skills pass down through families. The work is personal and skill-heavy, and it is tied into markets and tourism.</p>
+                  </div>
+                  <img class="kk-case-map" src="images/kala-katha/map-sawantwadi.jpg" width="800" height="461" alt="Map of India and Maharashtra pointing to Sindhudurg district and Sawantwadi town" loading="lazy">
+                </div>
+                <p class="pj-label">Craft categories · tap one</p>
+                <div class="kk-shelf" data-kk-shelf>
+                  <button type="button" aria-pressed="true" data-name="Lacquered toys" data-note="Spinning toys, animals and dolls, brightly coloured with a polished finish."><img src="images/kala-katha/saw-cart.webp" width="317" height="239" alt="" loading="lazy"><span>Lacquered toys</span></button>
+                  <button type="button" aria-pressed="false" data-name="Custom craft objects" data-note="Souvenirs and small handcrafted goods."><img src="images/kala-katha/saw-dolls.webp" width="328" height="280" alt="" loading="lazy"><span>Custom objects</span></button>
+                  <button type="button" aria-pressed="false" data-name="Decorative objects" data-note="Wooden fruits and everyday items with ornamental detail."><img src="images/kala-katha/saw-fruits.webp" width="234" height="370" alt="" loading="lazy"><span>Decorative objects</span></button>
+                  <button type="button" aria-pressed="false" data-name="Ganjifa art" data-note="Hand-painted playing cards, and their motifs painted onto objects."><img src="images/kala-katha/saw-ganjifa.webp" width="254" height="281" alt="" loading="lazy"><span>Ganjifa art</span></button>
+                  <p class="kk-shelf-card" aria-live="polite"><b></b><span></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kk-field" aria-label="Field visit photos of Bodo instrument makers">
+            <figure class="zoom"><img src="images/kala-katha/bodo-2.jpg" width="480" height="411" alt="A young Bodo maker holding a half-finished kham drum" loading="lazy"><figcaption>Making a kham drum</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/bodo-3.jpg" width="282" height="320" alt="A young maker holding a finished serja fiddle and bow" loading="lazy"><figcaption>A finished serja</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/bodo-4.jpg" width="548" height="306" alt="Hollowing out a log with a chisel among wood shavings" loading="lazy"><figcaption>Hollowing the drum body</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/bodo-1.jpg" width="400" height="255" alt="An artisan lacing a drum with leather straps" loading="lazy"><figcaption>Lacing the drum skin</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/bodo-5.jpg" width="239" height="299" alt="A carved serja body lying in wood shavings" loading="lazy"><figcaption>A serja body taking shape</figcaption></figure>
+          </div>
+          <p class="pj-hint small">Field visit, Bodoland. Tap a photo to enlarge it.</p>
+        </section>
+
+        <!-- People -->
+        <section class="pj-sec" id="people">
+          <h2 class="pj-h">People</h2>
+          <p>A survey of artisans and audiences, and four interviews: a master craftsman, a young artisan, a researcher and an XR designer.</p>
+
+          <div class="pj-stats">
+            <div class="stat"><b data-count="88">88%</b><span class="small">of craft knowledge passes on orally</span></div>
+            <div class="stat"><b data-count="7.1">7.1%</b><span class="small">of artisans have heard of technology like AI</span></div>
+            <div class="stat"><b data-count="64.3">64.3%</b><span class="small">are willing, but only if their identity is preserved too</span></div>
+            <div class="stat"><b data-count="76.5">76.5%</b><span class="small">of audiences value cultural learning</span></div>
+          </div>
+
+          <div class="kk-voices">
+            <blockquote><p class="strong">Tacit, sensory, irreplaceable</p><p>Multi-layer lacquer translucency exists only in one master’s hands. There is no record anywhere.</p><cite>Govind Ji, 68 · 4th generation</cite></blockquote>
+            <blockquote><p class="strong">Conditional trust</p><p>Open to documentation only if it proves ownership and protects designs from copying.</p><cite>Master craftsman, field interview</cite></blockquote>
+            <blockquote><p class="strong">The bridge generation</p><p>Young artisans already use Instagram and YouTube, and are willing to lead structured, chapter-based documentation.</p><cite>Priya Mushahary, 26</cite></blockquote>
+            <blockquote><p class="strong">Disruption is the barrier</p><p>Adoption fails when documenting takes extra time or feels separate from making.</p><cite>Field analysis</cite></blockquote>
+          </div>
+
+          <h3 class="pj-h3">Who it’s for</h3>
+          <div class="kk-people">
+            <div class="pj-panel-head">
+              <p class="pj-panel-note">Four archetypes, two from each craft: the elder who holds the knowledge, and the young person who can carry it online.</p>
+              <div class="pj-stack-nav">
+                <button type="button" class="pj-round" data-stack-prev aria-label="Previous person"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="pj-stack-count" aria-live="polite"><b>1</b> / 4</span>
+                <button type="button" class="pj-round" data-stack-next aria-label="Next person"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <div class="pj-stack" data-stack tabindex="0" aria-label="Archetypes, use the arrow keys to switch">
+              <article class="kk-arch" data-stack-item aria-label="Biren Bodo">
+                <img src="images/kala-katha/p-biren.jpg" width="240" height="218" alt="" loading="lazy">
+                <div class="kk-arch-body">
+                  <p class="kk-arch-craft">Bodo instruments · elder</p>
+                  <p class="kk-arch-name">Biren Bodo</p>
+                  <p class="kk-arch-role">Traditional instrument maker · Kokrajhar, Assam</p>
+                  <p class="pj-persona-h">What he feels</p>
+                  <ul class="pj-list"><li>Knowledge transfer is oral and fragile</li><li>Most expertise remains undocumented</li><li>Younger generations are moving away from craft</li><li>Local language support is essential</li><li>Technology adoption is very limited</li></ul>
+                  <blockquote class="kk-arch-q">“If we don’t preserve this now, it may disappear with us.”</blockquote>
+                </div>
+              </article>
+              <article class="kk-arch" data-stack-item aria-label="Priya Mushahary" hidden>
+                <img src="images/kala-katha/p-priya.jpg" width="192" height="240" alt="" loading="lazy">
+                <div class="kk-arch-body">
+                  <p class="kk-arch-craft">Bodo instruments · young</p>
+                  <p class="kk-arch-name">Priya Mushahary</p>
+                  <p class="kk-arch-role">Graduate student · Kokrajhar, Assam</p>
+                  <p class="pj-persona-h">What she feels</p>
+                  <ul class="pj-list"><li>Youth want culture in digital formats</li><li>Social media is a major documentation space</li><li>Existing archives feel inaccessible</li><li>Authenticity of information is uncertain</li><li>Community participation is important</li></ul>
+                  <blockquote class="kk-arch-q">“I want culture to be accessible and shareable online.”</blockquote>
+                </div>
+              </article>
+              <article class="kk-arch" data-stack-item aria-label="Govind Chitari" hidden>
+                <img src="images/kala-katha/p-govind.jpg" width="192" height="240" alt="" loading="lazy">
+                <div class="kk-arch-body">
+                  <p class="kk-arch-craft">Sawantwadi woodcraft · elder</p>
+                  <p class="kk-arch-name">Govind Chitari</p>
+                  <p class="kk-arch-role">Senior master artisan · Sawantwadi, Maharashtra</p>
+                  <p class="pj-persona-h">What he feels</p>
+                  <ul class="pj-list"><li>Documentation tools must stay simple</li><li>Artisans fear misuse of their work</li><li>Long processes discourage participation</li><li>Trust matters more than features</li><li>Craftspeople value recognition and legacy</li></ul>
+                  <blockquote class="kk-arch-q">“My craft has value, but documenting it feels difficult.”</blockquote>
+                </div>
+              </article>
+              <article class="kk-arch" data-stack-item aria-label="Rohan Chitari" hidden>
+                <img src="images/kala-katha/p-rohan.jpg" width="240" height="216" alt="" loading="lazy">
+                <div class="kk-arch-body">
+                  <p class="kk-arch-craft">Sawantwadi woodcraft · young</p>
+                  <p class="kk-arch-name">Rohan Chitari</p>
+                  <p class="kk-arch-role">Young graduate and craft seller · Sawantwadi, Maharashtra</p>
+                  <p class="pj-persona-h">What he feels</p>
+                  <ul class="pj-list"><li>Digital storytelling increases product value</li><li>Content creation takes too much effort</li><li>Online selling needs better visibility tools</li><li>Crafts need a stronger brand identity</li><li>Young makers bridge tradition and technology</li></ul>
+                  <blockquote class="kk-arch-q">“Good storytelling may help crafts survive online.”</blockquote>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Concept -->
+        <section class="pj-sec" id="concept">
+          <h2 class="pj-h">The concept</h2>
+          <div class="kk-name" data-kk-name>
+            <p class="kk-name-word"><button type="button" data-part="kala" aria-pressed="false">Kala</button> <button type="button" data-part="katha" aria-pressed="false">Katha</button></p>
+            <div class="kk-name-defs">
+              <p data-part="kala"><b lang="hi">कला</b><span>Art, craft, skill, creative practice</span></p>
+              <p data-part="katha"><b lang="hi">कथा</b><span>Story, narrative, oral tradition</span></p>
+            </div>
+            <p class="kk-name-line">“A living archive for indigenous craft communities.”</p>
+          </div>
+
+          <h3 class="pj-h3">Core framework</h3>
+          <p>The artisan talks, types and takes photos. AI does the structuring. The community keeps the archive.</p>
+          <ol class="kk-frame">
+            <li class="kk-frame-step in"><span class="kk-frame-tag">Input</span><b>Guided voice, text and photos</b><small>In the artisan’s own words and language</small></li>
+            <li class="kk-frame-step ai"><span class="kk-frame-tag">AI processing</span><b>Metadata and a structured record</b><small>Story, materials, technique and a 3D model</small></li>
+            <li class="kk-frame-step out"><span class="kk-frame-tag">Output</span><b>A community-owned digital archive</b><small>Credited to the maker, shared on their terms</small></li>
+          </ol>
+        </section>
+
+        <!-- Design -->
+        <section class="pj-sec" id="design">
+          <h2 class="pj-h">Design</h2>
+          <p>Eight steps from landing on the site to a craft published in the gallery. Hover or tap a step.</p>
+
+          <div class="pj-build kk-steps8" data-build>
+            <div class="pj-build-line" aria-hidden="true"><i></i><span class="pj-build-spark"></span></div>
+            <ol class="pj-build-track">
+            <li class="pj-build-step" data-phase="Discover">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>
+                <span class="pj-build-num">01</span>
+                <b class="pj-build-name">Landing page</b>
+                <span class="pj-build-tool">Home</span>
+              </button>
+              <p class="pj-build-note">Lands on the home page and sees what the archive is for.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Discover">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+                <span class="pj-build-num">02</span>
+                <b class="pj-build-name">Explore crafts</b>
+                <span class="pj-build-tool">Archive</span>
+              </button>
+              <p class="pj-build-note">Browses crafts already documented by other makers.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Document">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5"/></svg></span>
+                <span class="pj-build-num">03</span>
+                <b class="pj-build-name">Log in to document</b>
+                <span class="pj-build-tool">Phone + OTP</span>
+              </button>
+              <p class="pj-build-note">Signs in with a phone number and OTP to start documenting a craft.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Document">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17.5h-.5a4 4 0 0 1-.6-8 6 6 0 0 1 11.6 1.3 3.4 3.4 0 0 1-.5 6.7H17"/><path d="M12 20v-8M9 14.5l3-3 3 3"/></svg></span>
+                <span class="pj-build-num">04</span>
+                <b class="pj-build-name">Guided photo upload</b>
+                <span class="pj-build-tool">Front, back, top, bottom</span>
+              </button>
+              <p class="pj-build-note">Uploads photos of the craft, with simple tips for taking a good one.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Document">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></span>
+                <span class="pj-build-num">05</span>
+                <b class="pj-build-name">Tell the story</b>
+                <span class="pj-build-tool">Voice or text</span>
+              </button>
+              <p class="pj-build-note">Tells the craft’s story by typing, speaking, or answering guided questions.</p>
+            </li>
+            <li class="pj-build-step" data-phase="AI">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7.3-4.5 3.4 1.6 5.5L12 15l-4.6 3.2L9 12.7 4.5 9.3 10.2 9z"/></svg></span>
+                <span class="pj-build-num">06</span>
+                <b class="pj-build-name">AI processing</b>
+                <span class="pj-build-tool">Structure + 3D</span>
+              </button>
+              <p class="pj-build-note">AI structures the details and builds a 3D model from the photos.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Publish">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.5 15.5 15.8 5.2l3 3L8.5 18.5l-4 1zM13.8 7.2l3 3"/></svg></span>
+                <span class="pj-build-num">07</span>
+                <b class="pj-build-name">Review and edit</b>
+                <span class="pj-build-tool">You’re the author</span>
+              </button>
+              <p class="pj-build-note">Checks everything and fixes what doesn’t look right.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Publish">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4 3.5"/></svg></span>
+                <span class="pj-build-num">08</span>
+                <b class="pj-build-name">Gallery publication</b>
+                <span class="pj-build-tool">Public archive</span>
+              </button>
+              <p class="pj-build-note">The craft goes live in the archive, credited to its maker.</p>
+            </li>
+            </ol>
+            <div class="pj-build-phases" aria-hidden="true"><span data-phase="Discover">Discover</span><span data-phase="Document">Document</span><span data-phase="AI">AI</span><span data-phase="Publish">Publish</span></div>
+            <div class="pj-build-detail" aria-live="polite">
+              <p class="pj-build-dnum">01</p>
+              <div><p class="pj-build-dhead"><b></b><span class="pj-build-dtool"></span></p><p class="pj-build-dtext"></p></div>
+            </div>
+            <p class="pj-dt-hint">Hover or tap a step to see it.</p>
+          </div>
+
+          <h3 class="pj-h3">Information architecture</h3>
+          <figure class="pj-uf kk-ia" data-uf>
+            <div class="pj-uf-tree">
+              <span class="pj-uf-node root">Home</span>
+              <ol class="pj-uf-branches">
+              <li class="pj-uf-branch kk-b1"><span class="pj-uf-node head">Log in / Sign up</span>
+                <ol><li><span class="pj-uf-node">Log in or register</span>
+                  <ol><li><span class="pj-uf-node">OTP verification</span></li></ol>
+                </li></ol>
+              </li>
+              <li class="pj-uf-branch kk-b2"><span class="pj-uf-node head">Explore the archive</span>
+                <ol><li><span class="pj-uf-node">Search and filters</span>
+                  <ol><li><span class="pj-uf-node">Craft list</span>
+                    <ol><li><span class="pj-uf-node">Craft details</span></li></ol>
+                  </li></ol>
+                </li></ol>
+              </li>
+              <li class="pj-uf-branch kk-b3"><span class="pj-uf-node head">Document a craft</span>
+                <ol><li><span class="pj-uf-node">Media upload</span>
+                  <ol><li><span class="pj-uf-node">Basic info</span>
+                    <ol><li><span class="pj-uf-node">Story input</span>
+                      <ol><li><span class="pj-uf-node">Craft details</span>
+                        <ol><li><span class="pj-uf-node">Review and publish</span></li></ol>
+                      </li></ol>
+                    </li></ol>
+                  </li></ol>
+                </li></ol>
+              </li>
+              <li class="pj-uf-branch kk-b4"><span class="pj-uf-node head">My Studio</span>
+                <ol>
+                  <li><span class="pj-uf-node">My crafts</span>
+                    <ol><li><span class="pj-uf-node">Drafts and published</span></li></ol>
+                  </li>
+                  <li><span class="pj-uf-node">Owner view</span>
+                    <ol><li><span class="pj-uf-node">Edit or delete</span></li></ol>
+                  </li>
+                  <li><span class="pj-uf-node">Profile</span></li>
+                </ol>
+              </li>
+              </ol>
+            </div>
+            <figcaption>Four doors off the home page. Hover or tap a box to follow its path.</figcaption>
+          </figure>
+
+          <h3 class="pj-h3">Name and identity</h3>
+          <p>The identity borrows from the craft itself: earthy pigments, a soft serif with a hand-cut feel, and motifs from Indian folk art.</p>
+          <div class="kk-id" data-kk-id>
+            <div class="kk-id-stage" style="--bg: #EFCC73; --fg: #2A1C13">
+              <span class="kk-id-motif" aria-hidden="true"></span>
+              <p class="kk-id-word">Kala Katha</p>
+              <p class="kk-id-now" aria-live="polite">Dark Espresso on Warm Mustard</p>
+            </div>
+            <div class="kk-id-pal" role="group" aria-label="Brand colours. Press one to show the wordmark on it and copy its code">
+              <button type="button" class="on" data-hex="#EFCC73" data-fg="#2A1C13" data-name="Warm Mustard" style="--c: #EFCC73; --t: #2A1C13"><span class="n">Warm Mustard</span><span class="h">#EFCC73</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#B14E27" data-fg="#F8F2E6" data-name="Burnt Sienna" style="--c: #B14E27; --t: #F8F2E6"><span class="n">Burnt Sienna</span><span class="h">#B14E27</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#2A1C13" data-fg="#F8F2E6" data-name="Dark Espresso" style="--c: #2A1C13; --t: #F8F2E6"><span class="n">Dark Espresso</span><span class="h">#2A1C13</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#693F29" data-fg="#EFCC73" data-name="Cocoa Brown" style="--c: #693F29; --t: #F8F2E6"><span class="n">Cocoa Brown</span><span class="h">#693F29</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#F5D5C0" data-fg="#693F29" data-name="Peach Blush" style="--c: #F5D5C0; --t: #2A1C13"><span class="n">Peach Blush</span><span class="h">#F5D5C0</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#E5E6D4" data-fg="#693F29" data-name="Pale Olive" style="--c: #E5E6D4; --t: #2A1C13"><span class="n">Pale Olive</span><span class="h">#E5E6D4</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#F8F2E6" data-fg="#B14E27" data-name="Off-white Cream" style="--c: #F8F2E6; --t: #2A1C13"><span class="n">Off-white Cream</span><span class="h">#F8F2E6</span><span class="tag" aria-hidden="true">Copy</span></button>
+            </div>
+            <div class="kk-id-type">
+              <div class="kk-type fr"><span class="kk-type-aa">Aa</span><p><b>Fraunces</b><small>Hero headings</small></p></div>
+              <div class="kk-type cg"><span class="kk-type-aa">Aa</span><p><b>Cormorant Garamond</b><small>Titles and sub-headings</small></p></div>
+              <div class="kk-type in"><span class="kk-type-aa">Aa</span><p><b>Inter</b><small>Body text</small></p></div>
+            </div>
+            <div class="kk-id-motifs" aria-label="Decorative elements">
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 8c8 2 13 9 12 17-1 9-9 15-18 14-7-1-12-7-11-14 1-6 6-10 12-9 5 1 8 5 7 10-1 3-4 5-7 4-2-1-3-3-2-5"/></svg><figcaption><b>Paisley</b>Brand mark, hero, buttons</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/></svg><figcaption><b>Sun</b>Empty and loading states</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="3"/><path d="M24 21c-4-6-4-11 0-14 4 3 4 8 0 14zM24 27c4 6 4 11 0 14-4-3-4-8 0-14zM21 24c-6 4-11 4-14 0 3-4 8-4 14 0zM27 24c6-4 11-4 14 0-3 4-8 4-14 0z"/><circle cx="12" cy="12" r="1.2"/><circle cx="36" cy="12" r="1.2"/><circle cx="12" cy="36" r="1.2"/><circle cx="36" cy="36" r="1.2"/></svg><figcaption><b>Kolam</b>Page backgrounds</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 20 10 38 10c0 18-10 28-28 28zM10 38l18-18"/></svg><figcaption><b>Leaf</b>Photo tips, nature accents</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26c4-4 6-4 10 0s6 4 10 0 6-4 10 0 6 4 10 0"/></svg><figcaption><b>Divider</b>Section breaks</figcaption></figure>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Wireframes</h3>
+          <div class="kk-wires" aria-label="Mid-fidelity wireframes">
+            <figure class="zoom kk-wire kk-wire-home"><img src="images/kala-katha/wire-home.jpg" width="509" height="800" alt="Mid-fidelity wireframe of the home page" loading="lazy"><figcaption><b>01</b>Home</figcaption></figure>
+            <figure class="zoom kk-wire kk-wire-craft"><img src="images/kala-katha/wire-craft.jpg" width="720" height="509" alt="Mid-fidelity wireframe of the craft view page" loading="lazy"><figcaption><b>02</b>Craft view</figcaption></figure>
+            <figure class="zoom kk-wire kk-wire-upload"><img src="images/kala-katha/wire-upload.jpg" width="720" height="541" alt="Mid-fidelity wireframe of the add craft photo step" loading="lazy"><figcaption><b>03</b>Add craft photos</figcaption></figure>
+            <figure class="zoom kk-wire kk-wire-login"><img src="images/kala-katha/wire-login.jpg" width="720" height="568" alt="Mid-fidelity wireframe of log in and sign up" loading="lazy"><figcaption><b>04</b>Log in / Sign up</figcaption></figure>
+            <figure class="zoom kk-wire kk-wire-studio"><img src="images/kala-katha/wire-studio.jpg" width="694" height="720" alt="Mid-fidelity wireframe of My Studio" loading="lazy"><figcaption><b>05</b>My Studio</figcaption></figure>
+          </div>
+          <p class="pj-hint small">Tap any screen to see it larger</p>
+
+          <h3 class="pj-h3">Final UI</h3>
+          <figure class="kk-page" data-kk-page>
+            <div class="kk-page-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kala Katha · Home</span></div>
+            <div class="kk-page-view" tabindex="0" aria-label="Kala Katha home page, drag or scroll to move through it">
+              <img src="images/kala-katha/ui-home.jpg" width="1920" height="3015" alt="Final home page, full length: A living archive of India’s indigenous craft, crafts from the archive, how it works and the call to add your story" loading="lazy" draggable="false">
+            </div>
+            <div class="kk-page-track" aria-hidden="true"><i></i></div>
+            <span class="kk-page-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg>Drag to explore</span>
+            <figcaption>Home page, full length · drag up and down, or scroll inside it</figcaption>
+          </figure>
+          <div class="pj-rail kk-screens" data-rail tabindex="0" aria-label="Final UI screens, scroll sideways">
+            <figure class="zoom"><img src="images/kala-katha/ui-photos.jpg" width="720" height="541" alt="Craft upload, step 1: front, back, top and bottom photo slots with tips" loading="lazy"><figcaption>Upload photos of the craft</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/ui-story.jpg" width="720" height="608" alt="Craft upload: Tell its story, by typing, speaking or guided questions" loading="lazy"><figcaption>Tell its story</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/ui-review.jpg" width="640" height="588" alt="Review step: Look it over, with editable title, materials, technique and description" loading="lazy"><figcaption>Review and edit</figcaption></figure>
+            <figure class="zoom"><img src="images/kala-katha/ui-craft.jpg" width="720" height="509" alt="Craft details page for Laughing Buddha Madhubani, with story, materials and technique" loading="lazy"><figcaption>Craft details page</figcaption></figure>
+          </div>
+          <p class="pj-hint small">Drag or scroll sideways</p>
+        </section>
+
+        <!-- Build -->
+        <section class="pj-sec" id="build">
+          <h2 class="pj-h">Build</h2>
+          <p>Artisans document from WhatsApp, and the craft lands on the website. Twilio carries every message, photo and voice note across.</p>
+
+          <div class="kk-bridge" data-kk-bridge aria-label="WhatsApp connects to the website through Twilio">
+            <button type="button" class="kk-bridge-end wa" aria-pressed="false">
+              <span class="kk-bridge-ic"><svg class="kk-wa-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
+              <b>WhatsApp</b>
+              <small>The artisan says “Hi”, sends photos and voice notes</small>
+            </button>
+            <div class="kk-bridge-wire" aria-hidden="true">
+              <span class="kk-bridge-via"><i></i>Twilio</span>
+              <span class="kk-bridge-line"><i class="kk-pk p1"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15v9h-8l-4 3v-3h-3z"/></svg></i><i class="kk-pk p2"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 16.5 5-4 4 3 2.5-2 3.5 3"/></svg></i><i class="kk-pk p3"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></i></span>
+            </div>
+            <button type="button" class="kk-bridge-end web" aria-pressed="false">
+              <span class="kk-bridge-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 9h18"/><circle cx="6" cy="6.8" r=".6"/><circle cx="8.2" cy="6.8" r=".6"/><path d="M7 13h6M7 16h4"/></svg></span>
+              <b>Website</b>
+              <small>The craft is published in the Kala Katha archive</small>
+            </button>
+          </div>
+
+          <h3 class="pj-h3" id="whatsapp">Documenting through WhatsApp</h3>
+          <p>A website still asks artisans to learn something new. WhatsApp doesn’t. A Twilio chatbot walks them through the same documentation in a chat they already use every day.</p>
+          <div class="kk-why">
+            <span>Zero learning curve, already in daily use</span>
+            <span>Fits how knowledge is shared: voice and visuals</span>
+            <span>Works across literacy and language barriers</span>
+            <span>Low-tech, high-reach infrastructure</span>
+          </div>
+
+          <ol class="kk-wa-steps" aria-label="Step by step documentation through WhatsApp">
+            <li><b>1</b><span><strong>Say “Hi”</strong>The chatbot wakes up and offers a menu</span></li>
+            <li><b>2</b><span><strong>Start a new documentation</strong>Type or record the craft’s name</span></li>
+            <li><b>3</b><span><strong>Send photos</strong>As the bot asks: front, back, details</span></li>
+            <li><b>4</b><span><strong>Add the details</strong>Materials and process, by typing or voice note</span></li>
+            <li><b>5</b><span><strong>It’s documented</strong>After a few minutes the craft is in the archive</span></li>
+          </ol>
+
+          <div class="kk-wa" data-kk-wa>
+            <div class="kk-wa-phone">
+              <div class="kk-wa-screen">
+                <div class="kk-wa-status" aria-hidden="true"><span class="kk-wa-clock">11:30</span><span class="kk-wa-sig"><i></i><i></i><i></i><i></i></span></div>
+                <header class="kk-wa-top">
+                  <span class="kk-wa-back" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+                  <span class="kk-wa-av" aria-hidden="true">KK</span>
+                  <span class="kk-wa-who"><b>Kala Katha</b><small class="kk-wa-state">online</small></span>
+                  <span class="kk-wa-tools" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 5-3v8l-5-3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 4.7 4.7L15 12l4 1.5v3A2 2 0 0 1 17 18.5 14.5 14.5 0 0 1 4.5 6 2 2 0 0 1 6.5 4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18.5" r="1"/></svg></span>
+                </header>
+                <div class="kk-wa-chat" role="log" aria-live="polite" aria-label="Chat with the Kala Katha bot">
+                  <p class="kk-wa-sys">🔒 Messages are end-to-end encrypted. Kala Katha may use AI to respond.</p>
+                  <p class="kk-wa-day">Today</p>
+                </div>
+                <div class="kk-wa-quick" aria-label="Suggested replies"></div>
+                <form class="kk-wa-compose" autocomplete="off">
+                  <label class="kk-wa-field">
+                    <span class="sr-only">Message</span>
+                    <input type="text" class="kk-wa-input" placeholder="Message" maxlength="80" enterkeyhint="send">
+                    <button type="button" class="kk-wa-attach" aria-label="Attach photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 7.5 9 15a2.1 2.1 0 0 0 3 3l7.5-7.5a4.2 4.2 0 0 0-6-6L6 12a6.4 6.4 0 0 0 9 9l5.5-5.5"/></svg></button>
+                    <button type="button" class="kk-wa-cam" aria-label="Take photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+                  </label>
+                  <button type="submit" class="kk-wa-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mic" d="M12 3.5a2.6 2.6 0 0 0-2.6 2.6v5.4a2.6 2.6 0 0 0 5.2 0V6.1A2.6 2.6 0 0 0 12 3.5zM6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3"/><path class="arrow" d="M4 12 20 4l-4 16-4-6.5z"/></svg></button>
+                </form>
+              </div>
+            </div>
+            <aside class="kk-wa-side">
+              <p class="pj-label">Try it yourself</p>
+              <p class="kk-wa-tip" aria-live="polite">Send “Hi” to wake the bot up. Tap the suggestions under the chat, or type your own answers.</p>
+              <p class="kk-wa-behind"><b>Behind the scenes</b><span class="kk-wa-behind-t">Twilio receives the message and passes it to the Kala Katha website, which decides what the bot says next.</span></p>
+              <button type="button" class="btn btn-soft btn-sm kk-wa-reset">Start over</button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Testing -->
+        <section class="pj-sec" id="testing">
+          <h2 class="pj-h">Testing</h2>
+          <p>I tested the prototype with artisans in their own workshops, documenting real pieces on their own phones.</p>
+          <div class="kk-trio">
+            <figure class="pj-fig zoom"><img src="images/kala-katha/test-1.jpg" width="400" height="300" alt="An artisan photographing a painted figurine on his phone at a workbench" loading="lazy"></figure>
+            <figure class="pj-fig zoom"><img src="images/kala-katha/test-2.jpg" width="400" height="320" alt="Hands photographing a serja fiddle on a woven mat" loading="lazy"></figure>
+            <figure class="pj-fig zoom"><img src="images/kala-katha/test-3.jpg" width="420" height="560" alt="A phone showing the Kala Katha WhatsApp chat with an instrument photo" loading="lazy"></figure>
+          </div>
+          <div class="pj-cards two">
+            <article class="pj-card kk-stitch"><p class="strong">WhatsApp felt familiar</p><p class="small">Participants found chatting easier than a website-only workflow.</p></article>
+            <article class="pj-card kk-stitch"><p class="strong">Voice beat typing</p><p class="small">Voice notes and photos removed the hardest part, long-form typing, and more people took part.</p></article>
+            <article class="pj-card kk-stitch"><p class="strong">Ownership builds trust</p><p class="small">People contributed more when the system clearly said the community owns and controls the knowledge.</p></article>
+            <article class="pj-card kk-stitch"><p class="strong">Young makers took to it</p><p class="small">Younger participants adapted fast and wanted it for visibility and storytelling.</p></article>
+          </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="pj-sec" id="outcome">
+          <h2 class="pj-h">Conclusion</h2>
+          <p class="pj-big">From documentation as an archive to documentation as a <em class="kk-em">living, participatory system</em>, with artisans as the authors of their own knowledge.</p>
+          <div class="kk-close">
+            <ul class="pj-list">
+              <li>India’s craft sector faces a systemic failure of recognition, documentation and transmission. The knowledge behind it is informal, scattered, and could vanish within a generation.</li>
+              <li>The two crafts live in different worlds, one ritual and one market, but share the same gap: no accessible, community-driven way to capture and evolve their knowledge.</li>
+              <li>By using familiar tools like WhatsApp, and taking voice, photos and process as input, Kala Katha treats artisans as authors, not subjects.</li>
+            </ul>
+            <img src="images/kala-katha/sketch-basket.webp" width="188" height="236" alt="" loading="lazy">
+          </div>
+
+          <h3 class="pj-h3">What’s next</h3>
+          <div class="pj-cards three">
+            <article class="pj-card"><p class="strong">AI process documentation</p><p class="small">Guided, AI-assisted recording and structuring of how a craft is made.</p></article>
+            <article class="pj-card"><p class="strong">AI product images and 3D</p><p class="small">Digital models and promotional images artisans can use themselves.</p></article>
+            <article class="pj-card"><p class="strong">Multilingual and voice-first</p><p class="small">More languages and better voice access for wider inclusion.</p></article>
+            <article class="pj-card"><p class="strong">Community marketplace</p><p class="small">Artisans showcase, promote and sell directly through the platform.</p></article>
+            <article class="pj-card"><p class="strong">Cultural IP protection</p><p class="small">Consent-based ownership and IP safeguards for community knowledge.</p></article>
+          </div>
+          <p class="kk-last">The goal is not just to preserve craft, but to keep it going: owned by its makers and relevant in a changing world.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <section class="section pj-next">
+      <a class="pj-next-card" href="muse-ar.html">
+        <span class="small">Next project</span>
+        <span class="pj-next-title">Muse.AR <span aria-hidden="true">→</span></span>
+        <img src="images/muse-cover.jpg" width="1500" height="1278" alt="" loading="lazy">
+      </a>
+      <div class="pj-next-top"><a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="section footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand">Rouf Ahmed</span>
+        <p>A product cum experience designer from India who makes complicated things simple.</p>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Index</p>
+        <a class="btn-text" href="index.html#work">Work</a>
+        <a class="btn-text" href="index.html#profile">Profile</a>
+        <a class="btn-text" href="index.html#experience">Experience</a>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Contact</p>
+        <button class="btn-text" type="button" data-copy="rouf.work@gmail.com"><span class="swap"><span class="before">rouf.work@gmail.com</span><span class="after" aria-live="polite">Email copied ✓</span></span></button>
+        <a class="btn-text" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-text" href="https://www.behance.net/roufahmed2" target="_blank" rel="noopener">Behance</a>
+        <a class="btn-text" href="https://drive.google.com/file/d/1zDSdz2PlfT1r32KTzUBUhzSn94oXMGzk/view?usp=sharing" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="small">© 2026 Rouf Ahmed</span>
+      <span class="dot">·</span>
+      <span class="btn-text">Design with love!</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" hidden>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <script src="assets/project.js"></script>
+  <script src="assets/kala-katha.js"></script>
+</body>
+</html>

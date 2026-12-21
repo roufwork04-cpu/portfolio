@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse.AR, an augmented virtual gallery · Rouf Ahmed</title>
+  <meta name="description" content="Muse.AR: an Android app and AR gallery that lets design students exhibit their digital art in augmented reality. Case study by Rouf Ahmed.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project.css">
+</head>
+<body class="pj nav-top one-page" style="--pj: #18C0C1; --pj-ink: #0B5E5F; --pj-soft: #E3F6F6;">
+
+  <div class="pj-progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- Top Bar -->
+  <header class="section topbar">
+    <a class="brand" href="index.html">Rouf Ahmed</a>
+    <!-- Same top nav as the home page; these link back to its sections. Work is marked as the current area. -->
+    <nav class="rt-bar rt-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="index.html#profile">Profile</a>
+      <a class="on" href="index.html#work" aria-current="page">Work</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="clock" id="clock" data-tz="Asia/Kolkata"><b>--:--</b> in India</div>
+      <a class="btn btn-dark btn-sm" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">Let’s Connect!</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="section pj-hero">
+      <div class="pj-hero-top">
+        <p class="pj-kicker"><span class="pj-dot"></span>UI/UX, AR · Academic project</p>
+        <a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a>
+      </div>
+      <h1 class="sr-only">Muse.AR, an augmented virtual gallery</h1>
+
+      <figure class="pj-cover zoom">
+        <div class="pj-cover-glow" aria-hidden="true"></div>
+        <img src="images/muse/mock-hero.jpg" width="2400" height="1350" alt="Three phones showing the Muse.AR splash, home feed and sign-in screens">
+      </figure>
+
+      <dl class="pj-meta">
+        <div><dt>Role</dt><dd>Research, UI/UX, 3D space, AR development</dd></div>
+        <div><dt>Context</dt><dd>B.Des major project, CIT Kokrajhar</dd></div>
+        <div><dt>Guide</dt><dd>Dr. Bhaskar Saha</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Unity, AR Foundation, ARCore</dd></div>
+      </dl>
+
+      <div class="pj-actions">
+        <a class="btn btn-dark" href="#">Watch Gallery Video</a>
+        <a class="btn btn-soft" href="#">View App Prototype</a>
+      </div>
+    </section>
+
+    <div class="section pj-layout">
+      <!-- Section index -->
+      <div class="pj-side">
+        <a class="pj-back" href="index.html#work"><span aria-hidden="true">←</span>All Works</a>
+        <nav class="pj-nav" id="pj-nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#research">Research</a>
+          <a href="#design">App design</a>
+          <a href="#space">The space</a>
+          <a href="#build">Build and Testing</a>
+          <a href="#gallery">Outcome</a>
+          <a href="#outcome">Conclusion</a>
+          <span class="pj-nav-pill" aria-hidden="true"></span>
+        </nav>
+      </div>
+
+      <div class="pj-body">
+
+        <!-- Overview -->
+        <section class="pj-sec" id="overview">
+          <h2 class="pj-h">Overview</h2>
+          <p class="pj-big">We are living in Industry 4.0. AR, VR, MR and XR open new ways to see, share and interact with digital creations. For design students, whose work is now mostly digital, that means new audiences and new ways to tell the story behind a piece.</p>
+          <div class="pj-cards three">
+            <article class="pj-card">
+              <p class="strong">How student work is shown today</p>
+              <p class="small">Graduation projects and degree shows are usually physical: artworks hung on walls, models and prototypes set out in a room.</p>
+            </article>
+            <article class="pj-card">
+              <p class="strong">Art has gone digital</p>
+              <p class="small">Students now make 2D digital art, 3D models and interactive designs as part of their coursework.</p>
+            </article>
+            <article class="pj-card">
+              <p class="strong">The opportunity</p>
+              <p class="small">Immersive tech is still rare in academic showcases because of cost, skills and infrastructure. COVID-19 pushed exhibitions digital, so the timing is right.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Problem -->
+        <section class="pj-sec" id="problem">
+          <h2 class="pj-h">Problem</h2>
+          <blockquote class="pj-quote">Physical degree shows and static online galleries can’t capture the depth and interactivity of digital artwork, so students’ creativity and skill don’t reach a wider audience.</blockquote>
+          <div class="pj-split">
+            <div>
+              <p class="pj-label">Aim</p>
+              <p>Build an Android app with a virtual gallery that gives design students and art enthusiasts an immersive, interactive place to show their digital work.</p>
+            </div>
+            <div>
+              <p class="pj-label">Objectives</p>
+              <ol class="pj-steps">
+                <li>Design a virtual gallery space</li>
+                <li>Make the assets AR-ready</li>
+                <li>Implement the augmented reality approach</li>
+                <li>Script the interactions inside the gallery</li>
+                <li>Build the app for Android and VR headsets</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- Research -->
+        <section class="pj-sec" id="research">
+          <h2 class="pj-h">Research</h2>
+          <p>Before designing anything, I ran a Google Forms survey with 34 people: students, industry professionals and art enthusiasts. It asked how aware they were of AR and how they felt about using it to exhibit art.</p>
+
+          <div class="pj-stats">
+            <div class="stat"><b data-count="55.9">55.9%</b><span class="small">had never exhibited their digital art, physically or virtually</span></div>
+            <div class="stat"><b data-count="91.2">91.2%</b><span class="small">think an AR art showcase app would help artists</span></div>
+            <div class="stat"><b data-count="70.6">70.6%</b><span class="small">want 3D models in a virtual exhibition</span></div>
+            <div class="stat"><b data-count="41.2">41.2%</b><span class="small">are very interested in showing their work in AR</span></div>
+          </div>
+
+          <div class="pj-actions pj-reveal-btn">
+            <button class="btn btn-soft" type="button" aria-expanded="false" aria-controls="survey-details" data-collapse-btn data-open-label="Hide Survey Details" data-closed-label="View Survey Details"><span class="lbl">View Survey Details</span><svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5 7 9.5 11 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+
+          <div class="pj-collapse" id="survey-details" data-collapse>
+            <div class="pj-collapse-in">
+            <div class="pj-survey" aria-label="Survey results">
+            <figure class="pj-chart" data-chart="donut" data-n="34">
+              <figcaption><span class="pj-chart-q">Q1</span><span class="pj-chart-t">How would you describe your artistic background?</span><span class="pj-chart-n">34 responses</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-v="26">Student</li>
+                <li data-v="4">Amateur artist/designer</li>
+                <li data-v="3">Professional artist/designer</li>
+                <li data-v="1">Researcher</li>
+              </ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="34">
+              <figcaption><span class="pj-chart-q">Q3</span><span class="pj-chart-t">Have you ever exhibited your digital art in a physical or virtual space before?</span><span class="pj-chart-n">34 responses</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-v="19">No</li>
+                <li data-v="15">Yes</li>
+              </ul>
+            </figure>
+            <figure class="pj-chart wide" data-chart="bars" data-n="34">
+              <figcaption><span class="pj-chart-q">Q2</span><span class="pj-chart-t">What type of digital art do you primarily create or appreciate?</span><span class="pj-chart-n">34 responses · more than one answer allowed</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-v="21">2D digital art</li>
+                <li data-v="19">3D models</li>
+                <li data-v="13">3D environments</li>
+                <li data-v="7">Motion posters</li>
+                <li data-v="2">Immersive art</li>
+                <li data-v="1">Combination of 2D and 3D</li>
+                <li data-v="1">2D animation</li>
+                <li data-v="1">UX</li>
+                <li data-v="1">Creating new digital designs</li>
+                <li data-v="1">2.5D</li>
+              </ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="34">
+              <figcaption><span class="pj-chart-q">Q4</span><span class="pj-chart-t">Would you be interested in showcasing your digital art in a virtual exhibition or museum using AR?</span><span class="pj-chart-n">34 responses</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-p="41.2">Very interested</li>
+                <li data-p="38.2">Interested</li>
+                <li data-p="11.8">Neutral</li>
+                <li data-p="6.3">Prefer not to say</li>
+                <li data-p="2.5">Not interested</li>
+              </ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="34">
+              <figcaption><span class="pj-chart-q">Q5</span><span class="pj-chart-t">How important is it that users can interact with your digital art in a virtual exhibition?</span><span class="pj-chart-n">34 responses</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-p="41.2">Very important</li>
+                <li data-p="38.2">Important</li>
+                <li data-p="14.7">Neutral</li>
+                <li data-p="3.5">Prefer not to say</li>
+                <li data-p="2.4">Not important</li>
+              </ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="34">
+              <figcaption><span class="pj-chart-q">Q6</span><span class="pj-chart-t">Would an AR art showcase app be helpful for artists like you?</span><span class="pj-chart-n">34 responses</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-v="31">Yes</li>
+                <li data-v="3">No</li>
+              </ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="33">
+              <figcaption><span class="pj-chart-q">Q7</span><span class="pj-chart-t">Do you see an AR mobile app as the ideal way for users to enter your virtual exhibition?</span><span class="pj-chart-n">33 responses</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-v="28">Yes</li>
+                <li data-v="5">No</li>
+              </ul>
+            </figure>
+            <figure class="pj-chart wide" data-chart="bars" data-n="34">
+              <figcaption><span class="pj-chart-q">Q8</span><span class="pj-chart-t">Which virtual artifacts or features would you like in your virtual exhibition?</span><span class="pj-chart-n">34 responses · more than one answer allowed</span></figcaption>
+              <ul class="pj-chart-data">
+                <li data-v="24">3D models</li>
+                <li data-v="19">2D digital arts</li>
+                <li data-v="18">3D environments</li>
+                <li data-v="15">Motion posters</li>
+                <li data-v="1">Films</li>
+              </ul>
+            </figure>
+            </div>
+            <p class="pj-survey-note">Google Forms survey, N=34 (33 answered Q7). Hover or tap a chart to see each answer.</p>
+            </div>
+          </div>
+
+          <div class="pj-split">
+            <div>
+              <p class="pj-label">Who it’s for</p>
+              <p><mark class="pj-hl">Students</mark>, <mark class="pj-hl">artists and designers</mark>, <mark class="pj-hl">professionals</mark> aged 18 to 40, and <mark class="pj-hl">art enthusiasts</mark> and <mark class="pj-hl">collectors</mark>.</p>
+            </div>
+            <div>
+              <p class="pj-label">Apps I studied</p>
+              <p class="small">Student showcases, and apps that already use AR for art.</p>
+              <div class="chips"><span>Behance</span><span>DeviantArt</span><span>ArtStation</span><span>Dribbble</span><span>Artivive</span><span>Galloire</span><span>AR Loopa</span><span>Poplar Studio</span></div>
+            </div>
+          </div>
+
+          <div class="pj-tabs" data-tabs>
+            <div class="pj-tabbar" role="tablist">
+              <button role="tab" aria-selected="true">Personas</button>
+              <button role="tab">Pain points</button>
+              <button role="tab">SWOT</button>
+              <span class="pj-tabpill" aria-hidden="true"></span>
+            </div>
+            <div class="pj-panels">
+            <div class="pj-panel" role="tabpanel" aria-label="Personas">
+              <div class="pj-panel-head">
+                <p class="pj-panel-note">Two personas from the art community: a 3D artist from industry, and a student who draws and makes 2D animation.</p>
+                <div class="pj-stack-nav">
+                  <button type="button" class="pj-round" data-stack-prev aria-label="Previous persona"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <span class="pj-stack-count" aria-live="polite"><b>1</b> / 2</span>
+                  <button type="button" class="pj-round" data-stack-next aria-label="Next persona"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+              </div>
+              <div class="pj-stack" data-stack>
+              <article class="pj-persona" data-stack-item aria-label="Persona 1: Shantanu">
+                <aside class="pj-persona-side">
+                  <div class="pj-persona-id">
+                    <img src="images/muse/persona-1.jpg" alt="" width="72" height="72" loading="lazy">
+                    <div><p class="pj-persona-no">Persona 1</p><p class="pj-persona-name">Shantanu</p><p class="pj-persona-role">Digital artist</p></div>
+                  </div>
+                  <dl class="pj-persona-facts"><div><dt>Age</dt><dd>32</dd></div><div><dt>Occupation</dt><dd>Digital artist</dd></div><div><dt>Location</dt><dd>India</dd></div></dl>
+                  <p class="pj-persona-desc">Shantanu is a 3D artist from India working in industry. He is also a part-time tutor, and has worked on many movies as a 3D and VFX artist.</p>
+                  <div class="pj-traits" aria-label="Personality traits">
+                    <div class="pj-trait" style="--x: 21%"><span>Introvert</span><span>Extrovert</span><i aria-hidden="true"></i></div>
+                    <div class="pj-trait" style="--x: 68%"><span>Safe</span><span>Risky</span><i aria-hidden="true"></i></div>
+                    <div class="pj-trait" style="--x: 47%"><span>Foodie</span><span></span><i aria-hidden="true"></i></div>
+                    <div class="pj-trait" style="--x: 56%"><span>Drawing skill</span><span></span><i aria-hidden="true"></i></div>
+                  </div>
+                  <div class="chips pj-persona-tags"><span>#independent</span><span>#catlover</span><span>#tech-savvy</span><span>#shy</span><span>#3d</span><span>#VFX</span><span>#artist</span><span>#creative</span></div>
+                </aside>
+                <div class="pj-persona-main">
+                  <div><p class="pj-persona-h">Goals</p><ul class="pj-list"><li>He aims to broaden the reach of his digital art beyond traditional online platforms.</li><li>He seeks a platform that allows him to present artworks in an innovative and immersive way.</li><li>He wishes to connect with a diverse audience and collaborate with fellow digital artists.</li></ul></div>
+                  <div><p class="pj-persona-h">Challenges</p><ul class="pj-list"><li>Finding a platform that truly understands and respects the essence of digital art.</li><li>Limited opportunities for meaningful engagement with his audience.</li><li>The need for a space that enables him to curate and exhibit his artwork with interactive elements.</li></ul></div>
+                  <div><p class="pj-persona-h">Motivation</p><ul class="pj-list"><li>The potential for his digital artwork to be experienced in an entirely new way.</li><li>Engaging with a global community of digital artists and art enthusiasts.</li><li>Contributing to the evolution of digital art presentation through innovative technologies.</li></ul></div>
+                </div>
+              </article>
+              <article class="pj-persona" data-stack-item aria-label="Persona 2: Rahul" hidden>
+                <aside class="pj-persona-side">
+                  <div class="pj-persona-id">
+                    <img src="images/muse/persona-2.jpg" alt="" width="72" height="72" loading="lazy">
+                    <div><p class="pj-persona-no">Persona 2</p><p class="pj-persona-name">Rahul</p><p class="pj-persona-role">Student</p></div>
+                  </div>
+                  <dl class="pj-persona-facts"><div><dt>Age</dt><dd>28</dd></div><div><dt>Occupation</dt><dd>Student</dd></div><div><dt>Location</dt><dd>India</dd></div></dl>
+                  <p class="pj-persona-desc">Rahul is a Computer Science student, but he also loves drawing. He does both traditional and digital drawings, and wants to become a UX designer in future.</p>
+                  <div class="pj-traits" aria-label="Personality traits">
+                    <div class="pj-trait" style="--x: 82%"><span>Introvert</span><span>Extrovert</span><i aria-hidden="true"></i></div>
+                    <div class="pj-trait" style="--x: 69%"><span>Safe</span><span>Risky</span><i aria-hidden="true"></i></div>
+                    <div class="pj-trait" style="--x: 38%"><span>Foodie</span><span></span><i aria-hidden="true"></i></div>
+                    <div class="pj-trait" style="--x: 85%"><span>Drawing skill</span><span></span><i aria-hidden="true"></i></div>
+                  </div>
+                  <div class="chips pj-persona-tags"><span>#independent</span><span>#doglover</span><span>#tech-savvy</span><span>#not_shy</span><span>#2d</span><span>#art</span><span>#photoshop</span></div>
+                </aside>
+                <div class="pj-persona-main">
+                  <div><p class="pj-persona-h">Goals</p><ul class="pj-list"><li>Passionate about exploring diverse forms of art from around the world.</li><li>Seeking an alternative to traditional museums and galleries for a more personalised and interactive art experience.</li><li>Interested in discovering emerging digital artists and staying updated on art trends.</li></ul></div>
+                  <div><p class="pj-persona-h">Challenges</p><ul class="pj-list"><li>Limited time to visit physical art.</li><li>Desire for a more interactive and engaging art-viewing experience.</li><li>Difficulty finding a platform that offers a wide range of digital artworks.</li></ul></div>
+                  <div><p class="pj-persona-h">Motivation</p><ul class="pj-list"><li>Exploring art in a virtual environment, allowing for flexibility in viewing.</li><li>Connecting with a vibrant community of art enthusiasts and artists.</li><li>The opportunity to curate a personal collection of favourite digital artworks.</li></ul></div>
+                </div>
+              </article>
+              </div>
+            </div>
+            <div class="pj-panel" role="tabpanel" aria-label="Pain points" hidden>
+              <div class="pj-panel-head"><p class="pj-panel-note">Four problems with how student digital work is shown today.</p></div>
+              <div class="pj-pains">
+                <article class="pj-pain"><p class="pj-pain-tag"><span>Pain point 1</span></p><p class="pj-pain-q">Traditional displays and static online galleries fail to provide an interactive experience, limiting viewers’ ability to fully engage with and understand the depth of digital artworks and interactive media projects.</p></article>
+                <article class="pj-pain"><p class="pj-pain-tag"><span>Pain point 2</span></p><p class="pj-pain-q">Current exhibition methods do not adequately convey the context, process and narrative behind students’ projects, leading to a superficial understanding and appreciation of their work.</p></article>
+                <article class="pj-pain"><p class="pj-pain-tag"><span>Pain point 3</span></p><p class="pj-pain-q">Physical degree shows are geographically restricted, and static online galleries often lack accessibility features.</p></article>
+                <article class="pj-pain"><p class="pj-pain-tag"><span>Pain point 4</span></p><p class="pj-pain-q">Limited opportunities for real-time interaction between students and viewers, hindering valuable feedback, networking and collaboration.</p></article>
+              </div>
+            </div>
+            <div class="pj-panel" role="tabpanel" aria-label="SWOT analysis" hidden>
+              <div class="pj-panel-head"><p class="pj-panel-note">Strengths, weaknesses, opportunities and threats for an AR gallery platform.</p></div>
+              <div class="pj-swot">
+                <article class="pj-swot-q s" data-l="S"><p class="pj-swot-h"><b aria-hidden="true">S</b>Strengths</p><ul class="pj-list"><li>Innovative and engaging platform</li><li>Global accessibility</li><li>Enhanced presentation</li><li>Real-time interaction</li></ul></article>
+                <article class="pj-swot-q w" data-l="W"><p class="pj-swot-h"><b aria-hidden="true">W</b>Weaknesses</p><ul class="pj-list"><li>High development costs</li><li>Technical complexity</li><li>Dependence on technology</li></ul></article>
+                <article class="pj-swot-q o" data-l="O"><p class="pj-swot-h"><b aria-hidden="true">O</b>Opportunities</p><ul class="pj-list"><li>Rising demand for digital solutions</li><li>Partnerships and sponsorship</li><li>Future expansion</li></ul></article>
+                <article class="pj-swot-q t" data-l="T"><p class="pj-swot-h"><b aria-hidden="true">T</b>Threats</p><ul class="pj-list"><li>Rapid technological changes</li><li>High competition</li><li>Security and privacy concerns</li><li>User resistance</li></ul></article>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- App design -->
+        <section class="pj-sec" id="design">
+          <h2 class="pj-h">App design</h2>
+          <p>I followed a design-thinking process (empathise, define, ideate, prototype, test, implement), then mapped the user flow from onboarding and sign-in to the home feed, gallery and student profiles.</p>
+          <div class="pj-dt" data-dt aria-label="Design thinking process">
+            <svg class="pj-dt-arcs" viewBox="0 0 600 152" aria-hidden="true">
+              <defs><marker id="dt-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+              <path data-from="1" pathLength="1" d="M138 148 A38 42 0 0 0 62 148" marker-end="url(#dt-arrow)"/><path data-from="2" pathLength="1" d="M238 148 A38 42 0 0 0 162 148" marker-end="url(#dt-arrow)"/><path data-from="3" pathLength="1" d="M338 148 A38 42 0 0 0 262 148" marker-end="url(#dt-arrow)"/><path data-from="4" pathLength="1" d="M438 148 A38 42 0 0 0 362 148" marker-end="url(#dt-arrow)"/><path data-from="3" pathLength="1" d="M346 148 A139 100 0 0 0 54 148" marker-end="url(#dt-arrow)"/><path data-from="5" pathLength="1" d="M550 148 A246 138 0 0 0 46 148" marker-end="url(#dt-arrow)"/>
+            </svg>
+            <ol class="pj-dt-stages">
+              <li class="pj-dt-stage" data-i="0" data-phase="Understand">
+                <button type="button" class="pj-dt-node" aria-pressed="true">
+                  <svg class="pj-dt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="1"/></svg>
+                  <svg class="pj-dt-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.3"/><path d="M12 20.5s-6.5-3.9-6.5-8.4A3.4 3.4 0 0 1 12 10a3.4 3.4 0 0 1 6.5 2.1c0 4.5-6.5 8.4-6.5 8.4z"/></svg>
+                  <span class="pj-dt-num">01</span>
+                  <span class="pj-dt-name">Empathise</span>
+                </button>
+                <p class="pj-dt-note"><span class="pj-dt-phase">Understand</span>Surveyed 34 students, professionals and art enthusiasts about AR and exhibiting art, then built two personas: Shantanu, a 3D and VFX artist, and Rahul, a student who draws.</p>
+              </li>
+              <li class="pj-dt-stage" data-i="1" data-phase="Understand">
+                <button type="button" class="pj-dt-node" aria-pressed="false">
+                  <svg class="pj-dt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="1"/></svg>
+                  <svg class="pj-dt-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"/><path d="M14.8 14.8 20 20"/></svg>
+                  <span class="pj-dt-num">02</span>
+                  <span class="pj-dt-name">Define</span>
+                </button>
+                <p class="pj-dt-note"><span class="pj-dt-phase">Understand</span>Turned the findings into four pain points and a SWOT analysis, and set the aim: an Android app with a virtual gallery where design students can show their digital work.<span class="pj-dt-back">Loops back to Empathise</span></p>
+              </li>
+              <li class="pj-dt-stage" data-i="2" data-phase="Explore">
+                <button type="button" class="pj-dt-node" aria-pressed="false">
+                  <svg class="pj-dt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="1"/></svg>
+                  <svg class="pj-dt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.5h5M10.5 20.5h3M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.6.5.9 1.1.9 1.8v.2h5v-.2c0-.7.3-1.3.9-1.8A5.8 5.8 0 0 0 12 3.5z"/></svg>
+                  <span class="pj-dt-num">03</span>
+                  <span class="pj-dt-name">Ideate</span>
+                </button>
+                <p class="pj-dt-note"><span class="pj-dt-phase">Explore</span>Studied apps like Behance, ArtStation and Artivive, mapped the user flow from sign-in to the gallery, and worked out the name, logo and design guide.<span class="pj-dt-back">Loops back to Define</span></p>
+              </li>
+              <li class="pj-dt-stage" data-i="3" data-phase="Explore">
+                <button type="button" class="pj-dt-node" aria-pressed="false">
+                  <svg class="pj-dt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="1"/></svg>
+                  <svg class="pj-dt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.5 15.5 15.8 5.2l3 3L8.5 18.5l-4 1zM13.8 7.2l3 3"/></svg>
+                  <span class="pj-dt-num">04</span>
+                  <span class="pj-dt-name">Prototype</span>
+                </button>
+                <p class="pj-dt-note"><span class="pj-dt-phase">Explore</span>Went from paper sketches to mid- and high-fidelity screens in Figma, and planned the circular gallery room on paper before modelling it in 3D.<span class="pj-dt-back">Loops back to Ideate, Empathise</span></p>
+              </li>
+              <li class="pj-dt-stage" data-i="4" data-phase="Materialise">
+                <button type="button" class="pj-dt-node" aria-pressed="false">
+                  <svg class="pj-dt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="1"/></svg>
+                  <svg class="pj-dt-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="m8.5 8.6 1.4 1.4 2.4-2.6M8.5 14.6l1.4 1.4 2.4-2.6M14.5 9h2M14.5 15h2"/></svg>
+                  <span class="pj-dt-num">05</span>
+                  <span class="pj-dt-name">Test</span>
+                </button>
+                <p class="pj-dt-note"><span class="pj-dt-phase">Materialise</span>Built an APK and tried it on Android phones and tablets, including outdoors, where horizontal plane detection places the gallery on open ground.<span class="pj-dt-back">Loops back to Prototype</span></p>
+              </li>
+              <li class="pj-dt-stage" data-i="5" data-phase="Materialise">
+                <button type="button" class="pj-dt-node" aria-pressed="false">
+                  <svg class="pj-dt-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="1"/></svg>
+                  <svg class="pj-dt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.9 2 4.3 5 4.3 8.8L14.5 15h-5l-1.8-3.2C7.7 8 9.1 5 12 3zM9.6 15.2l-2.1 3.1 2.6-.6M14.4 15.2l2.1 3.1-2.6-.6M12 17.5v3.5"/><circle cx="12" cy="9.4" r="1.5"/></svg>
+                  <span class="pj-dt-num">06</span>
+                  <span class="pj-dt-name">Implement</span>
+                </button>
+                <p class="pj-dt-note"><span class="pj-dt-phase">Materialise</span>Brought the Figma UI into Unity with Figma Bridge, set up the scene and AR with AR Foundation and ARCore, and scripted the interactions in VS Code.<span class="pj-dt-back">Loops back to Empathise</span></p>
+              </li>
+            </ol>
+            <div class="pj-dt-phases" aria-hidden="true"><span data-phase="Understand">Understand</span><span data-phase="Explore">Explore</span><span data-phase="Materialise">Materialise</span></div>
+            <div class="pj-dt-detail" aria-live="polite">
+              <p class="pj-dt-dnum">01</p>
+              <div><p class="pj-dt-dhead"><b>Empathise</b><span class="pj-dt-phase">Understand</span></p><p class="pj-dt-dtext"></p><p class="pj-dt-dback"></p></div>
+            </div>
+            <p class="pj-dt-hint">Hover or tap a stage. The arcs show where a stage can loop back to an earlier one.</p>
+          </div>
+          <figure class="pj-uf" data-uf>
+            <div class="pj-uf-tree">
+              <span class="pj-uf-node root">Home page</span>
+              <ol class="pj-uf-branches">
+              <li class="pj-uf-branch uf-feed"><span class="pj-uf-node head">Feed</span>
+                <ol>
+                  <li><span class="pj-uf-node">List of students’ projects</span>
+                    <ol>
+                      <li><span class="pj-uf-node">Can be shown in 3D and AR</span></li>
+                      <li><span class="pj-uf-node">Detail about the project</span></li>
+                    </ol>
+                  </li>
+                </ol>
+              </li>
+              <li class="pj-uf-branch uf-gallery"><span class="pj-uf-node head">Gallery</span>
+                <ol>
+                  <li><span class="pj-uf-node">Camera on</span>
+                    <ol>
+                      <li><span class="pj-uf-node">Scan the floor</span>
+                        <ol>
+                          <li><span class="pj-uf-node">Enter the virtual door</span>
+                            <ol>
+                              <li><span class="pj-uf-node">Interaction with the artifacts</span></li>
+                            </ol>
+                          </li>
+                        </ol>
+                      </li>
+                    </ol>
+                  </li>
+                </ol>
+              </li>
+              <li class="pj-uf-branch uf-profile"><span class="pj-uf-node head">My Profile</span>
+                <ol>
+                  <li><span class="pj-uf-node">Moodboard</span>
+                    <ol>
+                      <li><span class="pj-uf-node">Upload works</span>
+                        <ol>
+                          <li><span class="pj-uf-node">My portfolio</span></li>
+                        </ol>
+                      </li>
+                    </ol>
+                  </li>
+                </ol>
+              </li>
+              <li class="pj-uf-branch uf-student"><span class="pj-uf-node head">Visit Student Profile</span>
+                <ol>
+                  <li><span class="pj-uf-node">List of projects</span>
+                    <ol>
+                      <li><span class="pj-uf-node">Detail about the project</span></li>
+                    </ol>
+                  </li>
+                  <li><span class="pj-uf-node">Resume</span>
+                    <ol>
+                      <li><span class="pj-uf-node">Portfolio</span></li>
+                    </ol>
+                  </li>
+                </ol>
+              </li>
+              </ol>
+            </div>
+            <figcaption>User flow for Home, Feed, Gallery, My Profile and a student’s profile. Hover or tap a box to follow its path.</figcaption>
+          </figure>
+
+          <h3 class="pj-h3">Name and identity</h3>
+          <p>“Muse” from museum, plus “AR”. The mark joins an M with the columns of a museum front. The font is Glancyr, and the main colour is cyan for liveliness, youth and energy, with white, grey, black and orange around it.</p>
+          <div class="pj-id" data-identity>
+            <div class="pj-id-stage" data-lockup="mark" data-ink="white" style="--bg: #18C0C1; --logo: #FFFFFF">
+              <span class="pj-id-wipe" aria-hidden="true"></span>
+              <div class="pj-id-bar">
+                <div class="pj-id-seg" role="group" aria-label="Logo version">
+                  <button type="button" data-set="mark" aria-pressed="true">Mark</button>
+                  <button type="button" data-set="horizontal" aria-pressed="false">Horizontal</button>
+                  <button type="button" data-set="vertical" aria-pressed="false">Vertical</button>
+                </div>
+                <button type="button" class="pj-id-btn" data-guides aria-pressed="false">Guides</button>
+              </div>
+              <button type="button" class="pj-id-logo" aria-label="Muse.AR logo. Press to replay its animation">
+                <svg viewBox="0 0 1200 700" aria-hidden="true">
+                  <g class="fit">
+                  <g class="mk"><g class="gd"><path pathLength="1" style="--i:0" d="M0 -70V590"/><path pathLength="1" style="--i:1" d="M486 -70V590"/><path pathLength="1" style="--i:2" d="M96 100V590"/><path pathLength="1" style="--i:3" d="M163 100V590"/><path pathLength="1" style="--i:4" d="M208 100V590"/><path pathLength="1" style="--i:5" d="M276 100V590"/><path pathLength="1" style="--i:6" d="M321 100V590"/><path pathLength="1" style="--i:7" d="M386 100V590"/><path pathLength="1" style="--i:8" d="M-90 0H576"/><path pathLength="1" style="--i:9" d="M-90 123H576"/><path pathLength="1" style="--i:10" d="M-90 148H576"/><path pathLength="1" style="--i:11" d="M-90 580H576"/></g><g class="cap" style="--i:0"><path d="M0 0H486V11H0z"/></g><g class="cap" style="--i:1"><path d="M0 24H486V44H0z"/></g><g class="cap" style="--i:2"><path d="M0 52H486L435 123H49z"/></g><g class="col" style="--i:3"><path d="M96 231L163 148V500L96 580z"/></g><g class="col" style="--i:4"><path d="M208 218L276 148V418L208 499z"/></g><g class="col" style="--i:5"><path d="M321 206L386 148V336L321 398z"/></g></g>
+                  <g class="wd">
+                  <g class="l mu" style="--i:0"><g><rect x="-6" y="29" width="24" height="81.5" rx="4"/><path class="st" d="M6 60C6 46 12 39 25 39S51 46 51 60V106.5M51 60C51 46 57 39 70 39S95.5 46 95.5 60V106.5" stroke-width="23.5"/><rect x="39.25" y="80" width="23.5" height="30.5" rx="4"/><rect x="83.75" y="80" width="23.5" height="30.5" rx="4"/></g></g>
+                  <g class="l mu" style="--i:1"><g><rect x="132" y="29" width="24" height="40" rx="4"/><rect x="180" y="29" width="24" height="81.5" rx="4"/><path class="st" d="M144 50V79Q144 101 168 101T192 79V50" stroke-width="24"/></g></g>
+                  <g class="l mu" style="--i:2"><g><path class="st" d="M287 50C281 41.5 273 38 262 38C247 38 238 43 238 52.5C238 62 247 65 262 67.5C277 70 286 74 286 85C286 96 276 101.5 261.5 101.5C250 101.5 242 98 236 89" stroke-width="22"/></g></g>
+                  <g class="l mu" style="--i:3"><g><path class="st" d="M328 69H392" stroke-width="17"/><path class="st" d="M380 72V66C380 49 372 39 354.5 39C337 39 328.5 50 328.5 70C328.5 90 338 100.5 356 100.5C367 100.5 375.5 97 382 88" stroke-width="24"/></g></g>
+                  <g class="l ar" style="--i:4"><g><path fill-rule="evenodd" d="M444 4Q446 0 450 0H464Q468 0 469.5 4L507 105Q509 110.5 503 110.5H489Q484.5 110.5 483 106L476.5 90H437.5L431.5 106Q430 110.5 425 110.5H411Q405 110.5 407 105ZM456.8 28L445.2 69H468.5Z"/></g></g>
+                  <g class="l ar" style="--i:5"><g><path fill-rule="evenodd" d="M533.5 0H580C603 0 615.3 14 615.3 35C615.3 51 609 62 598 67L616 104Q618.5 110.5 612.5 110.5H597Q592.5 110.5 590.5 107L573 72H555V106.5Q555 110.5 551 110.5H533.5Q529.5 110.5 529.5 106.5V4Q529.5 0 533.5 0ZM555 23.5V49H578Q589.5 49 589.5 36.2Q589.5 23.5 578 23.5Z"/></g></g>
+                  </g>
+                  </g>
+                </svg>
+              </button>
+              <div class="pj-id-bar end">
+                <div class="pj-id-inks" role="group" aria-label="Logo colour">
+                  <button type="button" data-ink="cyan" style="--c: #18C0C1" aria-label="Cyan logo" aria-pressed="false"></button>
+                  <button type="button" data-ink="black" style="--c: #111111" aria-label="Black logo" aria-pressed="false"></button>
+                  <button type="button" data-ink="white" style="--c: #FFFFFF" aria-label="White logo" aria-pressed="true"></button>
+                </div>
+                <span class="pj-id-now" aria-live="polite">White on cyan</span>
+              </div>
+            </div>
+
+            <div class="pj-id-pal" role="group" aria-label="Brand colours. Press one to copy it and show the logo on it">
+              <button type="button" data-hex="#18C0C1" data-name="Cyan" style="--c: #18C0C1; --t: #101114; --i: 0" class="on"><span class="n">Cyan</span><span class="h">#18C0C1</span><span class="r">RGB 24 192 193</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#FFFFFF" data-name="White" style="--c: #FFFFFF; --t: #101114; --i: 1"><span class="n">White</span><span class="h">#FFFFFF</span><span class="r">RGB 255 255 255</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#9A9CA3" data-name="Grey" style="--c: #9A9CA3; --t: #101114; --i: 2"><span class="n">Grey</span><span class="h">#9A9CA3</span><span class="r">RGB 154 156 163</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#111111" data-name="Black" style="--c: #111111; --t: #fff; --i: 3"><span class="n">Black</span><span class="h">#111111</span><span class="r">RGB 17 17 17</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#F2762E" data-name="Orange" style="--c: #F2762E; --t: #101114; --i: 4"><span class="n">Orange</span><span class="h">#F2762E</span><span class="r">RGB 242 118 46</span><span class="tag" aria-hidden="true">Copy</span></button>
+            </div>
+
+            <div class="pj-id-tile pj-id-make">
+              <h4>How the mark is made</h4>
+              <div class="pj-id-eq">
+                <button type="button" data-part="col" aria-pressed="false"><svg viewBox="0 0 184 184" aria-hidden="true"><path d="M0 9H47L92 126L137 9H184V176H147V69L107 176H77L37 69V176H0z"/></svg><span>Letter M</span></button>
+                <i aria-hidden="true">+</i>
+                <button type="button" data-part="cap" aria-pressed="false"><svg viewBox="0 0 184 184" aria-hidden="true"><path fill-rule="evenodd" d="M18 27Q18 22 23 20L88 2Q92 1 96 2L161 20Q166 22 166 27V50Q166 58 158 58H26Q18 58 18 50zM26 56H41V144H26zM56 56H71V144H56zM85 56H100V144H85zM114 56H129V144H114zM144 56H159V144H144zM21 142H164Q171 142 171 149V168H14V149Q14 142 21 142zM28 157V167H157V157zM8 167H176A8 8 0 0 1 176 183H8A8 8 0 0 1 8 167z"/></svg><span>Museum</span></button>
+                <i aria-hidden="true">=</i>
+                <div class="res"><svg viewBox="0 0 486 580" aria-hidden="true"><g class="cap" style="--i:0"><path d="M0 0H486V11H0z"/></g><g class="cap" style="--i:1"><path d="M0 24H486V44H0z"/></g><g class="cap" style="--i:2"><path d="M0 52H486L435 123H49z"/></g><g class="col" style="--i:3"><path d="M96 231L163 148V500L96 580z"/></g><g class="col" style="--i:4"><path d="M208 218L276 148V418L208 499z"/></g><g class="col" style="--i:5"><path d="M321 206L386 148V336L321 398z"/></g></svg><span>The mark</span></div>
+              </div>
+            </div>
+
+            <div class="pj-id-tile pj-id-word">
+              <h4>Wordmark <small>Glancyr</small></h4>
+              <svg viewBox="-8 -14 628 140" role="img" aria-label="museAR wordmark">
+                  <g class="l mu" style="--i:0"><g><rect x="-6" y="29" width="24" height="81.5" rx="4"/><path class="st" d="M6 60C6 46 12 39 25 39S51 46 51 60V106.5M51 60C51 46 57 39 70 39S95.5 46 95.5 60V106.5" stroke-width="23.5"/><rect x="39.25" y="80" width="23.5" height="30.5" rx="4"/><rect x="83.75" y="80" width="23.5" height="30.5" rx="4"/></g></g>
+                  <g class="l mu" style="--i:1"><g><rect x="132" y="29" width="24" height="40" rx="4"/><rect x="180" y="29" width="24" height="81.5" rx="4"/><path class="st" d="M144 50V79Q144 101 168 101T192 79V50" stroke-width="24"/></g></g>
+                  <g class="l mu" style="--i:2"><g><path class="st" d="M287 50C281 41.5 273 38 262 38C247 38 238 43 238 52.5C238 62 247 65 262 67.5C277 70 286 74 286 85C286 96 276 101.5 261.5 101.5C250 101.5 242 98 236 89" stroke-width="22"/></g></g>
+                  <g class="l mu" style="--i:3"><g><path class="st" d="M328 69H392" stroke-width="17"/><path class="st" d="M380 72V66C380 49 372 39 354.5 39C337 39 328.5 50 328.5 70C328.5 90 338 100.5 356 100.5C367 100.5 375.5 97 382 88" stroke-width="24"/></g></g>
+                  <g class="l ar" style="--i:4"><g><path fill-rule="evenodd" d="M444 4Q446 0 450 0H464Q468 0 469.5 4L507 105Q509 110.5 503 110.5H489Q484.5 110.5 483 106L476.5 90H437.5L431.5 106Q430 110.5 425 110.5H411Q405 110.5 407 105ZM456.8 28L445.2 69H468.5Z"/></g></g>
+                  <g class="l ar" style="--i:5"><g><path fill-rule="evenodd" d="M533.5 0H580C603 0 615.3 14 615.3 35C615.3 51 609 62 598 67L616 104Q618.5 110.5 612.5 110.5H597Q592.5 110.5 590.5 107L573 72H555V106.5Q555 110.5 551 110.5H533.5Q529.5 110.5 529.5 106.5V4Q529.5 0 533.5 0ZM555 23.5V49H578Q589.5 49 589.5 36.2Q589.5 23.5 578 23.5Z"/></g></g>
+              </svg>
+              <div class="pj-id-parts">
+                <button type="button" data-part="mu" aria-pressed="false"><b>muse</b> from museum</button>
+                <button type="button" data-part="ar" aria-pressed="false"><b>AR</b> augmented reality</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">From sketch to screen</h3>
+          <div class="pj-tabs even" data-tabs>
+            <div class="pj-tabbar" role="tablist">
+              <button role="tab" aria-selected="true">Sketches</button>
+              <button role="tab">Mid fidelity</button>
+              <button role="tab">High fidelity</button>
+              <button role="tab">Final UI</button>
+              <span class="pj-tabpill" aria-hidden="true"></span>
+            </div>
+            <figure class="pj-fig zoom" role="tabpanel"><img src="images/muse/wire-sketch.jpg" width="1600" height="921" alt="Hand-drawn wireframe sketches" loading="lazy"></figure>
+            <figure class="pj-fig zoom" role="tabpanel" hidden><img src="images/muse/wire-mid.jpg" width="1432" height="861" alt="Mid-fidelity wireframes" loading="lazy"></figure>
+            <figure class="pj-fig zoom" role="tabpanel" hidden><img src="images/muse/wire-hi.jpg" width="1387" height="997" alt="High-fidelity prototype flow" loading="lazy"></figure>
+            <figure class="pj-fig zoom" role="tabpanel" hidden><img src="images/muse/ui-home.jpg" width="1600" height="822" alt="Final UI: home feed, my profile and student profile" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <!-- The space -->
+        <section class="pj-sec" id="space">
+          <h2 class="pj-h">The space</h2>
+          <p>The gallery is a circular room: 3D pieces and sculptures stand on lit plinths in the middle, and LED screens and framed art line the walls. I planned it on paper first, then modelled it.</p>
+          <figure class="pj-fig zoom"><img src="images/muse/space-plan.jpg" width="1600" height="900" alt="Top view, perspective and inside view sketches of the circular gallery" loading="lazy"></figure>
+
+          <div class="pj-rail" data-rail tabindex="0" aria-label="Modelling renders, scroll sideways">
+            <figure class="zoom"><img src="images/muse/space-2.jpg" width="1600" height="901" alt="Render of the gallery room with figure placeholders" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/muse/space-3.jpg" width="1600" height="901" alt="Close render of a lit plinth" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/muse/space-4.jpg" width="1600" height="900" alt="Render of a figure on a plinth" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/muse/space-5.jpg" width="1600" height="900" alt="Render of the gallery space" loading="lazy"></figure>
+          </div>
+          <p class="pj-hint small">Drag or scroll sideways</p>
+
+          <h3 class="pj-h3">What’s on show</h3>
+          <p>Student 2D artworks for the walls, and copyright-free 3D models from Sketchfab for the plinths.</p>
+          <div class="pj-duo">
+            <figure class="pj-fig zoom"><img src="images/muse/contents-2d.jpg" width="1600" height="900" alt="Collage of 2D student artworks" loading="lazy"></figure>
+            <figure class="pj-fig zoom"><img src="images/muse/contents-3d.jpg" width="1600" height="900" alt="3D character models" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <!-- Build -->
+        <section class="pj-sec" id="build">
+          <h2 class="pj-h">Build and Testing</h2>
+          <p>I designed the UI in Figma and modelled the gallery in Blender, then brought both into Unity. There I connected the UI to the 3D scene, set up the scene, corrected the lighting and added the AR interactions with interaction scripts, before building an APK to test on Android.</p>
+
+          <div class="pj-build" data-build>
+            <div class="pj-build-line" aria-hidden="true"><i></i><span class="pj-build-spark"></span></div>
+            <ol class="pj-build-track">
+            <li class="pj-build-step" data-phase="Design">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h3v6H9a3 3 0 0 1 0-6zM12 3.5h3a3 3 0 0 1 0 6h-3zM9 9.5h3v6H9a3 3 0 0 1 0-6zM12 15.5v3a3 3 0 1 1-3-3"/><circle cx="15" cy="12.5" r="3"/></svg></span>
+                <span class="pj-build-num">01</span>
+                <b class="pj-build-name">Design the UI</b>
+                <span class="pj-build-tool">Figma</span>
+              </button>
+              <p class="pj-build-note">Designed every screen of the app in Figma.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Design">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>
+                <span class="pj-build-num">02</span>
+                <b class="pj-build-name">3D modelling</b>
+                <span class="pj-build-tool">Blender</span>
+              </button>
+              <p class="pj-build-note">Modelled the gallery room, plinths and frames in Blender.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Build in Unity">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/><path d="M12 3.5v11M7.8 10.3 12 14.5l4.2-4.2"/></svg></span>
+                <span class="pj-build-num">03</span>
+                <b class="pj-build-name">Bring UI and model into Unity</b>
+                <span class="pj-build-tool">Unity</span>
+              </button>
+              <p class="pj-build-note">Brought the Figma UI and Blender model into Unity.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Build in Unity">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+                <span class="pj-build-num">04</span>
+                <b class="pj-build-name">Connect UI to the 3D scene</b>
+                <span class="pj-build-tool">Unity</span>
+              </button>
+              <p class="pj-build-note">Linked the app’s buttons to the 3D gallery.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Build in Unity">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></svg></span>
+                <span class="pj-build-num">05</span>
+                <b class="pj-build-name">Set up the scene</b>
+                <span class="pj-build-tool">Unity</span>
+              </button>
+              <p class="pj-build-note">Placed the artworks and models in the room.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Build in Unity">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg></span>
+                <span class="pj-build-num">06</span>
+                <b class="pj-build-name">Lighting and AR interactions</b>
+                <span class="pj-build-tool">Unity scripts</span>
+              </button>
+              <p class="pj-build-note">Fixed the lighting and scripted the AR interactions.</p>
+            </li>
+            <li class="pj-build-step" data-phase="Ship">
+              <button type="button" class="pj-build-node" aria-pressed="false">
+                <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 18h3"/><path d="m9.6 10.4 1.7 1.7 3.2-3.4"/></svg></span>
+                <span class="pj-build-num">07</span>
+                <b class="pj-build-name">Build the APK and test</b>
+                <span class="pj-build-tool">Android</span>
+              </button>
+              <p class="pj-build-note">Built an APK and tested it on Android devices.</p>
+            </li>
+            </ol>
+            <div class="pj-build-phases" aria-hidden="true"><span data-phase="Design" style="--n:2">Design</span><span data-phase="Build in Unity" style="--n:4">Build in Unity</span><span data-phase="Ship" style="--n:1">Ship</span></div>
+            <div class="pj-build-detail" aria-live="polite">
+              <p class="pj-build-dnum">01</p>
+              <div><p class="pj-build-dhead"><b></b><span class="pj-build-dtool"></span></p><p class="pj-build-dtext"></p></div>
+            </div>
+            <p class="pj-dt-hint">Hover or tap a step to see it.</p>
+          </div>
+
+          <div class="pj-rail" data-rail tabindex="0" aria-label="Build screenshots, scroll sideways">
+            <figure class="zoom"><img src="images/muse/figma.jpg" width="1600" height="900" alt="UI design file in Figma" loading="lazy"><figcaption>01 · Design the UI</figcaption></figure>
+            <figure class="zoom"><img src="images/muse/blender.jpg" width="1600" height="900" alt="Gallery room modelled in Blender" loading="lazy"><figcaption>02 · 3D modelling</figcaption></figure>
+            <figure class="zoom"><img src="images/muse/unity-ui.jpg" width="1600" height="900" alt="Figma UI and Blender model in Unity" loading="lazy"><figcaption>03 · Bring UI and model into Unity</figcaption></figure>
+            <figure class="zoom"><img src="images/muse/unity-connect.jpg" width="1600" height="900" alt="UI connected to the 3D scene in Unity" loading="lazy"><figcaption>04 · Connect UI to the 3D scene</figcaption></figure>
+            <figure class="zoom"><img src="images/muse/unity-scene.jpg" width="1600" height="900" alt="Gallery scene set up in Unity" loading="lazy"><figcaption>05 · Set up the scene</figcaption></figure>
+            <figure class="zoom"><img src="images/muse/unity-light.jpg" width="1600" height="900" alt="Lighting and AR interactions in Unity" loading="lazy"><figcaption>06 · Lighting and AR interactions</figcaption></figure>
+            <figure class="zoom"><img src="images/muse/apk-test.jpg" width="1600" height="900" alt="The app built as an APK and tested on Android" loading="lazy"><figcaption>07 · Build the APK and test</figcaption></figure>
+          </div>
+          <p class="pj-hint small">Drag or scroll sideways</p>
+
+          <div class="pj-cards two">
+            <article class="pj-card">
+              <p class="strong">AR stack</p>
+              <ul class="pj-list small">
+                <li><b>Unity</b> scene and UI</li>
+                <li><b>AR Foundation</b> AR in Unity</li>
+                <li><b>Google ARCore XR plug-in</b> Android AR support</li>
+                <li><b>Android phone</b> testing</li>
+              </ul>
+            </article>
+            <article class="pj-card">
+              <p class="strong">App stack</p>
+              <ul class="pj-list small">
+                <li><b>Figma + Figma Bridge</b> UI design and handoff to Unity</li>
+                <li><b>Android SDK + Java JDK</b> build tools</li>
+                <li><b>VS Code</b> scripting</li>
+                <li><b>Java, C and MySQL</b> language and database</li>
+              </ul>
+            </article>
+          </div>
+
+          <h3 class="pj-h3">Testing outdoors</h3>
+          <p>Horizontal plane detection puts the gallery on open ground, and you walk into it with a phone or tablet.</p>
+          <div class="pj-duo uneven">
+            <figure class="pj-fig zoom bleed"><img src="images/muse/test-1.jpg" width="1600" height="859" alt="Testing the AR gallery on a tablet in a park" loading="lazy"></figure>
+            <figure class="pj-fig zoom bleed"><img src="images/muse/test-2.jpg" width="1420" height="1126" alt="Testing the AR gallery on a phone outdoors" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <!-- Outcome (gallery) -->
+        <section class="pj-sec" id="gallery">
+          <h2 class="pj-h">Outcome</h2>
+          <p>The finished space for the Department of MCD: framed student work behind rope barriers, 3D pieces on lit plinths, and plants to soften the room.</p>
+          <div class="pj-viewer" id="viewer">
+            <div class="pj-viewer-stage">
+              <img src="images/muse/gallery-entry.jpg" width="1600" height="948" alt="Entrance wall of the gallery, Department of MCD" data-cap="The entrance, Department of MCD">
+              <img src="images/muse/gallery-6.jpg" width="1600" height="901" alt="Wide view of the circular gallery" data-cap="The full room" loading="lazy">
+              <img src="images/muse/gallery-1.jpg" width="1600" height="901" alt="Two framed paintings" data-cap="Wall works" loading="lazy">
+              <img src="images/muse/gallery-2.jpg" width="1600" height="901" alt="Three framed illustrations" data-cap="Wall works" loading="lazy">
+              <img src="images/muse/gallery-3.jpg" width="1600" height="901" alt="Two framed artworks with plants" data-cap="Wall works" loading="lazy">
+              <img src="images/muse/gallery-4.jpg" width="1600" height="901" alt="3D sculptures on plinths" data-cap="3D pieces on plinths" loading="lazy">
+              <img src="images/muse/gallery-5.jpg" width="1600" height="901" alt="A floating 3D character and LED screen" data-cap="LED screen and 3D character" loading="lazy">
+            </div>
+            <div class="pj-viewer-bar">
+              <span class="small" id="viewer-cap"></span>
+              <div class="pj-viewer-ctrl">
+                <span class="small" id="viewer-num"></span>
+                <button type="button" data-step="-1" aria-label="Previous view">←</button>
+                <button type="button" data-step="1" aria-label="Next view">→</button>
+              </div>
+            </div>
+          </div>
+          <figure class="pj-fig zoom"><img src="images/muse/ar.jpg" width="1600" height="801" alt="AR experience: the gallery seen through a tablet outdoors" loading="lazy"><figcaption>The gallery in AR, seen through the app.</figcaption></figure>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="pj-sec" id="outcome">
+          <h2 class="pj-h">Conclusion</h2>
+          <p class="pj-big">An AR gallery could change how people visit and experience exhibitions. It makes student work easier to reach and more engaging, though it still needs a capable Android phone.</p>
+          <div class="pj-cards three">
+            <article class="pj-card">
+              <p class="strong">What I learned</p>
+              <ul class="pj-list small">
+                <li>How AR, VR, MR and XR differ, and which SDKs build AR</li>
+                <li>The 3D production and UI design pipelines</li>
+                <li>Scripting for AR, plane detection, Figma to Unity, and building an APK</li>
+                <li>Why surveys and research matter before designing</li>
+              </ul>
+            </article>
+            <article class="pj-card">
+              <p class="strong">Limitations</p>
+              <ul class="pj-list small">
+                <li>Needs a high-performing phone with plenty of storage</li>
+                <li>Low light and small spaces make AR harder</li>
+                <li>Screens are hard to see in bright sun</li>
+                <li>Interactions could be more optimised</li>
+              </ul>
+            </article>
+            <article class="pj-card">
+              <p class="strong">What’s next</p>
+              <ul class="pj-list small">
+                <li>More than one gallery space</li>
+                <li>Better space, texture and lighting</li>
+                <li>More interaction, including invisible buttons to move while standing still</li>
+                <li>Builds for iOS, VR headsets and Apple Vision Pro</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <section class="section pj-next">
+      <a class="pj-next-card" href="kala-katha.html">
+        <span class="small">Next project</span>
+        <span class="pj-next-title">Kala Katha <span aria-hidden="true">→</span></span>
+        <img src="images/kala-katha/cover.jpg" width="2400" height="1350" alt="" loading="lazy">
+      </a>
+      <div class="pj-next-top"><a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="section footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand">Rouf Ahmed</span>
+        <p>A product cum experience designer from India who makes complicated things simple.</p>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Index</p>
+        <a class="btn-text" href="index.html#work">Work</a>
+        <a class="btn-text" href="index.html#profile">Profile</a>
+        <a class="btn-text" href="index.html#experience">Experience</a>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Contact</p>
+        <button class="btn-text" type="button" data-copy="rouf.work@gmail.com"><span class="swap"><span class="before">rouf.work@gmail.com</span><span class="after" aria-live="polite">Email copied ✓</span></span></button>
+        <a class="btn-text" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-text" href="https://www.behance.net/roufahmed2" target="_blank" rel="noopener">Behance</a>
+        <a class="btn-text" href="https://drive.google.com/file/d/1zDSdz2PlfT1r32KTzUBUhzSn94oXMGzk/view?usp=sharing" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="small">© 2026 Rouf Ahmed</span>
+      <span class="dot">·</span>
+      <span class="btn-text">Design with love!</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" hidden>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <script src="assets/project.js"></script>
+</body>
+</html>

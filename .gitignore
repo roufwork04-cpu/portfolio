@@ -1,0 +1,6 @@
+# Old copy of the site, kept on this PC only
+_backup-*/
+# Windows and Vercel clutter
+desktop.ini
+Thumbs.db
+.vercel

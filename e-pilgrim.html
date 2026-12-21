@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Pilgrim One, reimagining pilgrimage for elders · Rouf Ahmed</title>
+  <meta name="description" content="E-Pilgrim One: an accessible service that lets elderly devotees book and join live temple darshan in VR from home. Research, service design, app UI and 360° production. Case study by Rouf Ahmed.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project.css">
+  <link rel="stylesheet" href="assets/e-pilgrim.css">
+</head>
+<body class="pj ep nav-top one-page" style="--pj: #56602F; --pj-ink: #39411F; --pj-soft: #ECE6D6;">
+
+  <a class="ep-skip" href="#main">Skip to the case study</a>
+  <div class="pj-progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- Top Bar -->
+  <header class="section topbar">
+    <a class="brand" href="index.html">Rouf Ahmed</a>
+    <nav class="rt-bar rt-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="index.html#profile">Profile</a>
+      <a class="on" href="index.html#work" aria-current="page">Work</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="clock" id="clock" data-tz="Asia/Kolkata"><b>--:--</b> in India</div>
+      <a class="btn btn-dark btn-sm" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">Let’s Connect!<span class="sr-only"> (opens LinkedIn in a new tab)</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="section pj-hero" aria-label="Introduction">
+      <div class="pj-hero-top">
+        <p class="pj-kicker"><span class="pj-dot"></span>Service, UI/UX, VR · Experience design project</p>
+        <a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a>
+      </div>
+      <h1 class="sr-only">E-Pilgrim One: reimagining pilgrimage for elderly devotees</h1>
+
+      <figure class="pj-cover zoom ep-cover">
+        <div class="pj-cover-glow" aria-hidden="true"></div>
+        <img src="images/e-pilgrim/cover.jpg" width="2400" height="1350" alt="An elderly devotee with folded hands wearing a VR headset, next to three E-Pilgrim One app screens: the Home screen, a live darshan from Sai Mandir, and the slot booking screen">
+      </figure>
+
+      <dl class="pj-meta">
+        <div><dt>Role</dt><dd>Research, service and UX design, 360° production</dd></div>
+        <div><dt>Team</dt><dd>3 designers, 3 months</dd></div>
+        <div><dt>For</dt><dd>Devotees aged 60+ and their families</dd></div>
+        <div><dt>Tools</dt><dd>Figma, 360° camera, stitching software, VR headset</dd></div>
+      </dl>
+
+      <div class="pj-actions">
+        <a class="btn btn-dark" href="#prototype">Try the Prototype</a>
+        <a class="btn btn-soft" href="#vr">Look Around the Temple</a>
+      </div>
+    </section>
+
+    <div class="section pj-layout">
+      <!-- Section index -->
+      <div class="pj-side">
+        <a class="pj-back" href="index.html#work"><span aria-hidden="true">←</span>All Works</a>
+        <nav class="pj-nav" id="pj-nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#research">Research</a>
+          <a href="#people">Empathy</a>
+          <a href="#concept">The concept</a>
+          <a href="#design">App design</a>
+          <a href="#prototype">Prototype</a>
+          <a href="#vr">VR darshan</a>
+          <a href="#testing">Testing</a>
+          <a href="#outcome">Conclusion</a>
+          <span class="pj-nav-pill" aria-hidden="true"></span>
+        </nav>
+      </div>
+
+      <div class="pj-body">
+
+        <!-- Overview -->
+        <section class="pj-sec" id="overview" aria-labelledby="h-overview">
+          <h2 class="pj-h" id="h-overview">Overview</h2>
+          <p class="pj-big">Pilgrimage is identity, comfort and connection. Yet millions of elders now <em class="ep-em">worship from a distance.</em></p>
+          <p class="ep-lead">E-Pilgrim One lets an elder book a live temple darshan and join it in VR from home, as easily as ordering groceries. A headset arrives at the door, a volunteer is a call away, and the aarti waits for them.</p>
+
+          <figure class="ep-hero-fig">
+            <img src="images/e-pilgrim/elder-diya.jpg" width="1024" height="1024" alt="An elderly woman in a white sari sits among glowing diyas, holding a small lamp. The words on the image read: Their faith hasn’t aged, only their mobility has." loading="lazy">
+            <figcaption>
+              <p class="ep-hero-q">“Their faith hasn’t aged, only their mobility has.”</p>
+            </figcaption>
+          </figure>
+
+          <h3 class="pj-h3">Why this matters</h3>
+          <div class="pj-cards three ep-why">
+            <article class="pj-card ep-card">
+              <span class="ep-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3.5 19c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M13.6 15.2c.7-.8 1.5-1.2 2.4-1.2 2 0 3.5 1.6 4 5"/></svg></span>
+              <p class="ep-num"><b>192</b>M</p>
+              <p class="strong">India’s ageing population</p>
+              <p class="small">Indians will be 60+ by 2031. A fast-growing group that experience design often leaves out.</p>
+            </article>
+            <article class="pj-card ep-card">
+              <span class="ep-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c.6 2 .3 3.6-1 5.4l-2.6 3.6a4 4 0 0 0-.8 2.4V20M12 3.5c-.6 2-.3 3.6 1 5.4l2.6 3.6a4 4 0 0 1 .8 2.4V20"/><path d="M8 20h8"/></svg></span>
+              <p class="ep-num">Faith</p>
+              <p class="strong">Supports well-being</p>
+              <p class="small">Spiritual connection gives older adults emotional stability, purpose and peace.</p>
+            </article>
+            <article class="pj-card ep-card">
+              <span class="ep-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5.5L18 10v10"/><path d="M10 20v-5h4v5"/><path d="m3 3 18 18"/></svg></span>
+              <p class="ep-num">Access</p>
+              <p class="strong">Barriers keep them home</p>
+              <p class="small">Health, mobility and distance stop them from visiting temples or going on pilgrimage.</p>
+            </article>
+          </div>
+          <p class="pj-hint small">Sources: Statista reports, June 2025.</p>
+        </section>
+
+        <!-- Problem -->
+        <section class="pj-sec" id="problem" aria-labelledby="h-problem">
+          <h2 class="pj-h" id="h-problem">Problem</h2>
+          <blockquote class="pj-quote ep-quote"><p>Older adults often struggle to visit religious or cultural places because of physical limits, health, money and travel. This keeps them from the spiritual and social moments that hold their emotional well-being together.</p></blockquote>
+
+          <ol class="ep-chain" aria-label="Problem chain">
+            <li><span class="ep-chain-k">Root cause</span><b>Health barriers</b><span class="small">Mobility, pain, fatigue and crowds</span></li>
+            <li><span class="ep-chain-k">Effect</span><b>Distance</b><span class="small">Visits become rare and need family help</span></li>
+            <li><span class="ep-chain-k">Who it affects</span><b>Ageing devotees</b><span class="small">Faith stays strong while access declines</span></li>
+          </ol>
+
+          <h3 class="pj-h3">Supporting data</h3>
+          <div class="ep-data">
+            <div>
+              <p class="ep-data-big">36.1%</p>
+              <p class="ep-data-lead">of India will be 60 or older by 2100.</p>
+              <p>The 60+ group grows faster every decade: 31.3% in 1981–91, and a projected 40.6% in 2021–31.</p>
+              <p class="ep-data-src">UN Population Division, via Statista</p>
+            </div>
+            <div>
+              <p class="ep-data-big">Faith</p>
+              <p class="ep-data-lead">keeps loneliness lighter.</p>
+              <p>Lonely older adults who took part in religious practice reported lower life dissatisfaction than those who did not.</p>
+              <p class="ep-data-src">Study of religious participation and loneliness in older adults</p>
+            </div>
+            <div>
+              <p class="ep-data-big">Stranded</p>
+              <p class="ep-data-lead">on the way to the temple.</p>
+              <p>At Sabarimala, missing water, food and buses left pilgrims stranded in Kottayam, families with elderly members among them.</p>
+              <p class="ep-data-src">The Times of India, 12 January 2024</p>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Who is around the elder</h3>
+          <p>The elder sits at the centre, but a whole circle of people shapes every visit. Choose a ring to see who is in it.</p>
+          <div class="ep-rings" data-ep-rings>
+            <div class="ep-rings-vis" aria-hidden="true">
+              <span class="r3"></span><span class="r2"></span><span class="r1"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.2"/><path d="M6 20c.5-3.8 2.8-6 6-6s5.5 2.2 6 6M17.5 13.5l1.5 6.5"/></svg></span>
+            </div>
+            <div class="ep-rings-ui">
+              <div class="ep-rings-tabs" role="tablist" aria-label="Rings of the target group">
+                <button type="button" role="tab" id="ring-t1" aria-controls="ring-p1" aria-selected="true" data-ring="1"><i class="d1" aria-hidden="true"></i>Core</button>
+                <button type="button" role="tab" id="ring-t2" aria-controls="ring-p2" aria-selected="false" tabindex="-1" data-ring="2"><i class="d2" aria-hidden="true"></i>Involved</button>
+                <button type="button" role="tab" id="ring-t3" aria-controls="ring-p3" aria-selected="false" tabindex="-1" data-ring="3"><i class="d3" aria-hidden="true"></i>Informed</button>
+              </div>
+              <div class="ep-rings-panels">
+                <div role="tabpanel" id="ring-p1" aria-labelledby="ring-t1">
+                  <p class="strong">The elderly user</p>
+                  <p class="small">Aged 60 and over, retired or semi-retired, with limited mobility. Lives in a city or small town, and cares deeply about faith.</p>
+                </div>
+                <div role="tabpanel" id="ring-p2" aria-labelledby="ring-t2" hidden>
+                  <p class="strong">Direct support network</p>
+                  <p class="small">Family members and caregivers. They talk to the elder every day, book trips, and are often the only way to get there.</p>
+                </div>
+                <div role="tabpanel" id="ring-p3" aria-labelledby="ring-t3" hidden>
+                  <p class="strong">Broader ecosystem</p>
+                  <p class="small">Government and NGOs, religious and cultural partners, healthcare professionals, and community groups. They shape what the elder can reach and what support exists.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Research -->
+        <section class="pj-sec" id="research" aria-labelledby="h-research">
+          <h2 class="pj-h" id="h-research">Research</h2>
+          <p>A mixed-method design study: reading first, then talking to elders, then visiting temples to see the barriers for ourselves.</p>
+
+          <ol class="ep-method">
+            <li><b>Secondary research</b><span>Literature, government reports and statistics on elderly mobility</span><em>Understand the context</em></li>
+            <li><b>Primary research</b><span>A survey, and interviews with elders and caregivers</span><em>Capture emotions and needs</em></li>
+            <li><b>Observation</b><span>Visits to local temples</span><em>Identify barriers</em></li>
+            <li><b>Empathy mapping</b><span>Mapping emotional pain points</span><em>Humanise the data</em></li>
+            <li><b>Service blueprinting</b><span>Mapping today’s service gaps</span><em>Find where to step in</em></li>
+          </ol>
+
+          <h3 class="pj-h3">What the literature says</h3>
+          <div class="pj-cards two ep-insights">
+            <article class="pj-card ep-card"><p class="strong">Spiritual motivation</p><p class="small">Faith stays strong, even when access declines.</p></article>
+            <article class="pj-card ep-card"><p class="strong">Barriers</p><p class="small">Mobility, health, cost and crowds limit visits.</p></article>
+            <article class="pj-card ep-card"><p class="strong">Sensory importance</p><p class="small">Sounds, smells and rituals create the emotional connection.</p></article>
+            <article class="pj-card ep-card"><p class="strong">Emerging digital access</p><p class="small">Virtual options exist, but they lack realism.</p></article>
+          </div>
+
+          <h3 class="pj-h3">What the survey told us</h3>
+          <p>A Google survey with elders. Most respondents were 60 to 79 years old.</p>
+          <div class="pj-stats ep-stats">
+            <div class="stat"><b data-count="65">65%</b><span class="small">face health and mobility issues as their main barrier</span></div>
+            <div class="stat"><b data-count="52.8">52.8%</b><span class="small">stay connected to their faith by praying or meditating at home</span></div>
+            <div class="stat"><b data-count="50">50%</b><span class="small">rarely visit religious sites, and need support when they do</span></div>
+            <div class="stat"><b data-count="38.9">38.9%</b><span class="small">watch religious content on phones, TV or live streams</span></div>
+            <div class="stat"><b data-count="70">70%</b><span class="small">miss the atmosphere of being there in person</span></div>
+            <div class="stat ep-stat-age"><b>60–79</b><span class="small">years old, the age of most respondents</span></div>
+          </div>
+
+          <h3 class="pj-h3">What our elders told us</h3>
+          <p>We interviewed seven elders. Choose a person to hear them.</p>
+          <div class="ep-voices" data-ep-voices>
+            <div class="ep-voices-who" role="tablist" aria-label="Elders we interviewed">
+              <button type="button" role="tab" aria-selected="true" aria-controls="voice-1" id="vt-1"><img src="images/e-pilgrim/int-leela.jpg" width="600" height="824" alt="" loading="lazy"><span>Leela Shah<small>70, Mumbai</small></span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="voice-2" id="vt-2"><img src="images/e-pilgrim/int-meena.jpg" width="600" height="557" alt="" loading="lazy"><span>Meena Deshmukh<small>65, Mumbai</small></span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="voice-3" id="vt-3"><img src="images/e-pilgrim/int-ramesh.jpg" width="600" height="631" alt="" loading="lazy"><span>Ramesh Patel<small>74, Mumbai</small></span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="voice-4" id="vt-4"><img src="images/e-pilgrim/int-kamala.jpg" width="600" height="450" alt="" loading="lazy"><span>Kamala Amma<small>80, Kochi to Mumbai</small></span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="voice-5" id="vt-5"><img src="images/e-pilgrim/int-sita.jpg" width="600" height="800" alt="" loading="lazy"><span>Sita<small>72, Pune</small></span></button>
+            </div>
+            <div class="ep-voices-say">
+              <blockquote role="tabpanel" id="voice-1" aria-labelledby="vt-1"><p>“I’ve seen the ISKCON live darshan sometimes. It’s nice, but the phone screen is too small. I wish it could <mark>feel more real</mark>.”</p></blockquote>
+              <blockquote role="tabpanel" id="voice-2" aria-labelledby="vt-2" hidden><p>“Mainly <mark>physical pain and fatigue</mark>. Sitting for long hours in a car or bus is tough. Crowds also make me anxious.”</p></blockquote>
+              <blockquote role="tabpanel" id="voice-3" aria-labelledby="vt-3" hidden><p>“Devotion, calm and gratitude. Also it reminds me of my wife, <mark>missing those journeys</mark> with my wife.”</p></blockquote>
+              <blockquote role="tabpanel" id="voice-4" aria-labelledby="vt-4" hidden><p>“I want to feel that <mark>God can come to my home</mark> when I cannot go to Him.”</p></blockquote>
+              <blockquote role="tabpanel" id="voice-5" aria-labelledby="vt-5" hidden><p>“When I sit there, I feel like <mark>God is listening</mark>.”</p></blockquote>
+              <div class="ep-voices-theme">
+                <p class="pj-label">Common themes</p>
+                <div class="chips"><span>Deep devotion</span><span>Dependence on family</span><span>Longing for the temple atmosphere</span><span>Open to simple tech</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- People -->
+        <section class="pj-sec" id="people" aria-labelledby="h-people">
+          <h2 class="pj-h" id="h-people">Empathy</h2>
+          <p>What our three personas, Shanta, Suresh and Rajendra, say, think, do and feel about faith when the temple is out of reach.</p>
+
+          <div class="ep-empathy">
+            <div class="ep-emp-q"><p class="ep-emp-k">Says</p><ul><li>“I wish I could visit again.”</li><li>“I wish I could pray with others like before.”</li><li>“I don’t want to trouble my children.”</li></ul></div>
+            <div class="ep-emp-q"><p class="ep-emp-k">Thinks</p><ul><li>“My faith gives me peace.”</li><li>The temple is far, the body is tired.</li></ul></div>
+            <div class="ep-emp-c" aria-hidden="true"><img src="images/e-pilgrim/persona-shanta.jpg" width="500" height="500" alt=""></div>
+            <div class="ep-emp-q"><p class="ep-emp-k">Does</p><ul><li>Watches bhajans on TV or phone</li><li>Prays at home</li></ul></div>
+            <div class="ep-emp-q"><p class="ep-emp-k">Feels</p><ul class="ep-tags"><li>Nostalgic</li><li>Dependent</li><li>Spiritually unfulfilled</li><li>Emotionally isolated</li><li>Hopeful</li></ul></div>
+          </div>
+          <div class="pj-cards two ep-pg">
+            <article class="pj-card ep-card ep-pain"><p class="strong">Pains</p><p class="small">Health, mobility, loneliness, anxiety</p></article>
+            <article class="pj-card ep-card ep-gain"><p class="strong">Gains</p><p class="small">Peace, faith, connection, and less guilt about asking family</p></article>
+          </div>
+
+          <h3 class="pj-h3">Their journey today</h3>
+          <p>Desire turns into dependence, then into a substitute that never quite feels the same. Choose a stage.</p>
+          <div class="ep-journey" data-ep-journey>
+            <svg class="ep-journey-curve" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="100" x2="800" y2="100" class="mid"/>
+              <path d="M100 40 C 200 40, 230 165, 300 165 S 430 95, 500 95 S 640 125, 700 120" class="line"/>
+              <circle cx="100" cy="40" r="7"/><circle cx="300" cy="165" r="7"/><circle cx="500" cy="95" r="7"/><circle cx="700" cy="120" r="7"/>
+            </svg>
+            <div class="ep-journey-stages" role="tablist" aria-label="Journey stages">
+              <button type="button" role="tab" aria-selected="true" aria-controls="jp" data-what="Wishes to visit the temple" data-feel="Hopeful" data-insight="Faith is strong">01<b>Desire</b></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="jp" data-what="Asks family for help" data-feel="Frustrated" data-insight="Feels like a burden">02<b>Dependence</b></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="jp" data-what="Watches a bhajan on the phone" data-feel="Calm but incomplete" data-insight="Misses the sensory cues">03<b>Substitution</b></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="jp" data-what="Prays alone" data-feel="Peace and longing" data-insight="Seeks connection">04<b>Reflection</b></button>
+            </div>
+            <dl class="ep-journey-detail" id="jp" role="tabpanel" aria-live="polite">
+              <div><dt>What happens</dt><dd data-k="what">Wishes to visit the temple</dd></div>
+              <div><dt>Emotion</dt><dd data-k="feel">Hopeful</dd></div>
+              <div><dt>Insight</dt><dd data-k="insight">Faith is strong</dd></div>
+            </dl>
+            <p class="ep-journey-end">Elders settle for a less satisfying substitute.</p>
+          </div>
+
+          <h3 class="pj-h3">A day with Shanta</h3>
+          <p>A visual storyboard of Shanta Mehra, the devoted elder.</p>
+          <div class="ep-rail" data-ep-rail>
+            <div class="ep-rail-track" tabindex="0" role="region" aria-label="Storyboard, 8 frames. Use the buttons or scroll sideways.">
+              <figure><img src="images/e-pilgrim/story-1.jpg" width="800" height="687" alt="Shanta lights a diya at her home shrine in the morning" loading="lazy"><figcaption><b>Begins the day with devotion</b><span>Peace, nostalgia</span></figcaption></figure>
+              <figure><img src="images/e-pilgrim/story-2.jpg" width="800" height="687" alt="Shanta looks at a framed picture of a temple" loading="lazy"><figcaption><b>Wants to visit the temple</b><span>Hopeful</span></figcaption></figure>
+              <figure><img src="images/e-pilgrim/story-3.jpg" width="800" height="687" alt="Shanta stands up slowly, struggling with her knees" loading="lazy"><figcaption><b>Mobility challenges appear</b><span>Frustration, sadness</span></figcaption></figure>
+              <figure><img src="images/e-pilgrim/story-4.jpg" width="800" height="687" alt="Shanta holds her phone, thinking about calling her family" loading="lazy"><figcaption><b>Thinks about asking family</b><span>Unsure</span></figcaption></figure>
+              <figure><img src="images/e-pilgrim/story-5.jpg" width="800" height="687" alt="A family member walks past Shanta, busy and in a hurry" loading="lazy"><figcaption><b>Family can’t come with her</b><span>Disappointment</span></figcaption></figure>
+              <figure><img src="images/e-pilgrim/story-6.jpg" width="800" height="687" alt="Shanta watches an online darshan on a tablet with folded hands" loading="lazy"><figcaption><b>Turns to an online darshan</b><span>Calm but unfulfilled</span></figcaption></figure>
+              <figure><img src="images/e-pilgrim/story-7.jpg" width="800" height="687" alt="Shanta prays quietly with her eyes closed" loading="lazy"><figcaption><b>Prays quietly</b><span>Peace and longing</span></figcaption></figure>
+              <figure><img src="images/e-pilgrim/story-8.jpg" width="800" height="687" alt="Shanta sits by a window next to a lamp, missing her temple visits" loading="lazy"><figcaption><b>Accepts it, but misses the temple</b><span>Nostalgia, hope</span></figcaption></figure>
+            </div>
+            <div class="ep-rail-bar">
+              <p class="ep-rail-count" aria-live="polite"><b>1</b> of 8</p>
+              <div class="ep-rail-btns">
+                <button type="button" class="pj-round" data-dir="-1" aria-label="Previous frame"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="pj-round" data-dir="1" aria-label="Next frame"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Concept -->
+        <section class="pj-sec" id="concept" aria-labelledby="h-concept">
+          <h2 class="pj-h" id="h-concept">The concept</h2>
+          <p class="pj-big">Bridging devotion and accessibility for the elderly.</p>
+
+          <ol class="ep-opps">
+            <li><span class="ep-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4c1.8 2.3 2.6 4 2.6 5.4A2.6 2.6 0 0 1 12 12a2.6 2.6 0 0 1-2.6-2.6C9.4 8 10.2 6.3 12 4z"/><path d="M4.5 14.5h15l-2 4.5h-11z"/></svg></span><p class="ep-opp-k">Sensory</p><b>Recreate the atmosphere at home</b><span class="small">Bring the temple’s sound, light and rhythm.</span></li>
+            <li><span class="ep-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.8"/><path d="M12 9.5v6M8 21l4-5.5 4 5.5M7.5 12.5h9"/></svg></span><p class="ep-opp-k">Dignity</p><b>Enable independence</b><span class="small">Simple flows that need no family help.</span></li>
+            <li><span class="ep-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.5 18.5c.5-3 2.2-4.8 4.5-4.8s4 1.8 4.5 4.8M11.5 18.5c.5-3 2.2-4.8 4.5-4.8s4 1.8 4.5 4.8"/></svg></span><p class="ep-opp-k">Community</p><b>Connect socially</b><span class="small">Shared devotion, group bhajans, belonging.</span></li>
+            <li><span class="ep-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M9 21h6M12 17v4M8 11h8"/></svg></span><p class="ep-opp-k">Simplicity</p><b>Simplify technology</b><span class="small">Clear visuals, large text, voice or guided help.</span></li>
+          </ol>
+
+          <h3 class="pj-h3">Four directions, one choice</h3>
+          <p>We explored four ways to bring the temple home. Each is worth doing, but one could carry all four opportunities at once.</p>
+          <div class="ep-dirs">
+            <figure class="ep-dir"><img src="images/e-pilgrim/concept-sound.jpg" width="700" height="700" alt="Concept art: Sacred Sound Window, a daily sonic sanctuary of temple bells, chants and qawwali" loading="lazy"><figcaption><b>Sacred sound window</b><span>A sound-based daily devotion ambience</span></figcaption></figure>
+            <figure class="ep-dir"><img src="images/e-pilgrim/concept-kit.jpg" width="700" height="700" alt="Concept art: a Festival from Home kit, a red box of puja items" loading="lazy"><figcaption><b>Festival from home kit</b><span>The joy and rituals of temple visits, at home</span></figcaption></figure>
+            <figure class="ep-dir"><img src="images/e-pilgrim/concept-guide.jpg" width="700" height="700" alt="Concept art: a small round Om device, the guided ritual companion" loading="lazy"><figcaption><b>Guided ritual companion</b><span>A step-by-step puja guide</span></figcaption></figure>
+            <figure class="ep-dir is-pick"><img src="images/e-pilgrim/concept-vr.jpg" width="1000" height="562" alt="Concept art: a 360 degree view of a lit temple courtyard at night, the 360° darshan experience" loading="lazy"><figcaption><b>360° darshan in VR</b><span>Immersive temple visuals</span></figcaption><span class="ep-pick">Chosen</span></figure>
+          </div>
+
+          <h3 class="pj-h3">It already works at Kashi</h3>
+          <div class="ep-ref">
+            <figure class="pj-fig zoom"><img src="images/e-pilgrim/ref-kashi.jpg" width="1000" height="469" alt="Devotees at Kashi Vishwanath temple wearing VR headsets during the VR darshan" loading="lazy"><figcaption>VR darshan at Kashi Vishwanath, 2024.</figcaption></figure>
+            <div>
+              <p>The Kashi Vishwanath temple trust introduced an 11-minute, 50-second VR darshan, where devotees watch the aarti and the inner sanctum through a headset.</p>
+              <ul class="pj-list">
+                <li>A real shift toward inclusive, immersive pilgrimage</li>
+                <li>Elders can take part without strain, queues or travel</li>
+                <li>The emotional, ritual and sensory depth must be kept, not just the visuals</li>
+                <li>The tech must be simple, comfortable and elder-friendly to mean anything</li>
+              </ul>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- App design -->
+        <section class="pj-sec" id="design" aria-labelledby="h-design">
+          <h2 class="pj-h" id="h-design">App design</h2>
+          <p>The VR darshan needs a way in: a booking app an elder can use alone. We coded everything we heard and grouped it into five themes. Choose a theme to see what went into it.</p>
+
+          <div class="ep-themes" data-ep-themes>
+            <div class="ep-themes-bar" role="tablist" aria-label="Affinity themes">
+              <button type="button" role="tab" aria-selected="true" aria-controls="th-1" id="tt-1">Onboarding and personalisation</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="th-2" id="tt-2">Discovery and recommendations</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="th-3" id="tt-3">Search and navigation</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="th-4" id="tt-4">Temple exploration</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="th-5" id="tt-5">Booking and pre-experience</button>
+            </div>
+            <div class="ep-themes-panels">
+              <div role="tabpanel" id="th-1" aria-labelledby="tt-1"><ul class="ep-codes"><li>Welcome screen</li><li>Log in or register</li><li>Language</li><li>Prayer time</li><li>Experience type</li><li>Ritual services</li></ul></div>
+              <div role="tabpanel" id="th-2" aria-labelledby="tt-2" hidden><ul class="ep-codes"><li>Recommendations</li><li>Featured temples</li><li>Morning prayer</li><li>Activity cards</li><li>Upcoming events</li><li>Categories</li></ul></div>
+              <div role="tabpanel" id="th-3" aria-labelledby="tt-3" hidden><ul class="ep-codes"><li>Search</li><li>Events</li><li>Home</li><li>Profile</li><li>Recent</li><li>Popular</li></ul></div>
+              <div role="tabpanel" id="th-4" aria-labelledby="tt-4" hidden><ul class="ep-codes"><li>Temple tabs</li><li>Details</li><li>Overview</li><li>Rituals</li><li>Events</li><li>Action buttons</li><li>Live events</li><li>360° tour</li></ul></div>
+              <div role="tabpanel" id="th-5" aria-labelledby="tt-5" hidden><ul class="ep-codes"><li>Date and time calendar</li><li>Select activity</li><li>Select ritual</li><li>Confirm</li><li>Instructions screen</li></ul></div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Shanta books a morning prayer</h3>
+          <p>The booking journey, mapped stage by stage. Hover, tap or tab through the steps.</p>
+          <div class="pj-build ep-build ep-build-q" data-build>
+            <div class="pj-build-line" aria-hidden="true"><i></i><span class="pj-build-spark"></span></div>
+            <ol class="pj-build-track">
+              <li class="pj-build-step" data-phase="Before the app">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>
+                  <span class="pj-build-num">01</span>
+                  <b class="pj-build-name">Awareness</b>
+                  <span class="pj-build-tool">“Finally, a way to pray at my favourite temple without leaving home.”</span>
+                </button>
+                <p class="pj-build-note">Shanta hears about E-Pilgrim from family or her temple community, and sees the promise: virtual temple visits at home.</p>
+              </li>
+              <li class="pj-build-step" data-phase="In the app">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 18h3M9.5 8.5h5M9.5 11.5h3"/></svg></span>
+                  <span class="pj-build-num">02</span>
+                  <b class="pj-build-name">Onboarding</b>
+                  <span class="pj-build-tool">“The questions felt personal, like someone understands my prayer routine.”</span>
+                </button>
+                <p class="pj-build-note">She registers with her phone number and answers three questions: language, preferred time, and ritual or virtual tour. Large text and voice guidance ease her low digital literacy.</p>
+              </li>
+              <li class="pj-build-step" data-phase="In the app">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
+                  <span class="pj-build-num">03</span>
+                  <b class="pj-build-name">Exploration</b>
+                  <span class="pj-build-tool">“Scrolling showed temples I love right away. No confusion finding morning prayer.”</span>
+                </button>
+                <p class="pj-build-note">Home shows personal picks, featured temples and morning prayer cards. She searches for a temple and compares rituals and events.</p>
+              </li>
+              <li class="pj-build-step" data-phase="In the app">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></span>
+                  <span class="pj-build-num">04</span>
+                  <b class="pj-build-name">Interaction</b>
+                  <span class="pj-build-tool">“The calendar was so easy to tap, even with shaky hands. I felt in control.”</span>
+                </button>
+                <p class="pj-build-note">She opens a temple, taps Book a ritual, chooses Morning prayer and picks a date and time on a large calendar. One-tap confirmations build her confidence.</p>
+              </li>
+              <li class="pj-build-step" data-phase="In VR">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.8-2.2a1.9 1.9 0 0 0-3 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/></svg></span>
+                  <span class="pj-build-num">05</span>
+                  <b class="pj-build-name">Conversion</b>
+                  <span class="pj-build-tool">“Clear steps made VR simple. I heard familiar chants instantly. Pure peace without travel stress.”</span>
+                </button>
+                <p class="pj-build-note">She confirms, reads the headset steps, taps Start and joins the prayer, feeling spiritually connected.</p>
+              </li>
+            </ol>
+            <div class="pj-build-phases" aria-hidden="true"><span data-phase="Before the app" style="--n:1">Before</span><span data-phase="In the app" style="--n:3">In the app</span><span data-phase="In VR" style="--n:1">In VR</span></div>
+            <div class="pj-build-detail" aria-live="polite">
+              <p class="pj-build-dnum">01</p>
+              <div><p class="pj-build-dhead"><b></b></p><p class="pj-build-dtext"></p><p class="pj-build-dtool ep-build-quote"></p></div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Structure</h3>
+          <div class="pj-tabs ep-struct" data-tabs>
+            <div class="pj-tabbar" role="tablist" aria-label="App structure">
+              <button role="tab" aria-selected="true">Site map</button>
+              <button role="tab">User flow</button>
+              <button role="tab">Task flows</button>
+              <span class="pj-tabpill" aria-hidden="true"></span>
+            </div>
+            <div class="pj-panels">
+              <div class="pj-panel" role="tabpanel" aria-label="Site map">
+                <div class="ep-sm">
+                  <p class="ep-sm-root"><span>E-Pilgrim One</span></p>
+                  <ol class="ep-sm-cols">
+                    <li style="--i:0"><p class="ep-sm-h"><b>01</b>Onboarding</p>
+                      <ul>
+                        <li>Welcome<small>A short introduction to the app</small></li>
+                        <li>Log in or register</li>
+                        <li>Three questions<small>Spiritual interests, favourite deities, how often you visit temples</small></li>
+                      </ul>
+                    </li>
+                    <li style="--i:1"><p class="ep-sm-h"><b>02</b>Home</p>
+                      <ul>
+                        <li>Recommendations</li>
+                        <li>Featured temples</li>
+                        <li>Morning prayer</li>
+                        <li>Activity cards<small>Today’s mantra, Did you know?, Temple of the day</small></li>
+                        <li>Upcoming events<small>Festive, cultural, meditation, special</small></li>
+                        <li>Explore categories<small>By deity, region, architecture or practice</small></li>
+                      </ul>
+                    </li>
+                    <li style="--i:2"><p class="ep-sm-h"><b>03</b>Temple detail</p>
+                      <ul>
+                        <li>Overview<small>Location, deity, opening hours, history</small></li>
+                        <li>Details<small>Architecture, significance, contact, facilities</small></li>
+                        <li>Rituals and events</li>
+                        <li>Virtual tour<small>Guided walkthrough, 360° views, hotspots</small></li>
+                        <li>Booking<small>Ritual, date and time, confirmation, instructions</small></li>
+                        <li>Live streams</li>
+                      </ul>
+                    </li>
+                    <li style="--i:3"><p class="ep-sm-h"><b>04</b>Search</p>
+                      <ul>
+                        <li>Recent searches</li>
+                        <li>Popular searches</li>
+                      </ul>
+                    </li>
+                    <li style="--i:4"><p class="ep-sm-h"><b>05</b>Events list</p>
+                      <ul>
+                        <li>Upcoming and past events</li>
+                        <li>Filters<small>By date, type or location</small></li>
+                      </ul>
+                    </li>
+                    <li style="--i:5"><p class="ep-sm-h"><b>06</b>Profile</p>
+                      <ul>
+                        <li>Personal details</li>
+                        <li>Saved preferences</li>
+                        <li>Past bookings</li>
+                        <li>Settings and notifications</li>
+                      </ul>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="pj-panel" role="tabpanel" aria-label="User flow" hidden>
+                <div class="ep-uf">
+                  <div class="ep-uf-row" style="--i:0">
+                    <p class="ep-uf-k"><b>01</b>Get in</p>
+                    <ol class="ep-uf-line">
+                      <li><span>Open the app</span></li>
+                      <li><span>Welcome</span></li>
+                      <li><span>Log in or register</span></li>
+                      <li><span>Three questions</span></li>
+                      <li><span class="key">Home</span></li>
+                    </ol>
+                  </div>
+                  <div class="ep-uf-row" style="--i:1">
+                    <p class="ep-uf-k"><b>02</b>Find a temple</p>
+                    <ol class="ep-uf-line">
+                      <li><span class="key">Home</span></li>
+                      <li class="fork"><ul aria-label="Any one of"><li>Search</li><li>Explore categories</li><li>Featured temples</li><li>Upcoming events</li></ul></li>
+                      <li><span class="key">Temple detail</span></li>
+                    </ol>
+                  </div>
+                  <div class="ep-uf-row" style="--i:2">
+                    <p class="ep-uf-k"><b>03</b>Take part</p>
+                    <ol class="ep-uf-line">
+                      <li><span class="key">Temple detail</span></li>
+                      <li class="fork"><ul aria-label="Any one of"><li>Virtual tour</li><li class="go">Book a ritual</li><li>Watch live</li></ul></li>
+                    </ol>
+                  </div>
+                  <div class="ep-uf-row" style="--i:3">
+                    <p class="ep-uf-k"><b>04</b>Book a ritual</p>
+                    <ol class="ep-uf-line">
+                      <li><span>Pick a ritual</span></li>
+                      <li><span>Date and time</span></li>
+                      <li><span>Confirm</span></li>
+                      <li><span class="key">Instructions</span></li>
+                    </ol>
+                  </div>
+                  <div class="ep-uf-row" style="--i:4">
+                    <p class="ep-uf-k"><b>05</b>Any time</p>
+                    <ol class="ep-uf-line ep-uf-any">
+                      <li><span>Events list</span></li>
+                      <li><span>Profile</span></li>
+                      <li><span>Settings and notifications</span></li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pj-panel" role="tabpanel" aria-label="Task flows" hidden>
+                <div class="ep-tf">
+                  <p class="ep-sm-root"><span>Home</span></p>
+                  <ol class="ep-tf-cols">
+                    <li style="--i:0"><p class="ep-tf-h"><b>Task 01</b>Perform a morning prayer</p>
+                      <ol>
+                        <li>Open Morning prayer</li>
+                        <li>Choose a prayer or mantra</li>
+                        <li>Pray along</li>
+                        <li>Complete the prayer</li>
+                      </ol>
+                    </li>
+                    <li style="--i:1"><p class="ep-tf-h"><b>Task 02</b>Register for an upcoming event</p>
+                      <ol>
+                        <li>Open the events list</li>
+                        <li>Select an event</li>
+                        <li>Review the details</li>
+                        <li>Register</li>
+                        <li>See the confirmation</li>
+                      </ol>
+                    </li>
+                    <li style="--i:2"><p class="ep-tf-h"><b>Task 03</b>Book a virtual tour</p>
+                      <ol>
+                        <li>Go to the temple detail</li>
+                        <li>Start the virtual tour</li>
+                        <li>Choose a tour activity</li>
+                        <li>Confirm and continue</li>
+                        <li>Read the instructions</li>
+                      </ol>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">From wireframes to E-Pilgrim One</h3>
+          <p>Low- and mid-fidelity wireframes set the layout. E-Pilgrim One, the final version, turned them into a warm olive and cream interface built for readers aged 60 and over.</p>
+          <div class="ep-wires">
+            <figure><img src="images/e-pilgrim/wf-6.jpg" width="440" height="956" alt="Low fidelity wireframe of the splash screen with a temple arch" loading="lazy"><figcaption>Splash</figcaption></figure>
+            <figure><img src="images/e-pilgrim/wf-4.jpg" width="440" height="967" alt="Low fidelity wireframe of the search screen with filter boxes" loading="lazy"><figcaption>Search</figcaption></figure>
+            <figure><img src="images/e-pilgrim/wf-9.jpg" width="440" height="2183" alt="Mid fidelity wireframe of the home feed with featured temples and a virtual satsang card" loading="lazy"><figcaption>Home</figcaption></figure>
+            <figure><img src="images/e-pilgrim/wf-8.jpg" width="440" height="956" alt="Mid fidelity wireframe: add more virtual experiences list" loading="lazy"><figcaption>Experiences</figcaption></figure>
+            <figure><img src="images/e-pilgrim/wf-2.jpg" width="440" height="1104" alt="Mid fidelity wireframe of the booking confirmation: Thank you for your patience" loading="lazy"><figcaption>Confirmed</figcaption></figure>
+          </div>
+
+          <div class="ep-final">
+            <figure><span class="ep-shot"><img src="images/e-pilgrim/s01-splash.webp" width="390" height="844" alt="E-Pilgrim One: olive splash screen with the pilgrim logo and the line Darshan from home, made simple" loading="lazy"></span><figcaption>Splash</figcaption></figure>
+            <figure><span class="ep-shot"><img src="images/e-pilgrim/s05-language.webp" width="390" height="844" alt="E-Pilgrim One: language picker with four large tiles in each language’s own script, Hindi selected" loading="lazy"></span><figcaption>Language</figcaption></figure>
+            <figure><span class="ep-shot"><img src="images/e-pilgrim/s12-temple.webp" width="390" height="844" alt="E-Pilgrim One: Sai Mandir detail with tags, an overview and today’s slots" loading="lazy"></span><figcaption>Temple</figcaption></figure>
+            <figure><span class="ep-shot"><img src="images/e-pilgrim/s15-confirmed.webp" width="390" height="844" alt="E-Pilgrim One: booking confirmed with headset delivery and reminder notices and clear next steps" loading="lazy"></span><figcaption>Confirmed</figcaption></figure>
+          </div>
+
+          <h3 class="pj-h3">A design system for older eyes and hands</h3>
+          <p>A warm olive and cream palette, one clear typeface and four rules every screen is checked against. Choose a colour to see the logo on it and copy its code.</p>
+          <div class="ep-id" data-ep-id>
+            <div class="ep-id-stage" style="--bg: #39411F; --fg: #F4F0E6">
+              <svg class="ep-id-mark" viewBox="0 0 127 40" role="img" aria-label="pilgrim"><path fill="currentColor" d="M56.4966 39.9535C58.6385 39.7189 60.2203 39.1925 61.857 38.1627C63.6419 37.0413 65.0534 35.3191 65.7949 33.3567C66.1409 32.4355 66.1464 32.4241 66.3166 31.5773C66.5912 30.1698 66.6132 29.7865 66.6132 25.8959C66.6132 21.8623 66.6407 22.1083 66.2452 22.5661C65.8992 22.9666 65.1193 23.4014 64.3339 23.6302C64.0648 23.7103 63.6419 23.7332 61.9394 23.7561L59.8743 23.7904L59.6326 23.9964C58.5507 24.9176 57.3808 25.4268 55.9364 25.5927C54.448 25.7701 52.5477 25.1064 51.3449 23.9907L51.0978 23.7618H49.203C47.1928 23.7618 46.8743 23.7275 46.1987 23.4643C45.644 23.2469 45.0783 22.8864 44.7323 22.526C44.6005 22.3944 44.584 22.526 44.6774 22.9437C45.0948 24.8375 46.2152 26.6512 47.7585 27.9385C49.5984 29.4775 51.8447 30.3472 54.5633 30.5761C56.7602 30.7591 59.1274 30.1355 60.8135 28.9283C61.0496 28.7624 61.2748 28.6308 61.3078 28.6422C61.4341 28.688 61.2803 30.1298 61.0826 30.7363C60.5828 32.2982 59.6162 33.4482 58.1827 34.192C56.7602 34.9243 55.0796 35.0903 53.0585 34.684C51.5811 34.3923 50.3014 33.74 49.1755 32.7159C48.7197 32.2982 48.4286 32.1552 48.0057 32.1266C47.6102 32.098 47.3027 32.2124 46.4294 32.7044C46.1548 32.8589 45.6001 33.1621 45.1882 33.3796C44.3644 33.8144 44.1886 33.9574 44.0568 34.2721C43.8261 34.8557 43.9854 35.3535 44.6335 36.0457C45.0783 36.5206 45.1717 36.6064 45.7429 37.0756C47.6322 38.6147 50.5321 39.6789 53.5967 39.9478C54.3656 40.0164 55.887 40.0164 56.4966 39.9535ZM4.49657 38.34C4.77118 38.1913 5.06776 37.8251 5.16113 37.5047C5.19957 37.356 5.22703 35.9885 5.24351 33.0306C5.25998 30.6848 5.28195 28.7395 5.29294 28.6994C5.30941 28.6537 5.43024 28.7109 5.63345 28.8539C8.5553 30.885 12.3504 31.1711 16.0576 29.6435C19.5342 28.2131 21.9123 25.0778 22.5164 21.13C22.6263 20.4205 22.6098 18.1091 22.4945 17.4568C21.9727 14.5446 20.6491 12.2617 18.5291 10.6025C16.3652 8.90899 13.8717 8.13659 10.8236 8.21669C9.59881 8.2453 9.17591 8.30824 7.98411 8.62864C3.64528 9.79009 0.619087 13.1886 0.0478993 17.5255C0.0039618 17.8802 -0.00702253 20.5922 0.00396185 27.7382L0.0204384 37.4647L0.157743 37.745C0.234634 37.8995 0.366446 38.0826 0.459813 38.157C0.855251 38.4659 0.833282 38.4659 2.60177 38.4659C4.20548 38.4659 4.26041 38.4602 4.49657 38.34ZM29.8485 30.433C30.0023 30.3586 30.2165 30.187 30.3263 30.0497C30.7218 29.5748 30.6998 30.2843 30.6833 19.5509L30.6668 9.88735L30.546 9.6585C30.3758 9.32093 29.9913 8.97764 29.6618 8.86322C29.4201 8.7774 29.1785 8.76595 27.9098 8.78312C26.5202 8.80028 26.4269 8.806 26.2127 8.92615C25.9161 9.09207 25.625 9.43536 25.4987 9.77865C25.3998 10.0476 25.3943 10.3794 25.3943 19.6996C25.3943 27.784 25.4053 29.3746 25.4712 29.5691C25.603 29.9639 25.8117 30.2156 26.1578 30.3987L26.4818 30.5703H28.0251C29.53 30.5703 29.5739 30.5646 29.8485 30.433ZM39.1687 30.4273C39.4708 30.2957 39.7289 30.0325 39.8717 29.7007L40.0036 29.3974V15.9521C40.0036 1.16789 40.031 2.2664 39.6576 1.8373C39.2511 1.36814 39.2237 1.36242 37.3948 1.36242C35.9668 1.36242 35.7526 1.37386 35.5714 1.4654C35.3297 1.57983 35.0167 1.88879 34.8848 2.15197C34.7915 2.32362 34.786 3.0388 34.786 15.9578V29.5805L34.9507 29.8609C35.0661 30.0497 35.2144 30.2042 35.4176 30.33L35.7142 30.5131H37.3453C38.669 30.5131 39.0095 30.496 39.1687 30.4273ZM75.5325 30.3186C75.8071 30.1984 76.1202 29.8838 76.2465 29.5977C76.3618 29.3459 76.3618 29.2716 76.3893 23.0753C76.4222 16.8446 76.4222 16.8103 76.5431 16.3526C76.8836 15.0653 77.6195 14.104 78.6686 13.5777C79.2562 13.2859 79.6462 13.1886 80.481 13.1257C81.3103 13.0685 81.5355 12.9483 81.7716 12.462C81.9035 12.1874 81.9089 12.1302 81.9254 10.86C81.9474 9.33809 81.9089 9.06347 81.6343 8.7259C81.2938 8.31396 81.0357 8.22814 80.2064 8.23958C78.1413 8.26819 75.862 9.14929 74.3297 10.511C74.1485 10.6712 73.9672 10.8257 73.9288 10.86C73.8904 10.8943 73.6487 11.1632 73.3851 11.4607C72.2702 12.7423 71.6001 14.1784 71.1882 16.1523C71.0948 16.61 71.0893 17.0449 71.0893 22.9894C71.0893 29.9238 71.0729 29.5863 71.4079 29.981C71.7484 30.3815 71.8198 30.3987 73.6871 30.3987C74.9778 30.3987 75.3897 30.3815 75.5325 30.3186ZM90.0484 30.1126C90.2021 30.0211 90.3944 29.8609 90.4658 29.7579C90.7678 29.3231 90.7514 29.9467 90.7514 19.5852V10.0018L90.5976 9.67566C90.2461 8.93187 89.955 8.82889 88.17 8.82889C86.6926 8.82889 86.451 8.86894 86.094 9.17217C85.6821 9.53262 85.6052 9.76148 85.5503 10.7799C85.5228 11.2777 85.5118 15.6202 85.5173 20.4262C85.5338 28.8653 85.5393 29.18 85.6381 29.4261C85.77 29.7579 86.0226 30.0382 86.3027 30.1756C86.5004 30.2728 86.6817 30.2843 88.1426 30.2843H89.7628L90.0484 30.1126ZM98.4844 29.878C98.7864 29.7178 99.0006 29.5119 99.1434 29.2258L99.2643 28.9969L99.2917 22.875C99.3247 16.7817 99.3247 16.7531 99.44 16.3583C99.9178 14.7963 100.808 13.8752 102.395 13.3088C103.004 13.0914 104.202 13.0799 104.822 13.2802C106.064 13.6864 107.008 14.4988 107.525 15.6031C107.964 16.5471 107.936 16.0722 107.969 22.9036L107.997 28.9969L108.129 29.2716C108.2 29.4203 108.337 29.6091 108.431 29.6835C108.815 29.9867 108.892 29.9982 110.589 29.9982C112.38 29.9982 112.456 29.981 112.83 29.5233C113.203 29.0713 113.187 29.3345 113.187 22.9666C113.187 16.8961 113.187 16.8275 113.44 16.0608C114.077 14.0983 116.043 12.8682 118.091 13.1486C118.372 13.1886 118.707 13.263 118.844 13.3145C118.981 13.3717 119.14 13.4289 119.201 13.4461C119.377 13.5033 119.778 13.7436 120.135 14.0068C120.865 14.5446 121.409 15.3628 121.716 16.3812C121.826 16.7416 121.832 16.9133 121.859 22.875L121.892 28.9969L122.013 29.2315C122.156 29.5119 122.452 29.7922 122.727 29.9124C123.018 30.0382 125.896 30.0382 126.187 29.9124C126.5 29.7751 126.742 29.5576 126.879 29.2945L127 29.0542V22.3601C127 14.8993 127.022 15.42 126.615 14.1212C125.792 11.4836 123.364 9.33237 120.354 8.55426C119.289 8.27963 118.86 8.22814 117.581 8.22814C116.559 8.22814 116.323 8.2453 115.812 8.35973C114 8.76595 112.5 9.57839 111.232 10.8428C110.985 11.0889 110.754 11.2891 110.721 11.2891C110.683 11.2891 110.424 11.0717 110.139 10.8028C108.782 9.5269 107.036 8.68013 105.004 8.30824C104.471 8.21097 102.878 8.21097 102.203 8.30824C97.8088 8.94332 94.4751 12.256 94.0741 16.3755C93.9753 17.3939 93.9972 28.7223 94.1016 29.0255C94.2224 29.3803 94.4806 29.6835 94.7991 29.8494L95.0847 29.9982H96.6664C98.1713 29.9982 98.2647 29.9925 98.4844 29.878ZM10.4556 25.5641C7.67105 25.1235 5.64444 23.0638 5.23802 20.2603C5.13366 19.5623 5.13366 19.2705 5.23802 18.5668C5.43573 17.1822 6.00143 15.9978 6.91863 15.0252C7.92919 13.9553 9.07705 13.3545 10.4776 13.1486C11.3453 13.017 11.6419 13.0341 12.625 13.2458C15.3821 13.8466 17.4087 16.4155 17.4032 19.3048C17.3977 22.2342 15.4645 24.7459 12.6799 25.4382C11.8177 25.6556 11.2355 25.69 10.4556 25.5641ZM52.4983 22.8121C52.696 22.732 52.9926 22.5832 53.1573 22.4802C54.9148 21.3588 55.7771 21.3131 57.3863 22.2456C57.7873 22.4802 58.6111 22.8235 58.9516 22.9036C59.3086 22.9837 62.527 23.0238 63.4552 22.9608C64.7843 22.8693 65.5917 22.4402 66.2892 21.4561C67.0361 20.4091 67.1514 19.9742 67.2283 17.8745C67.3107 15.6546 67.2448 14.3272 67.0141 13.6234C66.5748 12.3018 65.5312 11.1976 64.2955 10.7398C63.5376 10.4595 63.5101 10.4595 58.8967 10.4595C56.5076 10.4595 54.2338 10.4824 53.8439 10.5167L53.1299 10.5682L53.5143 10.6083C53.7285 10.6311 54.135 10.6483 54.4205 10.654C54.7061 10.6597 54.9807 10.6884 55.0247 10.717C55.0906 10.7627 55.0796 10.7742 54.9698 10.7742C54.6842 10.7799 54.5853 10.8428 54.481 11.0946C54.4205 11.2319 54.3711 11.3978 54.3711 11.4607C54.3656 11.5237 54.3656 11.6324 54.3656 11.701C54.3601 11.8784 54.0251 12.3418 53.5967 12.7538C53.5198 12.8282 53.3056 13.0341 53.1244 13.2229C52.9377 13.406 52.7454 13.5777 52.696 13.5948C52.6466 13.6177 52.6081 13.6692 52.6081 13.7093C52.6081 13.755 52.5038 13.8237 52.3775 13.8637C52.2456 13.9038 52.0919 13.9896 52.026 14.0468C51.9655 14.1041 51.8941 14.1498 51.8722 14.1498C51.7898 14.1498 51.0429 14.5103 51.0264 14.556C51.0154 14.5847 50.9605 14.6075 50.9001 14.6075C50.8451 14.6075 50.5431 14.6934 50.2355 14.8021C49.6863 14.9909 49.4556 15.0424 48.8185 15.0996C48.6538 15.1167 48.4835 15.1568 48.445 15.1968C48.4011 15.2312 48.2803 15.2541 48.1759 15.2483C48.0716 15.2369 47.9562 15.2541 47.9178 15.2884C47.8025 15.3857 46.2537 15.4829 44.7708 15.4829H44.2655L44.2325 15.6431C44.1776 15.912 44.0952 15.7747 44.0952 15.4143C44.0952 15.2312 44.0788 14.8421 44.0568 14.5446C44.0183 14.0125 44.0183 14.0125 43.9689 14.2929C43.8755 14.8536 43.8041 18.7785 43.8755 19.2133C44.0513 20.266 44.293 20.8782 44.7982 21.5419C45.4628 22.4116 46.358 22.8807 47.5004 22.9666C47.8189 22.9894 48.9888 22.9952 50.1092 22.978C52.0919 22.9494 52.1523 22.9437 52.4983 22.8121ZM68.6233 20.0715C69.0188 19.9056 69.3483 19.4879 69.5021 18.9615C69.6449 18.4695 69.5625 15.1968 69.3923 14.6247C69.189 13.961 68.7661 13.5319 68.184 13.4175C67.8489 13.3488 67.6567 13.2229 67.6567 13.0799C67.6567 12.7481 67.0032 11.7068 66.4649 11.1632C65.8992 10.6025 65.5807 10.3851 64.8063 10.0304C64.4603 9.87591 64.0099 9.64133 63.8067 9.51546C63.1147 9.08635 62.2359 8.72018 61.3682 8.49704C61.0222 8.4055 60.6542 8.37689 59.6381 8.34829C58.9296 8.33112 57.9905 8.29107 57.5511 8.25674C56.5186 8.18809 54.0361 8.18809 53.1573 8.25674C52.7784 8.28535 51.9655 8.3254 51.3449 8.34257C50.6694 8.36545 50.0543 8.41122 49.8071 8.46844C49.0162 8.64008 48.0771 9.0463 47.1104 9.62989C46.9017 9.76148 46.6381 9.8988 46.5228 9.93885C45.8967 10.1734 44.9905 10.7742 44.6005 11.2262C44.2435 11.6324 43.7382 12.4448 43.6504 12.7366C43.557 13.0742 43.7822 12.8625 44.0074 12.4048C44.1831 12.0443 44.3479 11.8212 44.7818 11.3692C45.2761 10.8543 45.3914 10.7685 45.9077 10.5053C46.9402 9.98462 47.5224 9.88735 50.3838 9.74432C51.9051 9.66994 60.429 9.66994 61.4505 9.74432C62.4831 9.8187 63.7243 9.96173 64.0044 10.0361C65.0205 10.305 65.9761 10.8428 66.5089 11.4436C66.9482 11.9471 67.4041 12.7423 67.6073 13.3774C67.6567 13.5319 67.7556 13.8065 67.8215 13.9782C67.9313 14.27 67.9368 14.3901 67.9313 15.4658C67.9203 17.9603 67.8764 19.1618 67.794 19.6424C67.7501 19.9113 67.7116 20.1516 67.7116 20.1745C67.7116 20.2374 68.4201 20.1573 68.6233 20.0715ZM43.3813 20.0887C43.3758 20.0486 43.3373 19.8598 43.2879 19.671C43.178 19.2419 43.1066 14.1269 43.211 14.0182C43.2439 13.9839 43.2714 13.8981 43.2714 13.8237C43.2714 13.755 43.2989 13.6292 43.3373 13.5491C43.3703 13.469 43.3867 13.3946 43.3758 13.3774C43.3318 13.3317 42.6508 13.4632 42.4696 13.5491C42.2608 13.6521 41.9368 13.9896 41.8434 14.2013C41.805 14.2814 41.7501 14.3958 41.7226 14.4588C41.6457 14.6133 41.5578 16.8103 41.5798 18.0118C41.5963 18.9501 41.6128 19.0645 41.7226 19.2877C41.8764 19.5909 42.173 19.8884 42.4696 20.0372C42.7332 20.1688 43.3813 20.2031 43.3813 20.0887ZM42.8156 15.3113C42.7881 15.2884 42.6014 15.2655 42.3981 15.2598C41.8984 15.2483 41.7885 15.1797 41.7885 14.8879C41.7885 14.3443 42.162 13.7493 42.5025 13.7493C42.5904 13.7493 42.6782 13.7264 42.6947 13.6921C42.7442 13.6063 43.1066 13.6177 43.0792 13.7036C43.0682 13.7436 43.0462 14.0239 43.0298 14.3215C42.9968 14.8993 42.887 15.3914 42.8156 15.3113ZM68.2059 14.8879C68.2059 14.825 68.184 14.7277 68.1565 14.6762C68.129 14.6247 68.0906 14.4302 68.0741 14.2471C68.0357 13.961 68.0467 13.9152 68.1345 13.8866C68.1895 13.8695 68.2773 13.8294 68.3268 13.8008C68.5794 13.6635 68.898 13.8637 69.1286 14.3157C69.244 14.5503 69.1781 14.9852 69.0572 14.7735C69.0298 14.7334 68.9803 14.7563 68.9089 14.8364C68.8101 14.9451 68.7881 14.9508 68.7167 14.8764C68.6288 14.7849 68.3158 14.8478 68.3158 14.9565C68.3158 14.9852 68.2883 15.008 68.2609 15.008C68.2334 15.008 68.2059 14.9565 68.2059 14.8879ZM89.0433 6.94081C90.2681 6.61469 91.2127 5.59628 91.4653 4.33756C91.9761 1.79725 89.609 -0.376899 87.2309 0.452708C86.3356 0.761666 85.5063 1.6256 85.2097 2.5582C84.3969 5.08707 86.5883 7.59306 89.0433 6.94081ZM29.14 6.62614C30.6339 6.09976 31.5291 4.61791 31.3424 2.96442C31.1886 1.67137 30.4362 0.670123 29.2499 0.183801C28.8324 0.012158 28.7501 0.000715179 28.1404 0.000715179C27.6901 -0.00500625 27.3935 0.0236009 27.2013 0.0865367C26.1413 0.429823 25.3888 1.17933 25.0099 2.24924C24.7902 2.87287 24.7847 3.85124 24.9934 4.4806C25.3669 5.59628 26.0699 6.31718 27.1189 6.66046C27.6242 6.82066 28.6183 6.80922 29.14 6.62614Z"/></svg>
+              <p class="ep-id-tag">Darshan from home, made simple.</p>
+              <p class="ep-id-now" aria-live="polite">Olive 50 on Olive 800</p>
+            </div>
+            <div class="ep-id-pal" role="group" aria-label="Brand colours. Press one to show the logo on it and copy its code">
+              <button type="button" class="on" data-hex="#39411F" data-fg="#F4F0E6" data-name="Olive 800" style="--c: #39411F; --t: #F4F0E6"><span class="n">Olive 800</span><span class="h">#39411F</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#46502C" data-fg="#F4F0E6" data-name="Olive 700" style="--c: #46502C; --t: #F4F0E6"><span class="n">Olive 700</span><span class="h">#46502C</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#56602F" data-fg="#F4F0E6" data-name="Olive 600" style="--c: #56602F; --t: #F4F0E6"><span class="n">Olive 600</span><span class="h">#56602F</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#BDBB98" data-fg="#39411F" data-name="Olive 300" style="--c: #BDBB98; --t: #39411F"><span class="n">Olive 300</span><span class="h">#BDBB98</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#F4F0E6" data-fg="#39411F" data-name="Olive 50" style="--c: #F4F0E6; --t: #39411F"><span class="n">Olive 50</span><span class="h">#F4F0E6</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#5E5B4D" data-fg="#F4F0E6" data-name="Stone 500" style="--c: #5E5B4D; --t: #F4F0E6"><span class="n">Stone 500</span><span class="h">#5E5B4D</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#A8322A" data-fg="#F4F0E6" data-name="Red 600" style="--c: #A8322A; --t: #F4F0E6"><span class="n">Red 600</span><span class="h">#A8322A</span><span class="tag" aria-hidden="true">Copy</span></button>
+            </div>
+            <div class="ep-id-type">
+              <div class="ep-type-card"><span class="ep-type-aa" style="font-weight:600">Aa</span><p><b>Display · 32 / 40</b><small>Plus Jakarta Sans SemiBold, headings</small></p></div>
+              <div class="ep-type-card"><span class="ep-type-aa" style="font-weight:600;font-size:40px">Aa</span><p><b>Title · 18 / 24</b><small>SemiBold, buttons and card titles</small></p></div>
+              <div class="ep-type-card"><span class="ep-type-aa" style="font-weight:400;font-size:36px">Aa</span><p><b>Body · 16 / 24</b><small>Regular, reading text</small></p></div>
+            </div>
+            <div class="ep-id-rules">
+              <figure><span class="ep-id-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 34l8-20 8 20M13 27h10M30 22c1.5-1.5 3-2 5-2 3 0 4 2 4 4.5V34M39 28c-6 0-9 1-9 3.5 0 1.6 1.2 2.5 3 2.5 3 0 6-2 6-5"/></svg></span><figcaption><b>14px</b>Smallest text anywhere</figcaption></figure>
+              <figure><span class="ep-id-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="6"/><path d="M24 4v4M24 40v4M4 24h4M40 24h4"/></svg></span><figcaption><b>48px</b>Smallest touch target</figcaption></figure>
+              <figure><span class="ep-id-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 38V22c0-6.6 5.4-12 12-12h16"/><path d="M10 10h6M10 10v6" opacity=".45"/></svg></span><figcaption><b>12px</b>Corners on cards and fields, 24px on panels</figcaption></figure>
+              <figure><span class="ep-id-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c5 4.5 7 10 7 16s-2 11.5-7 16c-5-4.5-7-10-7-16s2-11.5 7-16z"/></svg></span><figcaption><b>4 languages</b>Each in its own script</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prototype -->
+        <section class="pj-sec" id="prototype" aria-labelledby="h-proto">
+          <h2 class="pj-h" id="h-proto">Prototype</h2>
+          <p>Walk through E-Pilgrim One the way Shanta would, from opening the app to joining the aarti. Use the steps, the buttons or your arrow keys.</p>
+
+          <div class="ep-phone" data-ep-phone>
+            <ol class="ep-phone-steps" role="tablist" aria-label="Booking flow steps" aria-orientation="vertical">
+              <li><button type="button" role="tab" aria-selected="true" aria-controls="ep-phone-panel" data-img="s01-splash" data-alt="Splash screen in deep olive: the pilgrim logo and the line Darshan from home, made simple" data-note="One promise on the first screen, in large cream type on deep olive. Nothing to tap until it’s ready."><span>01</span>Open the app</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s02-onb1" data-alt="Onboarding: Visit sacred temples from your home, with Next and Skip" data-note="Three short intro cards. A progress bar shows how many are left, and Skip is always there."><span>02</span>Get to know it</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s05-language" data-alt="Language: four large tiles for Hindi, English, Marathi and Urdu, Hindi selected" data-note="Each language is written in its own script on a large tile. It can be changed any time in Profile."><span>03</span>Pick a language</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s06-login" data-alt="Log in with a mobile number, with Get OTP, Create a new account and Continue as guest" data-note="No password to remember. A mobile number and a one-time code, or continue as a guest."><span>04</span>Log in</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s07-otp" data-alt="Enter the 4-digit code, with four large boxes and an auto-read notice" data-note="Four big boxes, not six small ones. The code is read from the SMS automatically, with a visible resend timer."><span>05</span>Verify the number</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s09-prefs" data-alt="Your preferences: when do you usually pray, and what would you like to do" data-note="Two questions shape Home: when they usually pray, and what they would like to do."><span>06</span>Share preferences</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s10-home" data-alt="Home: Namaste Shanta ji, the next aarti countdown and six large tiles" data-note="Greets them by name, counts down to the next aarti, and puts six big tasks one tap away."><span>07</span>Arrive home</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s12-temple" data-alt="Sai Mandir temple page with tags, overview and today’s slots" data-note="Tags say what’s possible: live today, 360° VR, languages. Today’s slots sit right on the page."><span>08</span>Choose a temple</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s13-slot" data-alt="Choose a slot: date chips, morning and evening slots, devotee count and headset delivery" data-note="Large date chips, slots grouped by morning and evening, a stepper for devotees, and a switch to have a headset delivered."><span>09</span>Pick a slot</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s14-pay" data-alt="Review and pay: price details, delivery address and UPI payment" data-note="Every rupee is explained, including the refundable headset deposit. UPI comes first because it’s what elders already use."><span>10</span>Review and pay</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s15-confirmed" data-alt="Booking confirmed with headset delivery and reminder notices" data-note="Says what happens next, in plain words: when the headset arrives and when the reminder will come."><span>11</span>See it confirmed</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s16-headset" data-alt="Set up your headset in four numbered steps, with Call a volunteer" data-note="Four numbered steps. “Take your time, the aarti will wait for you.” A volunteer is one call away."><span>12</span>Set up the headset</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s17-live-cover" data-alt="Live darshan of the Dhoop aarti at Sai Mandir, 412 devotees watching" data-note="Live, with the number of devotees watching together. Large controls, and a prayer offering in one tap."><span>13</span>Join the darshan</button></li>
+            </ol>
+            <div class="ep-phone-stage" id="ep-phone-panel" role="tabpanel">
+              <div class="ep-device"><img src="images/e-pilgrim/s01-splash.webp" width="390" height="844" alt="Splash screen in deep olive: the pilgrim logo and the line Darshan from home, made simple"></div>
+              <div class="ep-phone-side">
+                <p class="ep-phone-n"><b>01</b> / 13</p>
+                <p class="ep-phone-note" aria-live="polite">One promise on the first screen, in large cream type on deep olive. Nothing to tap until it’s ready.</p>
+                <div class="ep-phone-btns">
+                  <button type="button" class="btn btn-soft" data-dir="-1">Back</button>
+                  <button type="button" class="btn btn-dark" data-dir="1">Next step</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VR darshan -->
+        <section class="pj-sec" id="vr" aria-labelledby="h-vr">
+          <h2 class="pj-h" id="h-vr">VR darshan</h2>
+          <p>We built the MVP experience at Sai Mandir in Kharghar, Navi Mumbai, after visiting several temples in the area.</p>
+
+          <div class="pj-build ep-build" data-build>
+            <div class="pj-build-line" aria-hidden="true"><i></i><span class="pj-build-spark"></span></div>
+            <ol class="pj-build-track">
+              <li class="pj-build-step" data-phase="Plan">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+                  <span class="pj-build-num">01</span>
+                  <b class="pj-build-name">Discover and select sites</b>
+                  <span class="pj-build-tool">Temple visits, Kharghar</span>
+                </button>
+                <p class="pj-build-note">We visited several temples in Kharghar and chose Sai Mandir as the most suitable site.</p>
+              </li>
+              <li class="pj-build-step" data-phase="Plan">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M9 4v16"/></svg></span>
+                  <span class="pj-build-num">02</span>
+                  <b class="pj-build-name">Experience design</b>
+                  <span class="pj-build-tool">Emotional flow, shot plan</span>
+                </button>
+                <p class="pj-build-note">We designed the emotional flow of the visit: arrival, the walk around, the sanctum, the aarti and the closing blessing.</p>
+              </li>
+              <li class="pj-build-step" data-phase="Make">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4"/><circle cx="12" cy="12" r="1.6"/></svg></span>
+                  <span class="pj-build-num">03</span>
+                  <b class="pj-build-name">360° capture</b>
+                  <span class="pj-build-tool">360° camera</span>
+                </button>
+                <p class="pj-build-note">We filmed the arrival and entry into the temple, the parikrama, and the aarti.</p>
+              </li>
+              <li class="pj-build-step" data-phase="Make">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M7 13l3-3 2.5 2.5L17 8"/></svg></span>
+                  <span class="pj-build-num">04</span>
+                  <b class="pj-build-name">Post-production</b>
+                  <span class="pj-build-tool">360° stitching software</span>
+                </button>
+                <p class="pj-build-note">We stitched the camera lenses into one 360° video and exported the virtual darshan.</p>
+              </li>
+              <li class="pj-build-step" data-phase="Test">
+                <button type="button" class="pj-build-node" aria-pressed="false">
+                  <span class="pj-build-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.8-2.2a1.9 1.9 0 0 0-3 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/></svg></span>
+                  <span class="pj-build-num">05</span>
+                  <b class="pj-build-name">Testing with elders</b>
+                  <span class="pj-build-tool">VR headset, seated</span>
+                </button>
+                <p class="pj-build-note">We ran pilot sessions with senior citizens to check the experience and their safety.</p>
+              </li>
+            </ol>
+            <div class="pj-build-phases" aria-hidden="true"><span data-phase="Plan" style="--n:2">Plan</span><span data-phase="Make" style="--n:2">Make</span><span data-phase="Test" style="--n:1">Test</span></div>
+            <div class="pj-build-detail" aria-live="polite">
+              <p class="pj-build-dnum">01</p>
+              <div><p class="pj-build-dhead"><b></b><span class="pj-build-dtool"></span></p><p class="pj-build-dtext"></p></div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Look around the temple</h3>
+          <p>The visit follows five moments. Pick one, then look around as you would by turning your head: drag the sphere or the headset view, use the round pad, or focus the sphere and press the arrow keys.</p>
+          <div class="ep-look" data-ep-look>
+            <div class="ep-look-beats" role="tablist" aria-label="Moments of the visit">
+              <button type="button" role="tab" aria-selected="true" aria-controls="ep-look-view" data-src="cap-outside" data-place="Outside Sai Mandir" data-alt="360 degree view outside Sai Mandir, with its white shikhara among trees" data-lvl="1" data-text="Arrival outside the temple. Ambient crowd, bells in the distance.">01<b>Arrival</b></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-look-view" data-src="cap-corridor" data-place="The marble corridor" data-alt="360 degree view of the marble corridor around the temple hall" data-lvl="2" data-text="Entering the temple complex. The walking path, the pradakshina.">02<b>Parikrama</b></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-look-view" data-src="cap-sanctum" data-place="The sanctum" data-alt="The sanctum: Sai Baba’s idol with garlands, a priest standing beside it" data-lvl="3" data-text="Main sanctum darshan. A longer, calmer shot.">03<b>Darshan</b></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-look-view" data-src="cap-hall" data-place="The temple hall" data-alt="360 degree view inside the hall during the aarti, devotees facing the sanctum" data-lvl="4" data-text="The aarti. High devotion, with sound and light moving together.">04<b>Aarti</b></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-look-view" data-src="cap-ceiling" data-place="The hall ceiling" data-alt="Looking up at the carved white ceiling of the temple hall" data-lvl="2" data-text="Closing blessing, a shanti moment. A diya, and the chants fade out.">05<b>Blessing</b></button>
+            </div>
+            <div class="ep-look-3d" id="ep-look-3d" role="tabpanel" aria-labelledby="ep-look-h">
+              <div class="ep-look-screen">
+                <canvas class="ep-look-eye-c" aria-hidden="true"></canvas>
+                <p class="ep-look-tag" id="ep-look-h">What you see in the headset</p>
+                <p class="ep-look-where"><b>Arrival</b> <span>Outside Sai Mandir</span></p>
+              </div>
+              <div class="ep-look-orb">
+                <div class="ep-look-stage" tabindex="0" role="img" aria-label="360 degree view outside Sai Mandir. Facing ahead. Use the arrow keys to turn your head.">
+                  <canvas class="ep-look-orb-c" aria-hidden="true"></canvas>
+                </div>
+                <p class="ep-look-hint3" aria-hidden="true">Drag the sphere to look around</p>
+                <div class="ep-look-pad" role="group" aria-label="Turn your head">
+                  <button type="button" data-look="up" aria-label="Look up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg></button>
+                  <button type="button" data-look="left" aria-label="Look left"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2 4 6l4 4"/></svg></button>
+                  <span class="ep-look-knob" aria-hidden="true"></span>
+                  <button type="button" data-look="right" aria-label="Look right"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></button>
+                  <button type="button" data-look="down" aria-label="Look down"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+                </div>
+              </div>
+              <p class="ep-look-cap">The bright part is what you see. In the headset, it is all around you, in 3D.</p>
+            </div>
+            <div class="ep-look-view" id="ep-look-view" role="tabpanel">
+              <div class="ep-look-pan" tabindex="0" role="img" aria-label="360 degree view outside Sai Mandir, with its white shikhara among trees. Use the left and right arrow keys to look around.">
+                <img src="images/e-pilgrim/cap-outside.jpg" width="1398" height="814" alt="" draggable="false">
+              </div>
+              <div class="ep-look-ui">
+                <button type="button" class="pj-round" data-pan="-1" aria-label="Look left"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="ep-look-hint" aria-hidden="true">Drag to look around</span>
+                <button type="button" class="pj-round" data-pan="1" aria-label="Look right"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <div class="ep-look-foot">
+              <p class="ep-look-text" aria-live="polite">Arrival outside the temple. Ambient crowd, bells in the distance.</p>
+              <div class="ep-look-meter" aria-hidden="true"><span>Sound and light</span><i class="on"></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">On site</h3>
+          <div class="ep-onsite">
+            <figure class="zoom"><img src="images/e-pilgrim/site-3.jpg" width="1200" height="675" alt="Sai Mandir in Kharghar, a white temple among tall trees" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/e-pilgrim/site-2.jpg" width="720" height="1280" alt="The temple courtyard with a large tree and a red entrance" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/e-pilgrim/stitching.jpg" width="1600" height="853" alt="Stitching software on a laptop, merging the 360 degree footage of the temple hall" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/e-pilgrim/test-1.jpg" width="720" height="1280" alt="An elderly man with folded hands, wearing a VR headset during testing" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <!-- Testing -->
+        <section class="pj-sec" id="testing" aria-labelledby="h-testing">
+          <h2 class="pj-h" id="h-testing">Testing</h2>
+          <p>Pilot sessions with older users, seated, with someone beside them. What they said:</p>
+          <div class="ep-feedback">
+            <figure class="ep-fb">
+              <img src="images/e-pilgrim/fb-bhagat.jpg" width="800" height="1435" alt="Bhagat, 60, with folded hands, wearing the VR headset" loading="lazy">
+              <blockquote><p>“The 360° view was beautiful and steady. Even the sound of the bells felt real. This is perfect for people who can’t travel but still want to stay connected to their faith.”</p></blockquote>
+              <figcaption>Bhagat, 60</figcaption>
+            </figure>
+            <figure class="ep-fb">
+              <img src="images/e-pilgrim/fb-ramnath.jpg" width="800" height="1435" alt="Ramnath, 51, adjusting the VR headset outdoors" loading="lazy">
+              <blockquote><p>“This experience will be more useful for users with mobility issues like me. I wish I could watch the same experience from my village temple, like a live stream but in this way.”</p></blockquote>
+              <figcaption>Ramnath, 51</figcaption>
+            </figure>
+            <figure class="ep-fb">
+              <img src="images/e-pilgrim/fb-lokesh.jpg" width="800" height="1435" alt="Lokesh, 43, in a red shirt, putting on the VR headset" loading="lazy">
+              <blockquote><p>“The experience is very good and useful for elder users. The quality can be better. The booking app is very good, and it would be great if it could deliver like quick commerce.”</p></blockquote>
+              <figcaption>Lokesh, 43</figcaption>
+            </figure>
+          </div>
+          <div class="pj-cards two">
+            <article class="pj-card ep-card"><p class="strong">What we heard</p><ul class="pj-list small"><li>The steady 360° view and real temple sound made it feel present</li><li>People with mobility issues saw it as made for them</li><li>The booking app felt easy</li></ul></article>
+            <article class="pj-card ep-card"><p class="strong">What it led to</p><ul class="pj-list small"><li>Live streams from more temples, including village temples</li><li>Better video quality</li><li>Fast headset delivery, like quick commerce, now in E-Pilgrim One</li></ul></article>
+          </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="pj-sec" id="outcome" aria-labelledby="h-outcome">
+          <h2 class="pj-h" id="h-outcome">Conclusion</h2>
+          <p class="pj-big">E-Pilgrim restores <em class="ep-em">dignity, independence and spiritual continuity</em> to elders who can no longer travel.</p>
+          <p class="ep-lead">An app simple enough to use alone, and a calm 360° darshan, let elders and distant devotees return to sacred places that were out of reach. It blends cultural authenticity with immersive technology.</p>
+
+          <div class="ep-future">
+            <figure class="pj-fig zoom"><img src="images/e-pilgrim/future.jpg" width="1024" height="559" alt="Three elderly women sit together on a sofa at home, each wearing a VR headset" loading="lazy"></figure>
+            <div>
+              <p class="pj-label">Future vision</p>
+              <p>A dedicated VR platform where devotees enter sacred spaces with <b>simple gestures</b>, guided by a <b>caring AI voice assistant</b> that explains rituals and traditions and adapts to each person.</p>
+              <p>It grows into a <b>shared virtual darshan</b>, so families far apart can join the same temple visit and pray together.</p>
+            </div>
+          </div>
+          <p class="ep-sign"><span aria-hidden="true">🙏</span> Keeping devotion alive. Book and experience it any time, from any place.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <section class="section pj-next">
+      <a class="pj-next-card" href="kala-katha.html">
+        <span class="small">Next project</span>
+        <span class="pj-next-title">Kala Katha <span aria-hidden="true">→</span></span>
+        <img src="images/kala-katha/cover.jpg" width="2400" height="1350" alt="" loading="lazy">
+      </a>
+      <div class="pj-next-top"><a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="section footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand">Rouf Ahmed</span>
+        <p>A product cum experience designer from India who makes complicated things simple.</p>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Index</p>
+        <a class="btn-text" href="index.html#work">Work</a>
+        <a class="btn-text" href="index.html#profile">Profile</a>
+        <a class="btn-text" href="index.html#experience">Experience</a>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Contact</p>
+        <button class="btn-text" type="button" data-copy="rouf.work@gmail.com"><span class="swap"><span class="before">rouf.work@gmail.com</span><span class="after" aria-live="polite">Email copied ✓</span></span></button>
+        <a class="btn-text" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-text" href="https://www.behance.net/roufahmed2" target="_blank" rel="noopener">Behance</a>
+        <a class="btn-text" href="https://drive.google.com/file/d/1zDSdz2PlfT1r32KTzUBUhzSn94oXMGzk/view?usp=sharing" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="small">© 2026 Rouf Ahmed</span>
+      <span class="dot">·</span>
+      <span class="btn-text">Design with love!</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <script src="assets/project.js"></script>
+  <script src="assets/e-pilgrim-look-tex.js"></script>
+  <script src="assets/e-pilgrim-look.js"></script>
+  <script src="assets/e-pilgrim.js"></script>
+</body>
+</html>

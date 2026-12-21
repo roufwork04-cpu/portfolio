@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Hind, designing the Exercise Controller for land wargaming · Rouf Ahmed</title>
+  <meta name="description" content="Mission Hind (a portfolio codename): HMI design for the Exercise Controller (ExCon) of a digital land wargame. Context, research and design process. The product itself is under NDA. Case study by Rouf Ahmed.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project.css">
+  <link rel="stylesheet" href="assets/mission-hind.css">
+</head>
+<body class="pj mh nav-top one-page" style="--pj: #4B5E2A; --pj-ink: #3B4A21; --pj-soft: #EEF1E4;">
+
+  <a class="mh-skip" href="#main">Skip to the case study</a>
+  <div class="pj-progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- Top Bar -->
+  <header class="section topbar">
+    <a class="brand" href="index.html">Rouf Ahmed</a>
+    <nav class="rt-bar rt-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="index.html#profile">Profile</a>
+      <a class="on" href="index.html#work" aria-current="page">Work</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="clock" id="clock" data-tz="Asia/Kolkata"><b>--:--</b> in India</div>
+      <a class="btn btn-dark btn-sm" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">Let’s Connect!<span class="sr-only"> (opens LinkedIn in a new tab)</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="section pj-hero" aria-label="Introduction">
+      <div class="pj-hero-top">
+        <p class="pj-kicker"><span class="pj-dot"></span>UI/UX, HMI · Defence simulation project<span class="mh-kicker-nda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Under NDA</span></p>
+        <a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a>
+      </div>
+      <h1 class="sr-only">Mission Hind: designing the Exercise Controller for land wargaming</h1>
+
+      <figure class="pj-cover mh-cover">
+        <div class="pj-cover-glow" aria-hidden="true"></div>
+        <img src="images/mission-hind/cover.jpg" width="2400" height="1350" alt="Mission Hind cover: a tactical map grid with a blue force and a red force, both connected through a neutral Exercise Controller in the middle">
+      </figure>
+
+      <dl class="pj-meta">
+        <div><dt>Role</dt><dd>UX/UI, HMI Designer</dd></div>
+        <div><dt>Studio</dt><dd>HFSS Studios, IIT Kanpur</dd></div>
+        <div><dt>For</dt><dd>DRDO, under NDA</dd></div>
+        <div><dt>Status</dt><dd>Ongoing, 2025 to 2027</dd></div>
+      </dl>
+
+      <div class="pj-actions">
+        <a class="btn btn-soft" href="#part-2">See My Part: ExCon</a>
+      </div>
+    </section>
+
+    <div class="section pj-layout">
+      <!-- Section index -->
+      <div class="pj-side">
+        <a class="pj-back" href="index.html#work"><span aria-hidden="true">←</span>All Works</a>
+        <nav class="pj-nav" id="pj-nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#wargame">What is a wargame</a>
+          <a href="#uses">How it is used</a>
+          <a href="#types">Types</a>
+          <a href="#problem">The problem today</a>
+          <a href="#hmi">Design and HMI</a>
+          <a href="#excon">Meet ExCon</a>
+          <a href="#approach">My approach</a>
+          <a href="#eid">Designing with EID</a>
+          <a href="#design">The HMI</a>
+          <a href="#ui">UI elements</a>
+          <a href="#interact">Interactions</a>
+          <a href="#outcome">Conclusion</a>
+          <span class="pj-nav-pill" aria-hidden="true"></span>
+        </nav>
+      </div>
+
+      <div class="pj-body">
+
+        <section class="pj-sec" id="overview" aria-labelledby="h-overview">
+          <h2 class="pj-h" id="h-overview"><span class="mh-ch">00</span>Overview</h2>
+          <p class="mh-lead">Mission Hind is a digital land wargame. Army officers plan and fight a simulated operation on a shared map, then study what their decisions caused. Our team at HFSS Studios, IIT Kanpur is redesigning its human-machine interface (HMI). My part is the <b>Exercise Controller (ExCon)</b>, the neutral cell that runs the whole game.</p>
+
+          <aside class="mh-codename" aria-label="About the name">
+            <span class="mh-codename-k">Codename</span>
+            <p><b>Mission Hind is a placeholder name I use for this portfolio.</b> The real project name and the interface are confidential, so this page shares the public context and my design process, not the product.</p>
+          </aside>
+
+          <h3 class="pj-h3">How this story is told</h3>
+          <p>The page reads in two parts. First the world the work lives in, then the part I design.</p>
+          <div class="mh-map">
+            <a href="#part-1"><span class="mh-mono">Part one · Chapters 01 to 05</span><b>The wargame</b><span>What a wargame is, how it is used, its types, what holds today’s digital wargame back, and how design and HMI can move it forward.</span></a>
+            <a href="#part-2" class="is-mine"><span class="mh-mono">Part two · Chapters 06 to 11</span><b>My part: ExCon</b><span>How I approach the controller, how I use HMI and Ecological Interface Design, the UI and the thinking behind it, interactions and accessibility.</span></a>
+          </div>
+        </section>
+
+        <div class="mh-part" id="part-1">
+          <p class="mh-mono">Part one</p>
+          <p class="mh-part-t">The wargame</p>
+          <p class="mh-part-p">Before designing anything, I had to understand the game: what it is, who plays it, and why it needs a better interface.</p>
+        </div>
+
+        <section class="pj-sec" id="wargame" aria-labelledby="h-wargame">
+          <h2 class="pj-h" id="h-wargame"><span class="mh-ch">01</span>What is a wargame</h2>
+          <p class="pj-big">A rehearsal of <em class="mh-em">decisions,</em> not of weapons.</p>
+          <p class="mh-lead">A wargame is a structured, rules-based simulation of a military operation. Human players take decisions for opposing sides, then watch the consequences play out over time. To design for it, I first had to learn how it is played.</p>
+
+          <ol class="mh-ideas" aria-label="Four ideas every wargame is built on">
+            <li><span class="mh-mono">01</span><b>Rules</b><span>A shared structure</span></li>
+            <li><span class="mh-mono">02</span><b>Opposition</b><span>Competing human intent</span></li>
+            <li><span class="mh-mono">03</span><b>Decisions</b><span>Orders and choices</span></li>
+            <li><span class="mh-mono">04</span><b>Consequences</b><span>Results over time</span></li>
+          </ol>
+          <p class="pj-hint small">Concepts studied from The Art of Wargaming (Peter Perla), the NATO Wargaming Handbook and the UK Defence Wargaming Handbook.</p>
+
+          <h3 class="pj-h3">Three cells, one exercise</h3>
+          <p>Two opposing teams of officers play, and a controller runs the game. Choose a cell, or send an order to see how it travels.</p>
+          <div class="mh-cells" data-mh-cells>
+            <div class="mh-cells-board">
+              <svg class="mh-cells-lines" viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M100 70 H300" /><path d="M300 70 H500" />
+              </svg>
+              <i class="mh-token" aria-hidden="true"></i>
+              <div class="mh-cells-row" role="tablist" aria-label="Cells of the exercise">
+                <button type="button" role="tab" class="mh-cell is-blue" data-cell="blue" aria-selected="false" tabindex="-1" aria-controls="cell-blue" id="ct-blue"><span class="mh-cell-dot"></span><b>Blue</b><small>Own forces</small></button>
+                <button type="button" role="tab" class="mh-cell is-excon" data-cell="excon" aria-selected="true" aria-controls="cell-excon" id="ct-excon"><span class="mh-cell-dot"></span><b>ExCon</b><small>Neutral · runs the game</small></button>
+                <button type="button" role="tab" class="mh-cell is-red" data-cell="red" aria-selected="false" tabindex="-1" aria-controls="cell-red" id="ct-red"><span class="mh-cell-dot"></span><b>Red</b><small>Opposing force</small></button>
+              </div>
+            </div>
+            <div class="mh-cells-say">
+              <div role="tabpanel" id="cell-blue" aria-labelledby="ct-blue" hidden><p class="mh-mono">Blue team</p><p>The commander and staff who plan the operation and then fight it.</p></div>
+              <div role="tabpanel" id="cell-excon" aria-labelledby="ct-excon"><p class="mh-mono">Exercise Controller</p><p>Neutral. Runs the scenario, forces, modes, phases, situations, game clock and outcomes. <b>This is the cell I design for.</b></p></div>
+              <div role="tabpanel" id="cell-red" aria-labelledby="ct-red" hidden><p class="mh-mono">Red team</p><p>Officers who play the opposing force and try to defeat Blue’s plan.</p></div>
+              <div class="mh-cells-act">
+                <button type="button" class="mh-chipbtn" data-send="blue"><i class="is-blue"></i>Send a Blue order</button>
+                <button type="button" class="mh-chipbtn" data-send="red"><i class="is-red"></i>Send a Red order</button>
+                <p class="mh-cells-log small" aria-live="polite">Blue and Red never talk directly. Every order, move and result passes through ExCon, which decides what each side gets to see.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">How an exercise unfolds</h3>
+          <div class="mh-stages" data-mh-stages>
+            <div class="mh-stages-bar" role="tablist" aria-label="Stages of an exercise">
+              <button type="button" role="tab" aria-selected="true" aria-controls="st-1" id="stt-1"><span class="mh-mono">01</span>Set up</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="st-2" id="stt-2"><span class="mh-mono">02</span>Plan</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="st-3" id="stt-3"><span class="mh-mono">03</span>Play</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="st-4" id="stt-4"><span class="mh-mono">04</span>Assess</button>
+              <span class="mh-stages-fill" aria-hidden="true"></span>
+            </div>
+            <div class="mh-stages-panels">
+              <div role="tabpanel" id="st-1" aria-labelledby="stt-1">
+                <p class="mh-who">Who is involved: <span class="mh-tag is-excon">Controller</span></p>
+                <p>The controller builds the exercise: the scenario, the area, the forces on each side and the rules of play.</p>
+              </div>
+              <div role="tabpanel" id="st-2" aria-labelledby="stt-2" hidden>
+                <p class="mh-who">Who is involved: <span class="mh-tag is-blue">Blue</span><span class="mh-tag is-red">Red</span><span class="mh-tag is-excon">Controller</span></p>
+                <p>Both sides plan with the military decision-making process (MDMP), shown below, while the controller tracks them and answers their queries.</p>
+              </div>
+              <div role="tabpanel" id="st-3" aria-labelledby="stt-3" hidden>
+                <p class="mh-who">Who is involved: <span class="mh-tag is-blue">Blue</span><span class="mh-tag is-red">Red</span><span class="mh-tag is-excon">Controller</span></p>
+                <p>The game clock runs. Orders turn into moves, the controller switches modes, injects situations and judges what happens when Red and Blue meet.</p>
+              </div>
+              <div role="tabpanel" id="st-4" aria-labelledby="stt-4" hidden>
+                <p class="mh-who">Who is involved: <span class="mh-tag is-excon">Controller</span><span class="mh-tag">All teams</span></p>
+                <p>Replays, reviews and reports turn the outcome into lessons: objectives achieved, casualties, ammunition used and the logistics left.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mh-mdmp-row">
+            <p class="mh-mono">Planning follows MDMP</p>
+            <ol class="mh-mdmp" aria-label="MDMP steps">
+              <li>Receipt of mission</li><li>Mission analysis</li><li>COA development</li><li>COA analysis</li><li>COA comparison</li><li>COA approval</li><li>Orders production</li>
+            </ol>
+            <p class="small">The HMI folds every MDMP step into the operation phases as sub-steps, so the interface follows the way officers already think and work. COA means course of action.</p>
+          </div>
+        </section>
+
+        <section class="pj-sec" id="uses" aria-labelledby="h-uses">
+          <h2 class="pj-h" id="h-uses"><span class="mh-ch">02</span>How it is used</h2>
+          <p class="pj-big">Commanders get to make mistakes <em class="mh-em">before they count.</em></p>
+          <p class="mh-lead">Armies use wargames to think a plan through before it is real. A wrong move on the map costs a lesson, not lives.</p>
+
+          <ol class="mh-ideas is-four" aria-label="Why wargaming matters">
+            <li><span class="mh-mono">01</span><b>Test plans safely</b><span>Try a plan against a thinking opponent first.</span></li>
+            <li><span class="mh-mono">02</span><b>Expose assumptions</b><span>See where the plan rests on guesses.</span></li>
+            <li><span class="mh-mono">03</span><b>Build shared understanding</b><span>Everyone sees the same picture of the fight.</span></li>
+            <li><span class="mh-mono">04</span><b>Practise under pressure</b><span>Make decisions against the clock, before they count.</span></li>
+          </ol>
+
+          <h3 class="pj-h3">Three planning horizons</h3>
+          <p>Commanders use the wargame to ask three different questions, each over a different span of time.</p>
+          <ol class="mh-levels" aria-label="Planning horizons">
+            <li><span class="mh-mono">Long range</span><b>What next?</b><span>Long-range planning for what comes after this operation.</span></li>
+            <li><span class="mh-mono">Mid range</span><b>What if?</b><span>Mid-range planning that tests options against each other.</span></li>
+            <li><span class="mh-mono">Short range</span><b>What is?</b><span>Short-range planning and execution of the fight in front of them.</span></li>
+          </ol>
+
+          <h3 class="pj-h3">Who plays</h3>
+          <div class="mh-ranks">
+            <ol class="mh-ladder" aria-label="Army structure, from top to bottom">
+              <li>Army Headquarters</li><li>Command</li><li>Corps</li>
+              <li class="is-target">Division</li><li class="is-target">Brigade</li><li class="is-target">Battalion</li>
+              <li>Company</li><li>Platoon</li><li>Section</li>
+            </ol>
+            <div class="mh-ranks-copy">
+              <p class="mh-mono">Players</p>
+              <p>The army is organised through many levels of command and field formations. The platform supports officers at three of them: <b>division, brigade and battalion.</b> Each level plans at a different scale, so the same map has to read clearly at all three.</p>
+              <p class="mh-mono mh-gap">And one cell above the game</p>
+              <p>The <b>Exercise Controller</b> stays neutral and runs the exercise for everyone. This is the cell I design for, and it returns in part two.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="pj-sec" id="types" aria-labelledby="h-types">
+          <h2 class="pj-h" id="h-types"><span class="mh-ch">03</span>Types of wargame</h2>
+          <p class="pj-big">Our wargame is <em class="mh-em">tech-based:</em> one platform to teach, train and test.</p>
+          <p class="mh-lead">Wargames can be told apart by why they are played and by what they are played on. Ours sits at a very particular point on both.</p>
+
+          <h3 class="pj-h3">By purpose: where our wargame sits</h3>
+          <p>Wargaming overlaps with education and training, and each overlap serves a different purpose. Ours sits where all three meet: <b>it is a tech-based wargame.</b> Hover or tap a part of the diagram.</p>
+          <div class="mh-venn" data-mh-venn>
+            <svg class="mh-venn-art" viewBox="0 0 520 430" role="img" aria-label="Venn diagram of wargaming, education and training. Tech-based wargaming sits where all three overlap.">
+              <defs>
+                <clipPath id="vn-cw"><circle cx="260" cy="148" r="130"/></clipPath>
+                <clipPath id="vn-ct"><circle cx="335" cy="278" r="130"/></clipPath>
+              </defs>
+              <g class="vn-base" aria-hidden="true">
+                <circle class="c-wg" cx="260" cy="148" r="130"/>
+                <circle class="c-edu" cx="185" cy="278" r="130"/>
+                <circle class="c-trn" cx="335" cy="278" r="130"/>
+              </g>
+              <g class="vn-hit">
+                <circle data-k="wg" cx="260" cy="148" r="130"/>
+                <circle data-k="edu" cx="185" cy="278" r="130"/>
+                <circle data-k="trn" cx="335" cy="278" r="130"/>
+                <circle data-k="we" cx="185" cy="278" r="130" clip-path="url(#vn-cw)"/>
+                <circle data-k="wt" cx="335" cy="278" r="130" clip-path="url(#vn-cw)"/>
+                <g clip-path="url(#vn-cw)"><circle data-k="all" cx="185" cy="278" r="130" clip-path="url(#vn-ct)"/></g>
+              </g>
+              <g class="vn-text" aria-hidden="true">
+                <text x="260" y="92">Wargaming</text>
+                <text x="140" y="322">Education</text>
+                <text x="380" y="322">Training</text>
+                <g class="vn-pin" data-pin="we"><circle cx="208" cy="196" r="11"/><text x="208" y="200">1</text></g>
+                <g class="vn-pin" data-pin="wt"><circle cx="312" cy="196" r="11"/><text x="312" y="200">2</text></g>
+                <g class="vn-pin is-ours" data-pin="all"><circle cx="260" cy="236" r="13"/><text x="260" y="240">3</text></g>
+              </g>
+            </svg>
+            <div class="mh-venn-side">
+              <ul class="mh-venn-keys" aria-label="Parts of the diagram">
+                <li><button type="button" data-k="wg" aria-pressed="false"><i class="k-wg"></i>Wargaming</button></li>
+                <li><button type="button" data-k="edu" aria-pressed="false"><i class="k-edu"></i>Education</button></li>
+                <li><button type="button" data-k="trn" aria-pressed="false"><i class="k-trn"></i>Training</button></li>
+                <li><button type="button" data-k="we" aria-pressed="false"><i class="k-n">1</i>Training purpose-based</button></li>
+                <li><button type="button" data-k="wt" aria-pressed="false"><i class="k-n">2</i>Analytical purpose-based</button></li>
+                <li><button type="button" data-k="all" aria-pressed="true"><i class="k-n is-ours">3</i>Tech-based wargaming</button></li>
+              </ul>
+              <div class="mh-venn-say" aria-live="polite">
+                <div data-say="wg" hidden><p class="mh-mono">Circle</p><b>Wargaming</b><p>A military situation played out as a structured game. People take the decisions, and the game shows what follows.</p></div>
+                <div data-say="edu" hidden><p class="mh-mono">Circle</p><b>Education</b><p>Learning the ideas behind operations, such as doctrine, history and how commanders reason.</p></div>
+                <div data-say="trn" hidden><p class="mh-mono">Circle</p><b>Training</b><p>Practising procedures and drills until a team can carry them out under pressure.</p></div>
+                <div data-say="we" hidden><p class="mh-mono">Wargaming + Education</p><b>Training purpose-based</b><p>Games run so that players learn by doing, and see how their own decisions play out.</p></div>
+                <div data-say="wt" hidden><p class="mh-mono">Wargaming + Training</p><b>Analytical purpose-based</b><p>Games run to test a plan or an idea, then study the results.</p></div>
+                <div data-say="all"><p class="mh-mono">All three · our wargame</p><b>Tech-based wargaming</b><p>Where wargaming, education and training meet. Our wargame is tech-based: the whole exercise runs on a digital, map-first platform, so one game can teach, train and test a plan.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">By medium: from table-top to digital</h3>
+          <p>Land wargaming is still largely played by hand. The digital version exists, but has not yet replaced the table.</p>
+          <div class="mh-today">
+            <figure class="zoom"><img src="images/mission-hind/today-sand.jpg" width="392" height="242" alt="Officers sit around a large sand model of terrain marked with small flags" loading="lazy"><figcaption><b>Sand models</b><span>Terrain models that stand in for ground features</span></figcaption></figure>
+            <figure class="zoom"><img src="images/mission-hind/today-paper.jpg" width="392" height="242" alt="A large paper map on a table with game pieces on it" loading="lazy"><figcaption><b>Paper maps</b><span>Large maps laid out on tables</span></figcaption></figure>
+            <figure class="zoom"><img src="images/mission-hind/today-board.jpg" width="392" height="242" alt="A whiteboard covered in a hand-drawn map, unit symbols and tables" loading="lazy"><figcaption><b>Whiteboards</b><span>Overlays and hand-drawn annotations</span></figcaption></figure>
+            <figure class="mh-today-digital"><div class="mh-fakeui" aria-hidden="true"><i></i><i></i><i></i><i></i></div><figcaption><b>A digital interface</b><span>Exists, but is reported as difficult to use</span></figcaption></figure>
+          </div>
+          <p class="mh-note">The move to a digital environment opened new possibilities, but the existing interface reportedly needs substantial training before officers can use it.</p>
+        </section>
+
+        <section class="pj-sec" id="problem" aria-labelledby="h-problem">
+          <h2 class="pj-h" id="h-problem"><span class="mh-ch">04</span>The problem today</h2>
+          <p class="pj-big">Today’s digital wargame runs on software built <em class="mh-em">between 1995 and 2002,</em> and its interface has not changed since.</p>
+          <ol class="mh-time" aria-label="Software timeline">
+            <li><span class="mh-mono">1995 – 2002</span><b>Built</b><span>Designed with the tools and interaction patterns of its time.</span></li>
+            <li><span class="mh-mono">Since 2002</span><b>Not updated</b><span>No redesign of the interface, or of the way people work with it.</span></li>
+            <li class="is-now"><span class="mh-mono">Today</span><b>Still in front of users</b><span>Officers plan and play on an interface that has not kept pace.</span></li>
+          </ol>
+
+          <h3 class="pj-h3">The interface gets in the way of the decision</h3>
+          <p>What officers and controllers struggle with in the current software.</p>
+          <ul class="mh-pains">
+            <li><span class="mh-mono">01</span><b>Cluttered maps</b><span>Too much information on the map at once.</span></li>
+            <li><span class="mh-mono">02</span><b>Slow to act</b><span>Simple actions take too many steps and too much time.</span></li>
+            <li><span class="mh-mono">03</span><b>Unclear, inconsistent symbols</b><span>Visuals are hard to read, and symbols don’t follow one standard.</span></li>
+            <li class="is-key"><span class="mh-mono">04</span><b>Drawing steals thinking time</b><span>Marking and drawing pull attention away from planning.</span></li>
+            <li><span class="mh-mono">05</span><b>Information spread out</b><span>What users need sits in many different places.</span></li>
+            <li><span class="mh-mono">06</span><b>Hard to learn</b><span>Difficult to pick up, and difficult to use day to day.</span></li>
+          </ul>
+
+          <h3 class="pj-h3">Commanders are decision-makers, not software operators</h3>
+          <div class="mh-shift">
+            <div><p class="mh-mono">Reported today</p><b>Operating the software</b><span>Decision-making competes for attention.</span></div>
+            <span class="mh-shift-arrow" aria-hidden="true">→</span>
+            <div class="is-to"><p class="mh-mono">Intended</p><b>Decision-making</b><span>Map interactions support the user’s task.</span></div>
+          </div>
+        </section>
+
+        <section class="pj-sec" id="hmi" aria-labelledby="h-hmi">
+          <h2 class="pj-h" id="h-hmi"><span class="mh-ch">05</span>How design and HMI help</h2>
+          <p class="pj-big">Good design turns officers <em class="mh-em">from software operators back into decision-makers.</em></p>
+          <p class="mh-lead">An HMI, or human-machine interface, is everything that sits between a person and a complex system: what they see, what they press, and how the system answers. In a wargame, a good HMI decides whether officers spend their minutes on the battle or on the software.</p>
+
+          <blockquote class="pj-quote mh-quote"><p>“Shift the commander’s focus entirely towards planning and analysing the battlefield, and make the drawings and markings of the wargame as straightforward as possible.”</p><footer>Primary objective</footer></blockquote>
+          <ol class="mh-trio">
+            <li><span class="mh-mono">01 · Focus</span><b>Planning and analysis</b><span>Officers think about the battle, not the software.</span></li>
+            <li><span class="mh-mono">02 · Simplify</span><b>Drawings and markings</b><span>Marking the map takes seconds, not minutes.</span></li>
+            <li><span class="mh-mono">03 · Unify</span><b>The operational picture</b><span>One shared picture instead of scattered sources.</span></li>
+          </ol>
+
+          <h3 class="pj-h3">From today’s interface to a designed HMI</h3>
+          <p>Switch between the two to see what changes for the officer.</p>
+          <div class="mh-swap" data-mh-swap data-view="hmi">
+            <div class="mh-seg" role="group" aria-label="Compare">
+              <button type="button" aria-pressed="false" data-view="today">Today</button>
+              <button type="button" aria-pressed="true" data-view="hmi">With the new HMI</button>
+            </div>
+            <ol class="mh-swap-rows">
+              <li><span class="mh-mono">01 · Maps</span><b class="t">Cluttered information on maps and boards</b><b class="h">Clean GIS maps with standard military symbology</b></li>
+              <li><span class="mh-mono">02 · Symbols</span><b class="t">Unclear visuals and inconsistent symbols</b><b class="h">One symbol set, the same on every screen</b></li>
+              <li><span class="mh-mono">03 · Drawing</span><b class="t">Drawing and marking take time away from thinking</b><b class="h">Quick, simple drawing and marking tools</b></li>
+              <li><span class="mh-mono">04 · Information</span><b class="t">Information spread across many places</b><b class="h">Related data grouped, in one shared operational picture</b></li>
+            </ol>
+          </div>
+
+          <h3 class="pj-h3">Context and periphery</h3>
+          <p>Every screen is organised the same way. The <b>context</b>, the map and the task in hand, stays in the centre and uncluttered. The <b>periphery</b> holds supporting information at the edges and opens only when needed.</p>
+          <figure class="mh-shot">
+            <div class="mh-shot-frame">
+              <div class="mh-fakeui is-big" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <img src="images/mission-hind/layout.jpg" alt="Blurred view of the map-first controller layout. Details are hidden under NDA." loading="lazy" data-mh-optional>
+              <span class="mh-shot-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Blurred under NDA</span>
+            </div>
+          </figure>
+          <ol class="mh-ideas is-four" aria-label="Key ideas in the design">
+            <li><span class="mh-mono">01</span><b>The map is the work surface</b><span>Everything else makes room for it.</span></li>
+            <li><span class="mh-mono">02</span><b>Information in context</b><span>Details appear where and when they are needed.</span></li>
+            <li><span class="mh-mono">03</span><b>One component, one job</b><span>No panel tries to do everything.</span></li>
+            <li><span class="mh-mono">04</span><b>Actions stay visible</b><span>And they behave the same way everywhere.</span></li>
+          </ol>
+
+          <h3 class="pj-h3">Three phases, one switch</h3>
+          <p>The platform follows the full wargaming lifecycle. One switch in the top bar moves everyone between phases.</p>
+          <div class="mh-phase" data-mh-phase>
+            <div class="mh-phase-bar" role="tablist" aria-label="Phases">
+              <button type="button" role="tab" aria-selected="true" aria-controls="ph-1" id="pht-1">Plan <span class="mh-mono">1:00:00</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ph-2" id="pht-2">War <span class="mh-mono">1:00:00</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ph-3" id="pht-3">Analysis <span class="mh-mono">1:00:00</span></button>
+            </div>
+            <div role="tabpanel" id="ph-1" aria-labelledby="pht-1"><b>Situation assessment and operational planning</b><p>Commanders assess the operational environment, interpret the information they have and form informed assumptions about likely enemy activity.</p></div>
+            <div role="tabpanel" id="ph-2" aria-labelledby="pht-2" hidden><b>Simulation and adaptive decision-making</b><p>The plan runs in a simulated environment. Commanders watch the consequences of their decisions, respond to new situations and adapt as the simulation moves on.</p></div>
+            <div role="tabpanel" id="ph-3" aria-labelledby="pht-3" hidden><b>Outcome evaluation and learning from experience</b><p>After the simulation, commanders evaluate the outcome: objectives achieved, casualties, ammunition used and the logistics that remain.</p></div>
+          </div>
+
+          <h3 class="pj-h3">The question that opens my part</h3>
+          <div class="mh-hmw">
+            <div>
+              <p class="mh-mono">Design opportunity · the whole platform</p>
+              <p>How might we make map-based information easier to understand and interact with, so commanders can focus on planning, analysis and decision-making?</p>
+            </div>
+            <div class="is-mine">
+              <p class="mh-mono">Design opportunity · ExCon, my part</p>
+              <p>How might we let one controller see the whole exercise at a glance and act on it with confidence, without ever taking a side?</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="mh-part" id="part-2">
+          <p class="mh-mono">Part two</p>
+          <p class="mh-part-t">My part: ExCon</p>
+          <p class="mh-part-p">The controller runs the game for everyone. Here is how I am designing its interface, with HMI and Ecological Interface Design.</p>
+        </div>
+
+        <section class="pj-sec" id="excon" aria-labelledby="h-excon">
+          <h2 class="pj-h" id="h-excon"><span class="mh-ch">06</span>Meet ExCon</h2>
+          <p class="pj-big">ExCon is the hub every move passes through. <em class="mh-em">If the controller’s view is unclear, the whole exercise suffers.</em></p>
+          <p class="mh-lead">My role covers research, concept, interaction and HMI design, and usability testing for the controller. Explore what the controller is connected to.</p>
+
+          <div class="mh-hub" data-mh-hub>
+            <svg class="mh-hub-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M150 150 L50 50"/><path d="M150 150 L150 50"/><path d="M150 150 L250 50"/>
+              <path d="M150 150 L50 150"/><path d="M150 150 L250 150"/>
+              <path d="M150 150 L50 250"/><path d="M150 150 L150 250"/><path d="M150 150 L250 250"/>
+            </svg>
+            <button type="button" class="mh-node is-blue" data-hub="Blue team: own forces who plan and fight. ExCon tracks their progress and answers their queries.">Blue team</button>
+            <button type="button" class="mh-node" data-hub="Scenario and forces: the area, the order of battle on each side and the rules, all built by the controller.">Scenario &amp; forces</button>
+            <button type="button" class="mh-node is-red" data-hub="Red team: the opposing force. ExCon sees their plan too, and decides what Blue gets to see.">Red team</button>
+            <button type="button" class="mh-node" data-hub="Modes and phases: the controller moves the exercise from Plan to War to Analysis.">Modes &amp; phases</button>
+            <div class="mh-node is-core"><span class="mh-mono">What I work on</span><b>ExCon</b></div>
+            <button type="button" class="mh-node" data-hub="Game clock: the controller keeps the exercise moving through simulated time.">Game clock</button>
+            <button type="button" class="mh-node" data-hub="Situations and injects: events the controller brings into play to test how each side responds.">Situations &amp; injects</button>
+            <button type="button" class="mh-node" data-hub="Simulation results: the controller reviews what the simulation calculates and makes the final call.">Simulation results</button>
+            <button type="button" class="mh-node" data-hub="After-action review: replays and reports that turn the exercise into lessons for both teams.">After-action review</button>
+          </div>
+          <p class="mh-hub-say" aria-live="polite">Every order, move and result passes through the controller, who decides what each side gets to see.</p>
+
+          <h3 class="pj-h3">The controller, under pressure</h3>
+          <p>The controller’s goal is to set the exercise up, keep it moving, decide what each side can see, and judge what happens when Red and Blue meet. During play, they keep asking:</p>
+          <ul class="mh-asks">
+                <li>What is happening on both sides right now?</li>
+                <li>What does each side know, and what should it know?</li>
+                <li>What do I inject or judge next?</li>
+              </ul>
+
+          <h3 class="pj-h3">Controller responsibilities across the exercise</h3>
+          <ol class="mh-ideas is-four">
+            <li><span class="mh-mono">Set up</span><b>Build</b><span>Scenario, forces, terrain and rules</span></li>
+            <li><span class="mh-mono">Plan</span><b>Prepare</b><span>Orders, visibility and readiness</span></li>
+            <li><span class="mh-mono">War</span><b>Run</b><span>Modes, time, situations and adjudication</span></li>
+            <li><span class="mh-mono">Assess</span><b>Learn</b><span>Results, review and lessons</span></li>
+          </ol>
+        </section>
+
+        <section class="pj-sec" id="approach" aria-labelledby="h-approach">
+          <h2 class="pj-h" id="h-approach"><span class="mh-ch">07</span>How I approach it</h2>
+          <p class="pj-big">With little access to users, <em class="mh-em">doctrine became the skeleton</em> and experts filled in the rest.</p>
+          <div class="mh-tension">
+            <div><p class="mh-mono">Restricted access</p><p>Very little time with officers and controllers, in a confidential domain. Research leaned on doctrine, manuals and focused sessions with experts and the client.</p></div>
+            <div><p class="mh-mono">Two mental models</p><p>The system is specified as technical features. Controllers think in exercise stages, doctrine and fair adjudication.</p></div>
+          </div>
+          <p class="mh-note"><b>My job:</b> bridge the two, within the technical limits of the system.</p>
+
+          <h3 class="pj-h3">Three phases of work</h3>
+          <ol class="mh-phases">
+            <li><span class="mh-mono">01</span><b>Doctrinal research</b><span>MDMP, US Army manuals on maps, symbols and terrain, the NATO and UK Defence Wargaming Handbooks, and The Art of Wargaming.</span></li>
+            <li><span class="mh-mono">02</span><b>Synthesis</b><span>Expert and client input combined with doctrine, moving from concepts to ideation to information design, guided by Ecological Interface Design.</span></li>
+            <li><span class="mh-mono">03</span><b>Prototype and test</b><span>Task flows, then wireframes, then high-fidelity screens. Testing ExCon Setup first, then Plan and War, with users.</span></li>
+          </ol>
+
+          <div class="mh-sme">
+            <p class="mh-mono">Subject-matter experts we learned from</p>
+            <div class="chips"><span>Brigadier</span><span>Colonel</span><span>Lieutenant Colonel</span><span>Major</span></div>
+          </div>
+
+          <h3 class="pj-h3">Three levels of understanding</h3>
+          <ol class="mh-levels">
+            <li><span class="mh-mono">Level 1</span><b>Concepts</b><span>Fog of war, asymmetries</span></li>
+            <li><span class="mh-mono">Level 2</span><b>Ideation</b><span>Warfighting analysis patterns and methods</span></li>
+            <li><span class="mh-mono">Level 3</span><b>Information design</b><span>Situation awareness through design</span></li>
+          </ol>
+
+          <h3 class="pj-h3">Key insights that shape the interface</h3>
+          <div class="mh-insights">
+            <article><p class="mh-ins-q">“An umpire, not a player”</p><p>The HMI supports the controller’s judgement. It does not replace it.</p></article>
+            <article><p class="mh-ins-q">“Watch both sides at once”</p><p>Red and Blue progress, mode, phase and clock must be visible together.</p></article>
+            <article><p class="mh-ins-q">“Not everyone sees everything”</p><p>Fog of war is created by what the controller releases to each side.</p></article>
+            <article><p class="mh-ins-q">“Doctrine is the skeleton”</p><p>Exercise stages and MDMP give the information architecture its structure.</p></article>
+          </div>
+
+          <h3 class="pj-h3">Design challenges, and how the HMI answers them</h3>
+          <div class="mh-table" role="table" aria-label="Design challenges">
+            <div class="mh-tr mh-th" role="row"><span role="columnheader">Challenge</span><span role="columnheader">Why it is hard</span><span role="columnheader">HMI response</span></div>
+            <div class="mh-tr" role="row"><b role="cell">See the whole game</b><span role="cell">Many moving parts, and two opposing views</span><span role="cell">One common operational picture</span></div>
+            <div class="mh-tr" role="row"><b role="cell">Act without losing context</b><span role="cell">High-impact actions happen during live play</span><span role="cell">Map-first tools and a visible state</span></div>
+            <div class="mh-tr" role="row"><b role="cell">Judge fairly and quickly</b><span role="cell">Results affect both teams and the rest of the game</span><span role="cell">Structured situations and reversible actions</span></div>
+          </div>
+
+          <h3 class="pj-h3">From insights to design decisions</h3>
+          <ol class="mh-rules">
+            <li><span class="mh-mono">Flat</span><b>Key controls within two to three clicks</b></li>
+            <li><span class="mh-mono">Context + periphery</span><b>The map and the active task in the centre, supporting detail at the edges</b></li>
+            <li><span class="mh-mono">Consistent</span><b>The same symbols and colours as the player screens</b></li>
+          </ol>
+          <p class="mh-note">Every high-impact action is visible, previewed and reversible where possible. Each idea was checked against how an exercise actually runs. If it would not work in the room, it was dropped.</p>
+          <div class="chips mh-themes" aria-label="Design themes"><span>Clarity</span><span>Consistency</span><span>Standard symbols</span><span>Map-first</span><span>Scanability</span><span>Situation awareness</span><span>Context + periphery</span><span>Flat architecture</span><span>Visible actions</span></div>
+        </section>
+
+        <section class="pj-sec" id="eid" aria-labelledby="h-eid">
+          <h2 class="pj-h" id="h-eid"><span class="mh-ch">08</span>Designing with EID</h2>
+          <p class="pj-big">Design the display around <em class="mh-em">the work,</em> not around the software.</p>
+          <p class="mh-lead">Ecological Interface Design (EID) comes from cognitive engineering, for control rooms where people manage complex, high-stakes systems. Instead of asking which screens a system needs, it asks what the work demands, and how the display can make those demands visible. That is exactly the controller’s situation, so EID guides the information design of ExCon.</p>
+
+          <h3 class="pj-h3">Tool 01 · The abstraction hierarchy</h3>
+          <p>EID describes the work from its purpose down to the things on the map. Moving up a level answers <b>why</b>, moving down answers <b>how</b>. Choose a level to see what it means for ExCon, and where it lives in the interface.</p>
+          <div class="mh-ah" data-mh-ah>
+            <div class="mh-ah-levels" role="tablist" aria-label="Levels of the abstraction hierarchy" aria-orientation="vertical">
+              <button type="button" role="tab" aria-selected="true" aria-controls="ah-1" id="aht-1"><span class="mh-mono">01</span>Purpose</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ah-2" id="aht-2"><span class="mh-mono">02</span>Values and priorities</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ah-3" id="aht-3"><span class="mh-mono">03</span>Functions</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ah-4" id="aht-4"><span class="mh-mono">04</span>Processes</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ah-5" id="aht-5"><span class="mh-mono">05</span>Things on the map</button>
+            </div>
+            <div class="mh-ah-say">
+              <div role="tabpanel" id="ah-1" aria-labelledby="aht-1"><p class="mh-mono">Why the system exists</p><b>A fair exercise that trains judgement</b><p>The controller keeps the game fair and lets commanders learn from their own decisions.</p><p class="mh-ah-ui"><span>In the interface</span>Automation suggests and the controller decides, so judgement stays with people.</p></div>
+              <div role="tabpanel" id="ah-2" aria-labelledby="aht-2" hidden><p class="mh-mono">What must be balanced</p><b>Fairness, fog of war and time</b><p>Both sides are treated alike, each side sees only what it should, and the exercise keeps moving.</p><p class="mh-ah-ui"><span>In the interface</span>What each side can see stays visible to the controller, and conflicts are flagged before anything is sent.</p></div>
+              <div role="tabpanel" id="ah-3" aria-labelledby="aht-3" hidden><p class="mh-mono">What the controller does</p><b>Set up, run, inject, judge, release</b><p>The jobs that keep the exercise alive, in the order an exercise runs.</p><p class="mh-ah-ui"><span>In the interface</span>The three phases and the end-to-end controller flow follow these jobs one to one.</p></div>
+              <div role="tabpanel" id="ah-4" aria-labelledby="aht-4" hidden><p class="mh-mono">What is happening</p><b>Forces, clock and results</b><p>Red and Blue moving, the game clock running, and the simulation calculating outcomes.</p><p class="mh-ah-ui"><span>In the interface</span>Red and Blue status, the event log and the clock sit in the tiers the controller checks constantly.</p></div>
+              <div role="tabpanel" id="ah-5" aria-labelledby="aht-5" hidden><p class="mh-mono">What can be seen</p><b>Units, positions and terrain</b><p>The physical picture of the battle: who is where, on what ground.</p><p class="mh-ah-ui"><span>In the interface</span>Standard military symbols on a clean, map-first GIS view.</p></div>
+            </div>
+          </div>
+          <p class="mh-note">Context and periphery comes from the same idea: the map holds the parts, the edges hold the whole, so the controller can reason from the purpose to the detail and back.</p>
+
+          <h3 class="pj-h3">Tool 02 · Skills, rules and knowledge</h3>
+          <p>People act in three ways: by skill, almost without thinking; by rule, when a situation matches a known pattern; and by knowledge, when something is new. EID asks the display to support all three. Choose one.</p>
+          <div class="mh-srk" data-mh-srk>
+            <div class="mh-srk-tabs" role="tablist" aria-label="Skills, rules and knowledge">
+              <button type="button" role="tab" aria-selected="true" aria-controls="srk-1" id="srkt-1"><span class="mh-mono">S</span><b>Skill</b><small>Glance and act</small></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="srk-2" id="srkt-2"><span class="mh-mono">R</span><b>Rule</b><small>Spot the pattern</small></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="srk-3" id="srkt-3"><span class="mh-mono">K</span><b>Knowledge</b><small>Work it out</small></button>
+            </div>
+            <div class="mh-srk-say">
+              <div role="tabpanel" id="srk-1" aria-labelledby="srkt-1"><p><b>The controller should never have to search for the basics.</b> The stage, mode, phase and clock are always in the same place, symbols and colours never change meaning, and key controls are two to three clicks away.</p></div>
+              <div role="tabpanel" id="srk-2" aria-labelledby="srkt-2" hidden><p><b>Familiar situations should look familiar.</b> Situations follow one structure, previews show what an action will do before it happens, and the HMI flags a conflict and names what clashes.</p></div>
+              <div role="tabpanel" id="srk-3" aria-labelledby="srkt-3" hidden><p><b>When something new happens, the facts should be in one place.</b> Both sides’ picture sits together, the event log keeps the story of the game, and the after-action review lets everyone replay how it unfolded.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pj-sec" id="design" aria-labelledby="h-design">
+          <h2 class="pj-h" id="h-design"><span class="mh-ch">09</span>The HMI, layer by layer</h2>
+          <p class="pj-big">The map stays the main work surface. <em class="mh-em">Everything else appears in context.</em></p>
+          <p class="mh-lead">With EID as the frame, the controller’s HMI is built in layers: what must always be seen, what is checked constantly, and what is done on demand.</p>
+
+          <h3 class="pj-h3">A three-tier information environment</h3>
+          <p>ExCon’s information sits in three tiers. Choose a tier to lift it.</p>
+          <div class="mh-tiers" data-mh-tiers>
+            <div class="mh-tiers-stack" role="tablist" aria-label="Information tiers">
+              <button type="button" role="tab" aria-selected="true" aria-controls="tier-1" id="tt-1" style="--i:0"><span class="mh-mono">01</span>Global</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tier-2" id="tt-2" style="--i:1"><span class="mh-mono">02</span>Information</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tier-3" id="tt-3" style="--i:2"><span class="mh-mono">03</span>Action</button>
+            </div>
+            <div class="mh-tiers-say">
+              <div role="tabpanel" id="tier-1" aria-labelledby="tt-1"><p class="mh-mono">Tier 01 · always visible</p><b>Global</b><p>The exercise stage, mode, phase and game clock, never more than a glance away.</p></div>
+              <div role="tabpanel" id="tier-2" aria-labelledby="tt-2" hidden><p class="mh-mono">Tier 02 · checked constantly</p><b>Information</b><p>Red and Blue status, the common operational picture and the event log.</p></div>
+              <div role="tabpanel" id="tier-3" aria-labelledby="tt-3" hidden><p class="mh-mono">Tier 03 · on demand</p><b>Action</b><p>Inject situations, adjudicate results and release information to each side.</p></div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Keeping the human in the loop</h3>
+          <div class="mh-loop">
+            <div class="mh-loop-flow" aria-label="Automation suggests, the controller decides">
+              <span>Rules, data and previews</span><i aria-hidden="true"></i><span class="is-core">Controller</span><i aria-hidden="true"></i><span>The call</span>
+            </div>
+            <p>ExCon gives the controller rules, data and previews for adjudication, but the controller makes the call. <b>Automation suggests, the umpire decides,</b> so the exercise still trains judgement.</p>
+          </div>
+          <div class="mh-detect">
+            <div class="mh-alert" role="img" aria-label="Example of a conflict warning">
+              <span class="mh-alert-ic" aria-hidden="true">!</span>
+              <div><b>Conflict found</b><span>This inject clashes with the current phase. Nothing has been sent.</span></div>
+            </div>
+            <div>
+              <p class="mh-mono">Detect, don’t resolve</p>
+              <p>When something conflicts, such as an inject that clashes with the current phase, or information about to reach the wrong side, the HMI flags it clearly and names what clashes. Resolving it stays with the controller.</p>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">The end-to-end controller flow</h3>
+          <div class="mh-flow" data-mh-flow>
+            <ol class="mh-flow-steps" role="tablist" aria-label="Controller flow">
+              <li><button type="button" role="tab" aria-selected="true" aria-controls="fl-1" id="flt-1"><span class="mh-mono">01</span>ExCon Setup</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-2" id="flt-2"><span class="mh-mono">02</span>Player planning</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-3" id="flt-3"><span class="mh-mono">03</span>Plan and War</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-4" id="flt-4"><span class="mh-mono">04</span>Situations and adjudication</button></li>
+              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-5" id="flt-5"><span class="mh-mono">05</span>After action</button></li>
+            </ol>
+            <div class="mh-flow-say">
+              <p role="tabpanel" id="fl-1" aria-labelledby="flt-1">Build the scenario, the area, the forces and the rules before anyone plays.</p>
+              <p role="tabpanel" id="fl-2" aria-labelledby="flt-2" hidden>Track Red and Blue as they plan, and answer their queries.</p>
+              <p role="tabpanel" id="fl-3" aria-labelledby="flt-3" hidden>Run the game clock and switch modes as the exercise moves on.</p>
+              <p role="tabpanel" id="fl-4" aria-labelledby="flt-4" hidden>Inject events into play, then judge the results fairly for both sides.</p>
+              <p role="tabpanel" id="fl-5" aria-labelledby="flt-5" hidden>Replay the exercise, review it with the teams and produce reports.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="pj-sec" id="ui" aria-labelledby="h-ui">
+          <h2 class="pj-h" id="h-ui"><span class="mh-ch">10</span>UI elements</h2>
+          <p class="pj-big">Built on <em class="mh-em">Microsoft Fluent,</em> tuned for a dense wargame HMI.</p>
+          <p class="mh-lead">Fluent foundations and Segoe UI, turned into project tokens so every bar, panel and list follows one set of rules. ExCon uses the same symbols and team colours as the player screens, so an officer never has to relearn the map.</p>
+
+          <div class="mh-id" data-mh-id>
+            <div class="mh-id-stage" style="--bg: #2D54E1; --fg: #FFFFFF">
+              <span class="mh-id-grid" aria-hidden="true"></span>
+              <div class="mh-id-word"><span class="mh-id-k">Exercise Controller</span><p>ExCon</p></div>
+              <p class="mh-id-now" aria-live="polite">White on Blue team</p>
+            </div>
+            <div class="mh-id-pal" role="group" aria-label="Project colours. Press one to show the wordmark on it and copy its code">
+              <button type="button" class="on" data-hex="#2D54E1" data-fg="#FFFFFF" data-name="Blue team" style="--c: #2D54E1; --t: #FFFFFF"><span class="n">Blue team</span><span class="h">#2D54E1</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#E12D39" data-fg="#FFFFFF" data-name="Red team" style="--c: #E12D39; --t: #FFFFFF"><span class="n">Red team</span><span class="h">#E12D39</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#242424" data-fg="#FFFFFF" data-name="Text primary" style="--c: #242424; --t: #FFFFFF"><span class="n">Text primary</span><span class="h">#242424</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#404040" data-fg="#F7F7F7" data-name="Text secondary" style="--c: #404040; --t: #FFFFFF"><span class="n">Text secondary</span><span class="h">#404040</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#999999" data-fg="#242424" data-name="Disabled" style="--c: #999999; --t: #242424"><span class="n">Disabled</span><span class="h">#999999</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#E8E8E8" data-fg="#242424" data-name="Divider" style="--c: #E8E8E8; --t: #242424"><span class="n">Divider</span><span class="h">#E8E8E8</span><span class="tag" aria-hidden="true">Copy</span></button>
+              <button type="button" data-hex="#F7F7F7" data-fg="#2D54E1" data-name="Surface" style="--c: #F7F7F7; --t: #242424"><span class="n">Surface</span><span class="h">#F7F7F7</span><span class="tag" aria-hidden="true">Copy</span></button>
+            </div>
+            <div class="mh-id-type">
+              <div class="mh-type w7"><span class="mh-type-aa">Aa</span><p><b>Segoe UI Bold</b><small>Panel titles · 16 px</small></p></div>
+              <div class="mh-type w6"><span class="mh-type-aa">Aa</span><p><b>Segoe UI Semibold</b><small>Labels and tabs · 14 px</small></p></div>
+              <div class="mh-type w4"><span class="mh-type-aa">Aa</span><p><b>Segoe UI Regular</b><small>Body and dense data · 12 to 14 px</small></p></div>
+            </div>
+            <div class="mh-id-symbols" aria-label="Map symbols">
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="bl"><rect x="8" y="14" width="32" height="20" rx="1.5"/><path d="M8 14l32 20M40 14L8 34"/></g></svg><figcaption><b>Friendly unit</b>Own force, in blue</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="rd"><path d="M24 7l17 17-17 17L7 24z"/><path d="M15.5 15.5l17 17M32.5 15.5l-17 17"/></g></svg><figcaption><b>Hostile unit</b>Opposing force, in red</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="nt"><rect x="11" y="11" width="26" height="26" rx="1.5"/></g></svg><figcaption><b>Neutral</b>Neither side</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="nt"><path d="M8 34c6-10 10-14 16-14s10 4 16 14"/><path d="M8 34h32" stroke-dasharray="3 3"/></g></svg><figcaption><b>Boundary</b>Areas and phase lines</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="nt"><rect x="9" y="17" width="30" height="14" rx="7"/><circle class="fill" cx="16" cy="24" r="4"/></g></svg><figcaption><b>Phase switch</b>Plan, War and Analysis</figcaption></figure>
+            </div>
+          </div>
+          <p class="pj-hint small">Press a colour to see the mark on it and copy its code. Map symbols follow standard military symbology, shared with the player screens.</p>
+          <p class="pj-hint small">Press a colour to see the mark on it and copy its code. Map symbols follow standard military symbology, shared with the player screens.</p>
+
+          <h3 class="pj-h3">The screens, under NDA</h3>
+          <p>The previews below are deliberately blurred, and the key design decisions behind each screen stay private. I am happy to walk you through them in an interview or a one-to-one meeting.</p>
+          <div class="mh-locked">
+            <figure class="mh-lock">
+              <div class="mh-lock-shot">
+                <div class="mh-fakeui is-big" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <img src="images/mission-hind/ui-setup.jpg" alt="Blurred preview of the ExCon Setup screen. Details are hidden under NDA." loading="lazy" data-mh-optional>
+                <span class="mh-lock-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Under NDA</span>
+              </div>
+              <figcaption><span class="mh-mono">Screen 01</span><b>ExCon Setup</b><span>Configures the scenario, forces, terrain and rules before play starts.</span></figcaption>
+            </figure>
+            <figure class="mh-lock">
+              <div class="mh-lock-shot">
+                <div class="mh-fakeui is-big" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <img src="images/mission-hind/ui-war.jpg" alt="Blurred preview of the plan and war monitoring screen. Details are hidden under NDA." loading="lazy" data-mh-optional>
+                <span class="mh-lock-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Under NDA</span>
+              </div>
+              <figcaption><span class="mh-mono">Screen 02</span><b>Plan and war monitoring</b><span>A live view of Red and Blue, with the mode, phase and game clock.</span></figcaption>
+            </figure>
+            <figure class="mh-lock">
+              <div class="mh-lock-shot">
+                <div class="mh-fakeui is-big" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <img src="images/mission-hind/ui-adjudication.jpg" alt="Blurred preview of the situations and adjudication screen. Details are hidden under NDA." loading="lazy" data-mh-optional>
+                <span class="mh-lock-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Under NDA</span>
+              </div>
+              <figcaption><span class="mh-mono">Screen 03</span><b>Situations and adjudication</b><span>Brings situations into play and applies the results.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="pj-sec" id="interact" aria-labelledby="h-interact">
+          <h2 class="pj-h" id="h-interact"><span class="mh-ch">11</span>Interactions and accessibility</h2>
+          <p class="pj-big">Predictable for the controller, <em class="mh-em">readable for everyone in the room.</em></p>
+          <p class="mh-lead">A controller works long sessions under time pressure. Interactions have to be predictable, and the interface has to stay readable for every officer in the room.</p>
+
+          <h3 class="pj-h3">Interaction rules</h3>
+          <p>The rules every controller interaction follows. Choose one.</p>
+          <div class="mh-phase mh-rules-tabs" data-mh-phase>
+            <div class="mh-phase-bar" role="tablist" aria-label="Interaction rules">
+              <button type="button" role="tab" aria-selected="true" aria-controls="ir-1" id="irt-1">Visible</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ir-2" id="irt-2">Previewed</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ir-3" id="irt-3">Reversible</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ir-4" id="irt-4">Docked or floating</button>
+            </div>
+            <div role="tabpanel" id="ir-1" aria-labelledby="irt-1"><b>Every high-impact action is visible</b><p>Actions that change the game for a team are never hidden in menus. Key controls stay within two to three clicks.</p></div>
+            <div role="tabpanel" id="ir-2" aria-labelledby="irt-2" hidden><b>Look before it lands</b><p>Before an inject or a result reaches a team, the controller sees what it will do. Nothing surprises the room.</p></div>
+            <div role="tabpanel" id="ir-3" aria-labelledby="irt-3" hidden><b>Undo where possible</b><p>Results affect both teams and the rest of the game, so actions can be taken back wherever the simulation allows it.</p></div>
+            <div role="tabpanel" id="ir-4" aria-labelledby="irt-4" hidden><b>No blind spots, no time lost moving windows</b><p>What the controller checks constantly, such as the status bar, side summaries, sync matrices and the event log, is docked. What is needed on call, such as situation cards, unit details and rule settings, floats over the map and gets out of the way.</p></div>
+          </div>
+
+          <h3 class="pj-h3">Accessibility</h3>
+          <p>Accessibility here means the interface still works when attention, eyesight or time are short.</p>
+          <div class="mh-cb" data-mh-cb>
+            <div class="mh-cb-stage">
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="bl"><rect x="8" y="14" width="32" height="20" rx="1.5"/><path d="M8 14l32 20M40 14L8 34"/></g></svg><figcaption>Friendly</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="rd"><path d="M24 7l17 17-17 17L7 24z"/><path d="M15.5 15.5l17 17M32.5 15.5l-17 17"/></g></svg><figcaption>Hostile</figcaption></figure>
+              <figure><svg viewBox="0 0 48 48" aria-hidden="true"><g class="nt"><rect x="11" y="11" width="26" height="26" rx="1.5"/></g></svg><figcaption>Neutral</figcaption></figure>
+            </div>
+            <div class="mh-cb-copy">
+              <p class="mh-mono">Colour is never the only signal</p>
+              <p>Blue and red tell the teams apart, but shape does too: a rectangle for a friendly unit, a diamond for a hostile one. Remove the colour and the map still reads.</p>
+              <button type="button" class="mh-chipbtn" aria-pressed="false">See it without colour</button>
+            </div>
+          </div>
+          <ol class="mh-ideas is-four mh-a11y" aria-label="Accessibility principles">
+            <li><span class="mh-mono">01</span><b>Same place, every time</b><span>Predictable zones help under pressure and help new users learn fast.</span></li>
+            <li><span class="mh-mono">02</span><b>Readable at a glance</b><span>Segoe UI for text, and monospace for data so numbers line up.</span></li>
+            <li><span class="mh-mono">03</span><b>Contrast that holds up</b><span>Text and symbols are designed to stay legible over a busy map.</span></li>
+            <li><span class="mh-mono">04</span><b>Fewer steps</b><span>Flat navigation means less to remember and less to click.</span></li>
+          </ol>
+        </section>
+
+        <section class="pj-sec" id="outcome" aria-labelledby="h-outcome">
+          <h2 class="pj-h" id="h-outcome"><span class="mh-ch">12</span>Conclusion</h2>
+          <p class="pj-big">The aim: a controller who sees the whole exercise at a glance and acts with confidence, <em class="mh-em">so officers can focus on the fight, not the tools.</em></p>
+
+          <h3 class="pj-h3">What this project is teaching me</h3>
+          <ol class="mh-learn">
+            <li>Designing a deeply layered interface inside the limits of doctrine.</li>
+            <li>Reading the needs of an expert domain with very little direct access to its users.</li>
+            <li>Keeping the controller and player screens one consistent system.</li>
+          </ol>
+
+          <div class="mh-nda" id="nda">
+            <div class="mh-nda-lock" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><rect class="b" x="14" y="28" width="36" height="28" rx="7"/><path class="s" d="M21 28v-7a11 11 0 0 1 22 0v7"/><circle class="k" cx="32" cy="40" r="3.6"/><path class="k" d="M32 43v5"/></svg>
+            </div>
+            <div class="mh-nda-copy">
+              <p class="mh-mono">Confidential · under NDA</p>
+              <h3>This project is under NDA and highly confidential.</h3>
+              <p>The real project name and the interface stay private, so this page only shares the public context and my process. If you would like to know more, connect with me. I would be glad to walk you through the real screens and decisions in an interview or a personal meeting.</p>
+              <div class="mh-nda-act">
+                <a class="btn mh-btn-light" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">Connect to Know More<span class="sr-only"> (opens LinkedIn in a new tab)</span></a>
+                <button class="btn-text mh-nda-mail" type="button" data-copy="rouf.work@gmail.com"><span class="swap"><span class="before">rouf.work@gmail.com</span><span class="after" aria-live="polite">Email copied ✓</span></span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <section class="section pj-next">
+      <a class="pj-next-card" href="e-pilgrim.html">
+        <span class="small">Next project</span>
+        <span class="pj-next-title">E-Pilgrim <span aria-hidden="true">→</span></span>
+        <img src="images/e-pilgrim/cover.jpg" width="2400" height="1350" alt="" loading="lazy">
+      </a>
+      <div class="pj-next-top"><a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="section footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand">Rouf Ahmed</span>
+        <p>A product cum experience designer from India who makes complicated things simple.</p>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Index</p>
+        <a class="btn-text" href="index.html#work">Work</a>
+        <a class="btn-text" href="index.html#profile">Profile</a>
+        <a class="btn-text" href="index.html#experience">Experience</a>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Contact</p>
+        <button class="btn-text" type="button" data-copy="rouf.work@gmail.com"><span class="swap"><span class="before">rouf.work@gmail.com</span><span class="after" aria-live="polite">Email copied ✓</span></span></button>
+        <a class="btn-text" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-text" href="https://www.behance.net/roufahmed2" target="_blank" rel="noopener">Behance</a>
+        <a class="btn-text" href="https://drive.google.com/file/d/1zDSdz2PlfT1r32KTzUBUhzSn94oXMGzk/view?usp=sharing" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="small">© 2026 Rouf Ahmed</span>
+      <span class="dot">·</span>
+      <span class="btn-text">Design with love!</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <script src="assets/project.js"></script>
+  <script src="assets/mission-hind.js"></script>
+</body>
+</html>
