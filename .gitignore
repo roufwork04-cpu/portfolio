@@ -4,3 +4,4 @@ _backup-*/
 desktop.ini
 Thumbs.db
 .vercel
+.env*
