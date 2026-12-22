@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muse.AR, an augmented virtual gallery · Rouf Ahmed</title>
   <meta name="description" content="Muse.AR: an Android app and AR gallery that lets design students exhibit their digital art in augmented reality. Case study by Rouf Ahmed.">
+  <link rel="canonical" href="https://www.roufahmed.com/muse-ar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rouf Ahmed">
+  <meta property="og:title" content="Muse.AR, an augmented virtual gallery · Rouf Ahmed">
+  <meta property="og:description" content="Muse.AR: an Android app and AR gallery that lets design students exhibit their digital art in augmented reality. Case study by Rouf Ahmed.">
+  <meta property="og:url" content="https://www.roufahmed.com/muse-ar.html">
+  <meta property="og:image" content="https://www.roufahmed.com/images/muse/mock-hero.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -41,7 +51,7 @@
 
       <figure class="pj-cover zoom">
         <div class="pj-cover-glow" aria-hidden="true"></div>
-        <img src="images/muse/mock-hero.jpg" width="2400" height="1350" alt="Three phones showing the Muse.AR splash, home feed and sign-in screens">
+        <img fetchpriority="high" src="images/muse/mock-hero.jpg" width="2400" height="1350" alt="Three phones showing the Muse.AR splash, home feed and sign-in screens">
       </figure>
 
       <dl class="pj-meta">
@@ -52,8 +62,9 @@
       </dl>
 
       <div class="pj-actions">
-        <a class="btn btn-dark" href="#">Watch Gallery Video</a>
-        <a class="btn btn-soft" href="#">View App Prototype</a>
+        <!-- Add href="…" and remove role/aria-disabled once the links are ready -->
+        <a class="btn btn-dark" role="link" aria-disabled="true">Watch Gallery Video</a>
+        <a class="btn btn-soft" role="link" aria-disabled="true">View App Prototype</a>
       </div>
     </section>
 
@@ -785,7 +796,7 @@
   </footer>
 
   <!-- Lightbox -->
-  <div class="lb" id="lb" hidden>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
     <button class="lb-close" type="button" aria-label="Close">×</button>
     <img alt="">
   </div>

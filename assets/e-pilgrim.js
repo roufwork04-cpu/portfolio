@@ -159,7 +159,7 @@
   });
 
   /* ---------- VR: look around ---------- */
-  $$("[data-ep-look]").forEach(function (box) {
+  function initLook(box) {
     var tabs = $$("[role=tab]", box), pan = $(".ep-look-pan", box), img = $("img", pan);
     var text = $(".ep-look-text", box), bars = $$(".ep-look-meter i", box), btns = $$("[data-pan]", box), hint = $(".ep-look-hint", box);
     function moment(t) {
@@ -215,6 +215,30 @@
     pan.addEventListener("pointerup", end); pan.addEventListener("pointercancel", end);
     addEventListener("resize", measure);
     sel(0);
+  }
+  /* The 3D viewer is about 1 MB, so its script is fetched only when the visitor gets near this section.
+     Opened straight from the folder (file://), it also needs the embedded photo copies. */
+  function load(src, done) {
+    var s = document.createElement("script");
+    s.src = src; s.onload = s.onerror = done; document.body.appendChild(s);
+  }
+  function hasWebGL() {
+    try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
+  }
+  $$("[data-ep-look]").forEach(function (box) {
+    if (!hasWebGL()) { initLook(box); return; }
+    box.classList.add("is-3d"); // hold the 3D layout from the start, so nothing moves when it arrives
+    var started = false;
+    var start = function () {
+      if (started) return; started = true;
+      var go = function () { load("assets/e-pilgrim-look.js", function () { box.classList.remove("is-3d"); initLook(box); }); };
+      if (location.protocol === "file:") load("assets/e-pilgrim-look-tex.js", go); else go();
+    };
+    if (!("IntersectionObserver" in window)) { start(); return; }
+    var lio = new IntersectionObserver(function (en) {
+      if (en.some(function (x) { return x.isIntersecting; })) { lio.disconnect(); start(); }
+    }, { rootMargin: "1600px 0px" });
+    lio.observe(box);
   });
 
   /* ---------- Build pipelines: arrow keys between steps ---------- */

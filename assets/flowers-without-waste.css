@@ -282,7 +282,7 @@ body.fw main:focus { outline: none; }
   .fw-cover-word { grid-area: 3 / 1 / 4 / 5; padding: 0 7%; } .fw-cover-word p { font-size: clamp(38px, 11.4vw, 68px); }
   .fw-cover .b1 { grid-area: 1 / 1; } .fw-cover .b2 { grid-area: 2 / 1; } .fw-cover .p1 { grid-area: 1 / 2 / 3 / 5; }
   .fw-cover .p2 { grid-area: 4 / 1 / 6 / 3; } .fw-cover .b3 { grid-area: 4 / 3; } .fw-cover .b5 { grid-area: 4 / 4; } .fw-cover .b4 { grid-area: 5 / 3 / 6 / 5; }
-  .fw-facts { grid-template-columns: 1fr 1fr; } .fw-facts li { padding: 16px; }
+  .fw-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fw-facts li { padding: 16px; }
   .fw-day-scenes { aspect-ratio: 4 / 3; } .fw-day-steps button { padding: 0 2px; font-size: var(--t-xs); } .fw-day-text { padding: 20px; } .fw-day-text p { font-size: var(--t-lg); }
   .fw-plans, .fw-rings, .fw-ice, .fw-share, .fw-three, .fw-ask, .fw-chose { grid-template-columns: 1fr; }
   .fw-rings, .fw-ice, .fw-share, .fw-chose { gap: 24px; } .fw-three { gap: 20px; }

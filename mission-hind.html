@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mission Hind, designing the Exercise Controller for land wargaming · Rouf Ahmed</title>
   <meta name="description" content="Mission Hind (a portfolio codename): HMI design for the Exercise Controller (ExCon) of a digital land wargame. Context, research and design process. The product itself is under NDA. Case study by Rouf Ahmed.">
+  <link rel="canonical" href="https://www.roufahmed.com/mission-hind.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rouf Ahmed">
+  <meta property="og:title" content="Mission Hind, designing the Exercise Controller for land wargaming · Rouf Ahmed">
+  <meta property="og:description" content="Mission Hind (a portfolio codename): HMI design for the Exercise Controller (ExCon) of a digital land wargame. Context, research and design process. The product itself is under NDA. Case study by Rouf Ahmed.">
+  <meta property="og:url" content="https://www.roufahmed.com/mission-hind.html">
+  <meta property="og:image" content="https://www.roufahmed.com/images/mission-hind/cover.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -42,7 +52,7 @@
 
       <figure class="pj-cover mh-cover">
         <div class="pj-cover-glow" aria-hidden="true"></div>
-        <img src="images/mission-hind/cover.jpg" width="2400" height="1350" alt="Mission Hind cover: a tactical map grid with a blue force and a red force, both connected through a neutral Exercise Controller in the middle">
+        <img fetchpriority="high" src="images/mission-hind/cover.jpg" width="2400" height="1350" alt="Mission Hind cover: a tactical map grid with a blue force and a red force, both connected through a neutral Exercise Controller in the middle">
       </figure>
 
       <dl class="pj-meta">
@@ -343,7 +353,7 @@
           <figure class="mh-shot">
             <div class="mh-shot-frame">
               <div class="mh-fakeui is-big" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <img src="images/mission-hind/layout.jpg" alt="Blurred view of the map-first controller layout. Details are hidden under NDA." loading="lazy" data-mh-optional>
+              <img src="images/mission-hind/layout.jpg" width="1600" height="904" alt="Blurred view of the map-first controller layout. Details are hidden under NDA." loading="lazy" data-mh-optional>
               <span class="mh-shot-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Blurred under NDA</span>
             </div>
           </figure>
@@ -562,11 +572,11 @@
           <h3 class="pj-h3">The end-to-end controller flow</h3>
           <div class="mh-flow" data-mh-flow>
             <ol class="mh-flow-steps" role="tablist" aria-label="Controller flow">
-              <li><button type="button" role="tab" aria-selected="true" aria-controls="fl-1" id="flt-1"><span class="mh-mono">01</span>ExCon Setup</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-2" id="flt-2"><span class="mh-mono">02</span>Player planning</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-3" id="flt-3"><span class="mh-mono">03</span>Plan and War</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-4" id="flt-4"><span class="mh-mono">04</span>Situations and adjudication</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-5" id="flt-5"><span class="mh-mono">05</span>After action</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="true" aria-controls="fl-1" id="flt-1"><span class="mh-mono">01</span>ExCon Setup</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-2" id="flt-2"><span class="mh-mono">02</span>Player planning</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-3" id="flt-3"><span class="mh-mono">03</span>Plan and War</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-4" id="flt-4"><span class="mh-mono">04</span>Situations and adjudication</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="fl-5" id="flt-5"><span class="mh-mono">05</span>After action</button></li>
             </ol>
             <div class="mh-flow-say">
               <p role="tabpanel" id="fl-1" aria-labelledby="flt-1">Build the scenario, the area, the forces and the rules before anyone plays.</p>

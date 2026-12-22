@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kala Katha, a living archive for indigenous craft · Rouf Ahmed</title>
   <meta name="description" content="Kala Katha: a community-led, AI-assisted framework that lets indigenous craft communities document, preserve and share their own craft knowledge, on the web and through WhatsApp. Case study by Rouf Ahmed.">
+  <link rel="canonical" href="https://www.roufahmed.com/kala-katha.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rouf Ahmed">
+  <meta property="og:title" content="Kala Katha, a living archive for indigenous craft · Rouf Ahmed">
+  <meta property="og:description" content="Kala Katha: a community-led, AI-assisted framework that lets indigenous craft communities document, preserve and share their own craft knowledge, on the web and through WhatsApp. Case study by Rouf Ahmed.">
+  <meta property="og:url" content="https://www.roufahmed.com/kala-katha.html">
+  <meta property="og:image" content="https://www.roufahmed.com/images/kala-katha/cover.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +53,7 @@
 
       <figure class="pj-cover zoom kk-cover">
         <div class="pj-cover-glow" aria-hidden="true"></div>
-        <img src="images/kala-katha/cover.jpg" width="2400" height="1350" alt="A laptop on sunlit stone steps showing the Kala Katha home page: A living archive of India’s indigenous craft">
+        <img fetchpriority="high" src="images/kala-katha/cover.jpg" width="2400" height="1350" alt="A laptop on sunlit stone steps showing the Kala Katha home page: A living archive of India’s indigenous craft">
         <figcaption class="kk-cover-tag"><span class="kk-cover-name">Kala Katha</span><span>A living archive for indigenous craft communities</span></figcaption>
         <span class="kk-ribbon" aria-hidden="true"></span>
       </figure>
@@ -815,7 +825,7 @@
   </footer>
 
   <!-- Lightbox -->
-  <div class="lb" id="lb" hidden>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
     <button class="lb-close" type="button" aria-label="Close">×</button>
     <img alt="">
   </div>

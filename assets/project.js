@@ -261,6 +261,20 @@
     });
     lb.addEventListener("click", closeLb);
     addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+    // keep the keyboard inside the viewer while it is open
+    lb.addEventListener("keydown", function (e) { if (e.key === "Tab") { e.preventDefault(); $(".lb-close", lb).focus(); } });
+    // images that open larger can be reached with the keyboard too (pages whose own script already does this are skipped)
+    document.addEventListener("DOMContentLoaded", function () {
+      $$(".zoom").forEach(function (z) {
+        var im = $("img", z);
+        if (!im || z.hasAttribute("tabindex") || im.hasAttribute("tabindex")) return;
+        z.tabIndex = 0; z.setAttribute("role", "button");
+        z.setAttribute("aria-label", "Open larger image: " + (im.alt || "image"));
+        z.addEventListener("keydown", function (e) {
+          if (e.target === z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); im.click(); }
+        });
+      });
+    });
   }
 
   /* ---------- Count-up stats ---------- */
@@ -312,6 +326,7 @@
       $(".pj-dt-node", st).style.setProperty("--i", i);
       $(".pj-dt-ring circle", st).style.setProperty("--i", i);
       $(".pj-dt-note", st).dataset.name = $(".pj-dt-name", st).textContent;
+      $(".pj-dt-node", st).setAttribute("aria-label", $(".pj-dt-name", st).textContent); // the visible name is hidden on phones
     });
     function pick(i) {
       if (i === cur) return;

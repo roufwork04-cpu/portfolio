@@ -234,6 +234,7 @@
     };
     var start = function () {
       clearInterval(timer);
+      if (reduce) return; // no auto-advance when the visitor asked for less motion
       timer = setInterval(function () { go((cur + 1) % imgs.length); }, Math.max(2, parseFloat(slider.dataset.interval) || 4.2) * 1000);
     };
     go(0); start();

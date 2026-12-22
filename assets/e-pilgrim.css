@@ -400,7 +400,7 @@ body.ep main:focus { outline: none; }
   .ep-chain, .ep-feedback, .ep-ref, .ep-future, .ep-voices, .ep-rings { grid-template-columns: 1fr; }
   .ep-chain li:not(:last-child)::after { right: 50%; top: auto; bottom: -11px; margin: 0 -11px 0 0; transform: rotate(90deg); }
   .ep-opps, .ep-dirs, .ep-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ep-opps li::after { display: none; }
+  .ep-opps li:not(:last-child)::after { display: none; }
   .ep-method { grid-template-columns: 1fr 1fr; }
   .ep-rings-vis { max-width: 240px; margin: 0 auto; width: 100%; }
   .ep-voices-who { flex-direction: row; overflow-x: auto; padding: 4px; }
@@ -413,7 +413,6 @@ body.ep main:focus { outline: none; }
   .ep-journey-detail { grid-template-columns: 1fr; }
   .ep-rail-track { grid-auto-columns: 80%; }
   .ep-wires { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ep-final { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ep-phone { padding: 16px; }
   .ep-phone-stage { grid-template-columns: 1fr; justify-items: center; }
   .ep-device { width: min(300px, 100%); }
@@ -453,6 +452,7 @@ body.ep main:focus { outline: none; }
 
 /* Final screens (E-Pilgrim One only) */
 .ep-final { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+@media (max-width: 809.98px) { .ep-final { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ep-final figure { margin: 0; }
 
 /* Structure tabs: HTML site map, user flow and task flows.
@@ -598,3 +598,5 @@ body.ep main:focus { outline: none; }
 .ep main .btn-dark:active { background: var(--ep-900); }
 .ep .btn-soft { background: var(--ep-100); color: var(--ep-700); box-shadow: 0 0 0 1px var(--line) inset; }
 .ep .btn-soft:hover { background: var(--ep-200); }
+/* very small phones: two columns, so the names under the wireframes fit */
+@media (max-width: 359.98px) { .ep-wires { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

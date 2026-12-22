@@ -642,3 +642,5 @@ body.mh main:focus { outline: none; }
 .mh-part { background: var(--mh-army); background-size: 720px; color: #fff; box-shadow: none; }
 .mh-part .mh-mono { color: #E3D9A8; }
 .mh-part-p { color: rgba(255,255,255,.88); }
+/* very small phones: keep the longest tab name inside its card */
+@media (max-width: 359.98px) { .mh-srk-tabs b { font-size: var(--t-md); } }

@@ -141,12 +141,20 @@
   $$("[data-mn-matrix]").forEach(function (box) {
     var plot = $(".mn-matrix-plot", box), k = $("[data-say-k]", box), t = $("[data-say-t]", box);
     var tabs = $$("[role=tab]", box);
+    // a name near the edge slides sideways, so it is never cut off by the edge of a phone screen
+    var fit = function () {
+      var w = plot.clientWidth, room = 8;
+      $$(".mn-pt", plot).forEach(function (p) {
+        var half = $("span", p).offsetWidth / 2, x = p.offsetLeft + p.offsetWidth / 2;
+        p.style.setProperty("--dx", (x + half > w + room ? w + room - x - half : x - half < -room ? half - x - room : 0) + "px");
+      });
+    };
+    addEventListener("resize", fit);
     var draw = function (set) {
       $$(".mn-pt", plot).forEach(function (p) { p.remove(); });
       MAP[set].forEach(function (d, i) {
         var b = document.createElement("button");
         b.type = "button"; b.className = "mn-pt" + (d.me ? " is-me" : "");
-        b.setAttribute("role", "listitem");
         b.style.setProperty("--x", d.x + "%"); b.style.setProperty("--y", d.y + "%"); b.style.setProperty("--i", i);
         b.setAttribute("aria-label", d.n);
         b.innerHTML = "<span>" + esc(d.n) + "</span>";
@@ -159,6 +167,7 @@
         b.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pick(); });
         plot.appendChild(b);
       });
+      fit();
       if (set === "comp") { k.textContent = "MINISO"; t.textContent = MAP.comp[0].t; $(".mn-pt", plot).classList.add("on"); }
       else { k.textContent = "Complementors"; t.textContent = "Not rivals but partners: the brands and services that make an experience-led MINISO possible. Choose a point."; }
     };

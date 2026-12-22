@@ -13,3 +13,7 @@ Hosting: upload everything except the _backup folder. File names are case-sensit
 so keep image names in lower case, exactly as the page writes them.
 
 Top bar: its sizes are set once, on .topbar in assets/site.css. Text sizes changed for one project do not affect it.
+
+Extra files for the host: vercel.json (caching and security headers), robots.txt and sitemap.xml (search engines),
+404.html (shown for a wrong address). When you add a page, add its address to sitemap.xml.
+Replaced an image under the same name? Browsers may show the old one for up to an hour; press Ctrl+F5 to see it at once.

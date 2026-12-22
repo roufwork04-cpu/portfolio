@@ -681,7 +681,7 @@ body.kk ::selection { background: var(--kk-mustard); color: var(--kk-espresso); 
   .kk-wa-steps::before { left: 17px; right: auto; top: 18px; bottom: 18px; border-top: 0; border-left: 2px dashed rgba(37, 163, 90, .35); }
   .kk-wa-steps li { flex-direction: row; text-align: left; align-items: center; gap: 14px; }
   .kk-wa-steps b { flex: none; }
-  .kk-wa { grid-template-columns: 1fr; padding: 16px; gap: 18px; }
+  .kk-wa { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 18px; }
   .kk-wa-phone { max-width: 340px; height: 600px; margin: 0 auto; }
   .kk-wa-side { order: -1; }
   .kk-wa-tip { min-height: 0; font-size: var(--t-lg); }

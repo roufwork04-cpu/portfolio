@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>E-Pilgrim One, reimagining pilgrimage for elders · Rouf Ahmed</title>
   <meta name="description" content="E-Pilgrim One: an accessible service that lets elderly devotees book and join live temple darshan in VR from home. Research, service design, app UI and 360° production. Case study by Rouf Ahmed.">
+  <link rel="canonical" href="https://www.roufahmed.com/e-pilgrim.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rouf Ahmed">
+  <meta property="og:title" content="E-Pilgrim One, reimagining pilgrimage for elders · Rouf Ahmed">
+  <meta property="og:description" content="E-Pilgrim One: an accessible service that lets elderly devotees book and join live temple darshan in VR from home. Research, service design, app UI and 360° production. Case study by Rouf Ahmed.">
+  <meta property="og:url" content="https://www.roufahmed.com/e-pilgrim.html">
+  <meta property="og:image" content="https://www.roufahmed.com/images/e-pilgrim/cover.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +53,7 @@
 
       <figure class="pj-cover zoom ep-cover">
         <div class="pj-cover-glow" aria-hidden="true"></div>
-        <img src="images/e-pilgrim/cover.jpg" width="2400" height="1350" alt="An elderly devotee with folded hands wearing a VR headset, next to three E-Pilgrim One app screens: the Home screen, a live darshan from Sai Mandir, and the slot booking screen">
+        <img fetchpriority="high" src="images/e-pilgrim/cover.jpg" width="2400" height="1350" alt="An elderly devotee with folded hands wearing a VR headset, next to three E-Pilgrim One app screens: the Home screen, a live darshan from Sai Mandir, and the slot booking screen">
       </figure>
 
       <dl class="pj-meta">
@@ -267,11 +277,11 @@
               <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="jp" data-what="Watches a bhajan on the phone" data-feel="Calm but incomplete" data-insight="Misses the sensory cues">03<b>Substitution</b></button>
               <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="jp" data-what="Prays alone" data-feel="Peace and longing" data-insight="Seeks connection">04<b>Reflection</b></button>
             </div>
-            <dl class="ep-journey-detail" id="jp" role="tabpanel" aria-live="polite">
+            <div id="jp" role="tabpanel" aria-live="polite"><dl class="ep-journey-detail">
               <div><dt>What happens</dt><dd data-k="what">Wishes to visit the temple</dd></div>
               <div><dt>Emotion</dt><dd data-k="feel">Hopeful</dd></div>
               <div><dt>Insight</dt><dd data-k="insight">Faith is strong</dd></div>
-            </dl>
+            </dl></div>
             <p class="ep-journey-end">Elders settle for a less satisfying substitute.</p>
           </div>
 
@@ -617,19 +627,19 @@
 
           <div class="ep-phone" data-ep-phone>
             <ol class="ep-phone-steps" role="tablist" aria-label="Booking flow steps" aria-orientation="vertical">
-              <li><button type="button" role="tab" aria-selected="true" aria-controls="ep-phone-panel" data-img="s01-splash" data-alt="Splash screen in deep olive: the pilgrim logo and the line Darshan from home, made simple" data-note="One promise on the first screen, in large cream type on deep olive. Nothing to tap until it’s ready."><span>01</span>Open the app</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s02-onb1" data-alt="Onboarding: Visit sacred temples from your home, with Next and Skip" data-note="Three short intro cards. A progress bar shows how many are left, and Skip is always there."><span>02</span>Get to know it</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s05-language" data-alt="Language: four large tiles for Hindi, English, Marathi and Urdu, Hindi selected" data-note="Each language is written in its own script on a large tile. It can be changed any time in Profile."><span>03</span>Pick a language</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s06-login" data-alt="Log in with a mobile number, with Get OTP, Create a new account and Continue as guest" data-note="No password to remember. A mobile number and a one-time code, or continue as a guest."><span>04</span>Log in</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s07-otp" data-alt="Enter the 4-digit code, with four large boxes and an auto-read notice" data-note="Four big boxes, not six small ones. The code is read from the SMS automatically, with a visible resend timer."><span>05</span>Verify the number</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s09-prefs" data-alt="Your preferences: when do you usually pray, and what would you like to do" data-note="Two questions shape Home: when they usually pray, and what they would like to do."><span>06</span>Share preferences</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s10-home" data-alt="Home: Namaste Shanta ji, the next aarti countdown and six large tiles" data-note="Greets them by name, counts down to the next aarti, and puts six big tasks one tap away."><span>07</span>Arrive home</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s12-temple" data-alt="Sai Mandir temple page with tags, overview and today’s slots" data-note="Tags say what’s possible: live today, 360° VR, languages. Today’s slots sit right on the page."><span>08</span>Choose a temple</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s13-slot" data-alt="Choose a slot: date chips, morning and evening slots, devotee count and headset delivery" data-note="Large date chips, slots grouped by morning and evening, a stepper for devotees, and a switch to have a headset delivered."><span>09</span>Pick a slot</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s14-pay" data-alt="Review and pay: price details, delivery address and UPI payment" data-note="Every rupee is explained, including the refundable headset deposit. UPI comes first because it’s what elders already use."><span>10</span>Review and pay</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s15-confirmed" data-alt="Booking confirmed with headset delivery and reminder notices" data-note="Says what happens next, in plain words: when the headset arrives and when the reminder will come."><span>11</span>See it confirmed</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s16-headset" data-alt="Set up your headset in four numbered steps, with Call a volunteer" data-note="Four numbered steps. “Take your time, the aarti will wait for you.” A volunteer is one call away."><span>12</span>Set up the headset</button></li>
-              <li><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s17-live-cover" data-alt="Live darshan of the Dhoop aarti at Sai Mandir, 412 devotees watching" data-note="Live, with the number of devotees watching together. Large controls, and a prayer offering in one tap."><span>13</span>Join the darshan</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="true" aria-controls="ep-phone-panel" data-img="s01-splash" data-alt="Splash screen in deep olive: the pilgrim logo and the line Darshan from home, made simple" data-note="One promise on the first screen, in large cream type on deep olive. Nothing to tap until it’s ready."><span>01</span>Open the app</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s02-onb1" data-alt="Onboarding: Visit sacred temples from your home, with Next and Skip" data-note="Three short intro cards. A progress bar shows how many are left, and Skip is always there."><span>02</span>Get to know it</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s05-language" data-alt="Language: four large tiles for Hindi, English, Marathi and Urdu, Hindi selected" data-note="Each language is written in its own script on a large tile. It can be changed any time in Profile."><span>03</span>Pick a language</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s06-login" data-alt="Log in with a mobile number, with Get OTP, Create a new account and Continue as guest" data-note="No password to remember. A mobile number and a one-time code, or continue as a guest."><span>04</span>Log in</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s07-otp" data-alt="Enter the 4-digit code, with four large boxes and an auto-read notice" data-note="Four big boxes, not six small ones. The code is read from the SMS automatically, with a visible resend timer."><span>05</span>Verify the number</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s09-prefs" data-alt="Your preferences: when do you usually pray, and what would you like to do" data-note="Two questions shape Home: when they usually pray, and what they would like to do."><span>06</span>Share preferences</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s10-home" data-alt="Home: Namaste Shanta ji, the next aarti countdown and six large tiles" data-note="Greets them by name, counts down to the next aarti, and puts six big tasks one tap away."><span>07</span>Arrive home</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s12-temple" data-alt="Sai Mandir temple page with tags, overview and today’s slots" data-note="Tags say what’s possible: live today, 360° VR, languages. Today’s slots sit right on the page."><span>08</span>Choose a temple</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s13-slot" data-alt="Choose a slot: date chips, morning and evening slots, devotee count and headset delivery" data-note="Large date chips, slots grouped by morning and evening, a stepper for devotees, and a switch to have a headset delivered."><span>09</span>Pick a slot</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s14-pay" data-alt="Review and pay: price details, delivery address and UPI payment" data-note="Every rupee is explained, including the refundable headset deposit. UPI comes first because it’s what elders already use."><span>10</span>Review and pay</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s15-confirmed" data-alt="Booking confirmed with headset delivery and reminder notices" data-note="Says what happens next, in plain words: when the headset arrives and when the reminder will come."><span>11</span>See it confirmed</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s16-headset" data-alt="Set up your headset in four numbered steps, with Call a volunteer" data-note="Four numbered steps. “Take your time, the aarti will wait for you.” A volunteer is one call away."><span>12</span>Set up the headset</button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s17-live-cover" data-alt="Live darshan of the Dhoop aarti at Sai Mandir, 412 devotees watching" data-note="Live, with the number of devotees watching together. Large controls, and a prayer offering in one tap."><span>13</span>Join the darshan</button></li>
             </ol>
             <div class="ep-phone-stage" id="ep-phone-panel" role="tabpanel">
               <div class="ep-device"><img src="images/e-pilgrim/s01-splash.webp" width="390" height="844" alt="Splash screen in deep olive: the pilgrim logo and the line Darshan from home, made simple"></div>
@@ -739,7 +749,7 @@
             </div>
             <div class="ep-look-view" id="ep-look-view" role="tabpanel">
               <div class="ep-look-pan" tabindex="0" role="img" aria-label="360 degree view outside Sai Mandir, with its white shikhara among trees. Use the left and right arrow keys to look around.">
-                <img src="images/e-pilgrim/cap-outside.jpg" width="1398" height="814" alt="" draggable="false">
+                <img src="images/e-pilgrim/cap-outside.jpg" width="1398" height="814" alt="" draggable="false" loading="lazy">
               </div>
               <div class="ep-look-ui">
                 <button type="button" class="pj-round" data-pan="-1" aria-label="Look left"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -854,8 +864,6 @@
   </div>
 
   <script src="assets/project.js"></script>
-  <script src="assets/e-pilgrim-look-tex.js"></script>
-  <script src="assets/e-pilgrim-look.js"></script>
   <script src="assets/e-pilgrim.js"></script>
 </body>
 </html>
