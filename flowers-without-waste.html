@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowers without Waste, a systems study of a local flower market · Rouf Ahmed</title>
+  <meta name="description" content="Flowers without Waste: a systems study of roadside flower vendors in Kharghar. Field research, ten interviews, causal loop maps, a new loop for waste flowers and six storage ideas. Case study by Rouf Ahmed.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project.css">
+  <link rel="stylesheet" href="assets/flowers-without-waste.css">
+</head>
+<body class="pj fw nav-top one-page" style="--pj: #A00048; --pj-ink: #7A0038; --pj-soft: #FFF0BF;">
+
+  <a class="fw-skip" href="#main">Skip to the case study</a>
+  <div class="pj-progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- Top Bar -->
+  <header class="section topbar">
+    <a class="brand" href="index.html">Rouf Ahmed</a>
+    <nav class="rt-bar rt-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="index.html#profile">Profile</a>
+      <a class="on" href="index.html#work" aria-current="page">Work</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="clock" id="clock" data-tz="Asia/Kolkata"><b>--:--</b> in India</div>
+      <a class="btn btn-dark btn-sm" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">Let’s Connect!<span class="sr-only"> (opens LinkedIn in a new tab)</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="section pj-hero" aria-label="Introduction">
+      <div class="pj-hero-top">
+        <p class="pj-kicker"><span class="pj-dot"></span>Systems thinking · Field research</p>
+        <a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a>
+      </div>
+      <h1 class="sr-only">Flowers without Waste: a systems study of the local flower market in Kharghar</h1>
+
+      <!-- Cover: the colour blocks from the deck's title slide, rebuilt with the field photos -->
+      <figure class="pj-cover fw-cover" role="img" aria-label="Cover: Flowers without Waste, with blocks of marigold yellow, orange, magenta and leaf green between photos of flower crates and garlands">
+        <div class="fw-cover-word" aria-hidden="true">
+          <span>Sustainable systems and craft studies</span>
+          <p>Flowers without Waste</p>
+        </div>
+        <i class="b1" aria-hidden="true"></i><i class="b2" aria-hidden="true"></i>
+        <img class="p1" src="images/flowers-without-waste/crates.jpg" width="1100" height="1461" alt="">
+        <i class="b3" aria-hidden="true"></i><i class="b4" aria-hidden="true"></i><i class="b5" aria-hidden="true"></i>
+        <img class="p2" src="images/flowers-without-waste/marigold-crate.jpg" width="351" height="471" alt="">
+      </figure>
+
+      <dl class="pj-meta">
+        <div><dt>Project</dt><dd>Systems study of a local flower market</dd></div>
+        <div><dt>Course</dt><dd>Sustainable Systems and Craft Studies, NIFT Mumbai</dd></div>
+        <div><dt>Year</dt><dd>2024</dd></div>
+        <div><dt>Outcome</dt><dd>A new system loop for waste flowers and six storage ideas</dd></div>
+      </dl>
+
+      <div class="pj-actions">
+        <a class="btn btn-soft" href="#loops">Explore the system map</a>
+        <a class="btn btn-soft" href="#storage">See the storage ideas</a>
+      </div>
+    </section>
+
+    <div class="section pj-layout">
+      <!-- Section index -->
+      <div class="pj-side">
+        <a class="pj-back" href="index.html#work"><span aria-hidden="true">←</span>All Works</a>
+        <nav class="pj-nav" id="pj-nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#community">The community</a>
+          <a href="#stalls">The stalls</a>
+          <a href="#stakeholders">Stakeholders</a>
+          <a href="#iceberg">Iceberg model</a>
+          <a href="#research">Secondary research</a>
+          <a href="#survey">Vendor interviews</a>
+          <a href="#insights">Insights</a>
+          <a href="#loops">System loops</a>
+          <a href="#gaps">The gaps</a>
+          <a href="#solution">System solution</a>
+          <a href="#storage">Storage solution</a>
+          <a href="#outcome">Final loop</a>
+          <span class="pj-nav-pill" aria-hidden="true"></span>
+        </nav>
+      </div>
+
+      <div class="pj-body">
+
+        <!-- ================= Overview ================= -->
+        <section class="pj-sec" id="overview" aria-labelledby="h-overview">
+          <h2 class="pj-h" id="h-overview">Overview</h2>
+          <p class="pj-big">Most flowers last two to three days. After that, eight in ten vendors we met throw them away.</p>
+          <p class="fw-lead">Roadside flower sellers buy fresh stock before sunrise and race to sell it before it wilts. A humid afternoon or a week of rain can turn the day’s earnings into a heap of waste.</p>
+          <p class="fw-lead">This project studies the flower market around Kharghar, Navi Mumbai, as a system. We followed a vendor’s day, interviewed ten sellers, mapped how demand, storage, weather and income pull on each other, and looked for the places where a small change could keep flowers, and money, from being lost.</p>
+
+          <ul class="fw-facts">
+            <li><b>10</b><span>roadside flower vendors interviewed in Kharghar</span></li>
+            <li><b>3</b><span>stalls studied up close, from a wholesale shop to a pavement stall</span></li>
+            <li><b>80%</b><span>of the vendors have no access to cold storage</span></li>
+            <li><b>80%</b><span>dump the flowers they cannot sell</span></li>
+          </ul>
+        </section>
+
+        <!-- ================= Community ================= -->
+        <section class="pj-sec" id="community" aria-labelledby="h-community">
+          <h2 class="pj-h" id="h-community">Storyworld: the community</h2>
+          <p class="pj-big">A day with Nirmala, who runs a small flower shop in Kharghar.</p>
+          <p class="fw-lead">Her work starts long before the first customer arrives. Step through her day.</p>
+
+          <div class="fw-day" data-fw-day data-at="0">
+            <div class="fw-day-scenes" aria-hidden="true"><svg data-i="0" viewBox="0 0 880 400" preserveAspectRatio="xMidYMid slice"><rect width="880" height="400" fill="#3A0A2A"/><circle cx="90" cy="60" r="2.5" fill="#FFF8E4"/><circle cx="170" cy="120" r="2" fill="#FFF8E4"/><circle cx="250" cy="50" r="3" fill="#FFF8E4"/><circle cx="420" cy="40" r="2" fill="#FFF8E4"/><circle cx="520" cy="96" r="2.5" fill="#FFF8E4"/><circle cx="610" cy="44" r="2" fill="#FFF8E4"/><circle cx="800" cy="70" r="3" fill="#FFF8E4"/><circle cx="740" cy="140" r="2" fill="#FFF8E4"/><circle cx="340" cy="110" r="2" fill="#FFF8E4"/><circle cx="690" cy="330" r="120" fill="#D84724"/><circle cx="690" cy="330" r="84" fill="#FFC90E"/><path d="M0 330 H880 V400 H0 Z" fill="#23061A"/><path d="M120 330 V190 L230 120 L340 190 V330 Z" fill="#A00048"/><path d="M100 200 L230 112 L360 200" fill="none" stroke="#D84724" stroke-width="16" stroke-linejoin="round"/><rect x="150" y="222" width="70" height="58" rx="6" fill="#FFC90E"/><path d="M185 222 V280 M150 251 H220" stroke="#A00048" stroke-width="5"/><rect x="248" y="230" width="56" height="100" rx="6" fill="#23061A"/><g transform="translate(480 190)"><circle r="74" fill="#FFF8E4"/><circle r="74" fill="none" stroke="#FFC90E" stroke-width="10"/><path d="M0 -56 V-46 M0 56 V46 M56 0 H46 M-56 0 H-46" stroke="#2B1220" stroke-width="5" stroke-linecap="round"/><path d="M0 0 L43 25" stroke="#2B1220" stroke-width="9" stroke-linecap="round"/><path d="M0 0 V-46" stroke="#D84724" stroke-width="6" stroke-linecap="round"/><circle r="7" fill="#2B1220"/></g></svg><svg data-i="1" viewBox="0 0 880 400" preserveAspectRatio="xMidYMid slice"><rect width="880" height="400" fill="#FFC90E"/><circle cx="700" cy="90" r="54" fill="#FFF8E4"/><path d="M0 60 H880" stroke="#D84724" stroke-width="4"/><path d="M130 60 V20 M430 60 V20 M730 60 V20" stroke="#D84724" stroke-width="8"/><g class="fw-move"><g transform="translate(-60 130)"><rect x="0" width="190" height="150" rx="10" fill="#FFF8E4"/><rect x="0" y="92" width="190" height="30" fill="#D84724"/><rect x="16" y="26" width="50" height="46" rx="5" fill="#4A1636"/><rect x="124" y="26" width="50" height="46" rx="5" fill="#4A1636"/><rect x="76" y="20" width="38" height="120" rx="4" fill="#4A1636"/><rect x="196" width="190" height="150" rx="10" fill="#FFF8E4"/><rect x="196" y="92" width="190" height="30" fill="#D84724"/><rect x="212" y="26" width="50" height="46" rx="5" fill="#4A1636"/><rect x="320" y="26" width="50" height="46" rx="5" fill="#4A1636"/><rect x="272" y="20" width="38" height="120" rx="4" fill="#4A1636"/><rect x="392" width="190" height="150" rx="10" fill="#FFF8E4"/><rect x="392" y="92" width="190" height="30" fill="#D84724"/><rect x="408" y="26" width="50" height="46" rx="5" fill="#4A1636"/><rect x="516" y="26" width="50" height="46" rx="5" fill="#4A1636"/><rect x="468" y="20" width="38" height="120" rx="4" fill="#4A1636"/><path d="M588 0 H678 C718 10 728 80 728 150 H588 Z" fill="#FFF8E4"/><path d="M650 26 H680 C700 34 706 60 708 74 H650 Z" fill="#4A1636"/><rect x="588" y="92" width="139" height="30" fill="#D84724"/><circle cx="712" cy="134" r="7" fill="#FFC90E"/></g></g><path d="M0 292 H880" stroke="#2B1220" stroke-width="6"/><rect y="306" width="880" height="94" fill="#D84724"/><rect y="306" width="880" height="12" fill="#FFF8E4"/><g transform="translate(770 196) scale(0.92)"><path d="M-46 150 C-50 70 -34 34 0 34 C34 34 50 70 46 150 Z" fill="#A00048"/><path d="M-30 46 C-8 74 20 108 44 128 L46 150 L20 150 C4 112 -18 78 -36 62 Z" fill="rgba(255,255,255,.28)"/><path d="M-30 34 C-36 -22 36 -22 30 34 C24 48 -24 48 -30 34 Z" fill="#A00048"/><circle cy="14" r="19" fill="#8A5136"/><path d="M-19 9 C-14 -8 14 -8 19 9 C8 2 -8 2 -19 9 Z" fill="#2B1220"/></g></svg><svg data-i="2" viewBox="0 0 880 400" preserveAspectRatio="xMidYMid slice"><rect width="880" height="400" fill="#D84724"/><path d="M0 0 H880 V70 Q825 122 770 70 Q715 122 660 70 Q605 122 550 70 Q495 122 440 70 Q385 122 330 70 Q275 122 220 70 Q165 122 110 70 Q55 122 0 70 Z" fill="#A00048"/><path d="M110 0 H220 V70 Q165 122 110 70 Z" fill="#FFC90E"/><path d="M330 0 H440 V70 Q385 122 330 70 Z" fill="#FFC90E"/><path d="M550 0 H660 V70 Q605 122 550 70 Z" fill="#FFC90E"/><path d="M770 0 H880 V70 Q825 122 770 70 Z" fill="#FFC90E"/><path d="M70 90 V130" stroke="#2B1220" stroke-width="2"/><g transform="translate(70 130.0)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 147.05)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 164.1)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 181.15)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 198.2)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 215.25)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 232.3)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 249.35000000000002)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(70 266.4)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M110 90 V130" stroke="#2B1220" stroke-width="2"/><g transform="translate(110 130.0)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 147.05)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 164.1)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 181.15)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 198.2)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 215.25)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 232.3)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 249.35000000000002)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(110 266.4)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M410 90 V130" stroke="#2B1220" stroke-width="2"/><g transform="translate(410 130.0)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 147.05)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 164.1)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 181.15)"><circle r="11" fill="#A00048"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 198.2)"><circle r="11" fill="#A00048"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 215.25)"><circle r="11" fill="#A00048"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 232.3)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 249.35000000000002)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(410 266.4)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M450 90 V130" stroke="#2B1220" stroke-width="2"/><g transform="translate(450 130.0)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 147.05)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 164.1)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 181.15)"><circle r="11" fill="#A00048"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 198.2)"><circle r="11" fill="#A00048"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 215.25)"><circle r="11" fill="#A00048"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 232.3)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 249.35000000000002)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(450 266.4)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M780 90 V130" stroke="#2B1220" stroke-width="2"/><g transform="translate(780 130.0)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 147.05)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 164.1)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 181.15)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 198.2)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 215.25)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 232.3)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 249.35000000000002)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(780 266.4)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M820 90 V130" stroke="#2B1220" stroke-width="2"/><g transform="translate(820 130.0)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 147.05)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 164.1)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 181.15)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 198.2)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 215.25)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 232.3)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 249.35000000000002)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(820 266.4)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(280 150) scale(1.1)"><path d="M-46 150 C-50 70 -34 34 0 34 C34 34 50 70 46 150 Z" fill="#7DA81E"/><path d="M-30 46 C-8 74 20 108 44 128 L46 150 L20 150 C4 112 -18 78 -36 62 Z" fill="rgba(255,255,255,.28)"/><path d="M-30 34 C-36 -22 36 -22 30 34 C24 48 -24 48 -30 34 Z" fill="#7DA81E"/><circle cy="14" r="19" fill="#8A5136"/><path d="M-19 9 C-14 -8 14 -8 19 9 C8 2 -8 2 -19 9 Z" fill="#2B1220"/></g><g transform="translate(620 150) scale(1.1)"><path d="M-46 150 C-50 70 -34 34 0 34 C34 34 50 70 46 150 Z" fill="#5B1E6B"/><path d="M-30 46 C-8 74 20 108 44 128 L46 150 L20 150 C4 112 -18 78 -36 62 Z" fill="rgba(255,255,255,.28)"/><path d="M-30 34 C-36 -22 36 -22 30 34 C24 48 -24 48 -30 34 Z" fill="#5B1E6B"/><circle cy="14" r="19" fill="#8A5136"/><path d="M-19 9 C-14 -8 14 -8 19 9 C8 2 -8 2 -19 9 Z" fill="#2B1220"/></g><rect y="338" width="880" height="62" fill="#A93215"/><g transform="translate(76 262)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(100 267)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(124 262)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(148 267)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(172 262)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(196 267)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><path d="M54 270 H220 L210 338 H64 Z" fill="#2C5BA8"/><path d="M74 292 H200 M76 312 H198" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-dasharray="14 8"/><g transform="translate(346 270)"><circle r="17" fill="#A00048"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(370 275)"><circle r="17" fill="#A00048"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(394 270)"><circle r="17" fill="#A00048"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(418 275)"><circle r="17" fill="#A00048"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(442 270)"><circle r="17" fill="#A00048"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(466 275)"><circle r="17" fill="#A00048"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><path d="M324 278 H490 L480 346 H334 Z" fill="#7DA81E"/><path d="M344 300 H470 M346 320 H468" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-dasharray="14 8"/><g transform="translate(536 262)"><circle r="17" fill="#FFF8E4"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(560 267)"><circle r="17" fill="#FFF8E4"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(584 262)"><circle r="17" fill="#FFF8E4"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(608 267)"><circle r="17" fill="#FFF8E4"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(632 262)"><circle r="17" fill="#FFF8E4"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(656 267)"><circle r="17" fill="#FFF8E4"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><path d="M514 270 H680 L670 338 H524 Z" fill="#2C5BA8"/><path d="M534 292 H660 M536 312 H658" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-dasharray="14 8"/><g transform="translate(716 274)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(740 279)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(764 274)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(788 279)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(812 274)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(836 279)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><path d="M694 282 H860 L850 350 H704 Z" fill="#A00048"/><path d="M714 304 H840 M716 324 H838" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-dasharray="14 8"/></svg><svg data-i="3" viewBox="0 0 880 400" preserveAspectRatio="xMidYMid slice"><rect width="880" height="400" fill="#7DA81E"/><rect x="-10" y="-10" width="900" height="50" fill="#5C7E12"/><path d="M0 44 H880" stroke="#2B1220" stroke-width="8"/><rect x="30" y="86" width="180" height="120" rx="14" fill="#FFF8E4" opacity=".85"/><rect x="350" y="86" width="180" height="120" rx="14" fill="#FFF8E4" opacity=".85"/><rect x="670" y="86" width="180" height="120" rx="14" fill="#FFF8E4" opacity=".85"/><path d="M124 40 V96" stroke="#2B1220" stroke-width="7"/><circle cx="124" cy="116" r="20" fill="none" stroke="#2B1220" stroke-width="8"/><path d="M304 40 V96" stroke="#2B1220" stroke-width="7"/><circle cx="304" cy="116" r="20" fill="none" stroke="#2B1220" stroke-width="8"/><path d="M430 40 V96" stroke="#2B1220" stroke-width="7"/><circle cx="430" cy="116" r="20" fill="none" stroke="#2B1220" stroke-width="8"/><path d="M540 40 V96" stroke="#2B1220" stroke-width="7"/><circle cx="540" cy="116" r="20" fill="none" stroke="#2B1220" stroke-width="8"/><path d="M776 40 V96" stroke="#2B1220" stroke-width="7"/><circle cx="776" cy="116" r="20" fill="none" stroke="#2B1220" stroke-width="8"/><g transform="translate(90 200)"><path d="M-44 190 V84 C-44 46 44 46 44 84 V190 Z" fill="#2C5BA8"/><path d="M22 70 L34 -66" stroke="#A9683F" stroke-width="15" stroke-linecap="round"/><circle cy="26" r="25" fill="#A9683F"/><path d="M-26 22 C-24 -14 24 -14 26 22 C10 8 -10 8 -26 22 Z" fill="#2B1220"/></g><g transform="translate(190 226)"><path d="M-44 190 V84 C-44 46 44 46 44 84 V190 Z" fill="#D84724"/><circle cy="26" r="25" fill="#8A5136"/><path d="M-26 22 C-24 -14 24 -14 26 22 C10 8 -10 8 -26 22 Z" fill="#2B1220"/></g><g transform="translate(300 196)"><path d="M-44 190 V84 C-44 46 44 46 44 84 V190 Z" fill="#FFF8E4"/><path d="M20 70 L4 -62" stroke="#9A5C3A" stroke-width="15" stroke-linecap="round"/><circle cy="26" r="25" fill="#9A5C3A"/><path d="M-26 22 C-24 -14 24 -14 26 22 C10 8 -10 8 -26 22 Z" fill="#2B1220"/></g><g transform="translate(560 204)"><path d="M-44 190 V84 C-44 46 44 46 44 84 V190 Z" fill="#FFC90E"/><path d="M-20 70 L-20 -70" stroke="#A9683F" stroke-width="15" stroke-linecap="round"/><circle cy="26" r="25" fill="#A9683F"/><path d="M-26 22 C-24 -14 24 -14 26 22 C10 8 -10 8 -26 22 Z" fill="#2B1220"/></g><g transform="translate(670 226)"><path d="M-44 190 V84 C-44 46 44 46 44 84 V190 Z" fill="#5B1E6B"/><circle cy="26" r="25" fill="#8A5136"/><path d="M-26 22 C-24 -14 24 -14 26 22 C10 8 -10 8 -26 22 Z" fill="#2B1220"/></g><g transform="translate(780 198)"><path d="M-44 190 V84 C-44 46 44 46 44 84 V190 Z" fill="#D84724"/><path d="M20 70 L-4 -64" stroke="#9A5C3A" stroke-width="15" stroke-linecap="round"/><circle cy="26" r="25" fill="#9A5C3A"/><path d="M-26 22 C-24 -14 24 -14 26 22 C10 8 -10 8 -26 22 Z" fill="#2B1220"/></g><g transform="translate(430 200) scale(1.25)"><path d="M-46 150 C-50 70 -34 34 0 34 C34 34 50 70 46 150 Z" fill="#A00048"/><path d="M-30 46 C-8 74 20 108 44 128 L46 150 L20 150 C4 112 -18 78 -36 62 Z" fill="rgba(255,255,255,.28)"/><path d="M-30 34 C-36 -22 36 -22 30 34 C24 48 -24 48 -30 34 Z" fill="#A00048"/><circle cy="14" r="19" fill="#8A5136"/><path d="M-19 9 C-14 -8 14 -8 19 9 C8 2 -8 2 -19 9 Z" fill="#2B1220"/></g><path d="M350 330 H510 L494 400 H366 Z" fill="#FFF8E4"/><g transform="translate(366 322)"><circle r="20" fill="#FFC90E"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(392 330)"><circle r="20" fill="#D84724"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(418 322)"><circle r="20" fill="#FFC90E"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(444 330)"><circle r="20" fill="#FFF8E4"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(470 322)"><circle r="20" fill="#D84724"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(496 330)"><circle r="20" fill="#FFC90E"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g></svg><svg data-i="4" viewBox="0 0 880 400" preserveAspectRatio="xMidYMid slice"><rect width="880" height="400" fill="#A00048"/><path d="M70 96 L810 60 L840 96 L60 132 Z" fill="#2C5BA8"/><path d="M96 118 V400 M790 94 V400" stroke="#5E3A22" stroke-width="12"/><path d="M96 134 L790 102" stroke="#5E3A22" stroke-width="7"/><path d="M150 134 V174" stroke="#2B1220" stroke-width="2"/><g transform="translate(150 174.0)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(150 191.05)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(150 208.1)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(150 225.15)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(150 242.2)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(150 259.25)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(150 276.3)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(150 293.35)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M190 132 V172" stroke="#2B1220" stroke-width="2"/><g transform="translate(190 172.0)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(190 189.05)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(190 206.1)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(190 223.15)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(190 240.2)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(190 257.25)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(190 274.3)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(190 291.35)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M230 130 V170" stroke="#2B1220" stroke-width="2"/><g transform="translate(230 170.0)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(230 187.05)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(230 204.1)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(230 221.15)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(230 238.2)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(230 255.25)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(230 272.3)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(230 289.35)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M330 126 V166" stroke="#2B1220" stroke-width="2"/><g transform="translate(330 166.0)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(330 183.05)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(330 200.1)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(330 217.15)"><circle r="11" fill="#7DA81E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(330 234.2)"><circle r="11" fill="#7DA81E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(330 251.25)"><circle r="11" fill="#7DA81E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M370 124 V164" stroke="#2B1220" stroke-width="2"/><g transform="translate(370 164.0)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(370 181.05)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(370 198.1)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(370 215.15)"><circle r="11" fill="#7DA81E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(370 232.2)"><circle r="11" fill="#7DA81E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(370 249.25)"><circle r="11" fill="#7DA81E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M600 114 V154" stroke="#2B1220" stroke-width="2"/><g transform="translate(600 154.0)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 171.05)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 188.1)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 205.15)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 222.2)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 239.25)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 256.3)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 273.35)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M640 112 V152" stroke="#2B1220" stroke-width="2"/><g transform="translate(640 152.0)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(640 169.05)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(640 186.1)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(640 203.15)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(640 220.2)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(640 237.25)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(640 254.3)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(640 271.35)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M680 110 V150" stroke="#2B1220" stroke-width="2"/><g transform="translate(680 150.0)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(680 167.05)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(680 184.1)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(680 201.15)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(680 218.2)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(680 235.25)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(680 252.3)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(680 269.35)"><circle r="11" fill="#D84724"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><path d="M740 108 V148" stroke="#2B1220" stroke-width="2"/><g transform="translate(740 148.0)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(740 165.05)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(740 182.1)"><circle r="11" fill="#FFF8E4"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(740 199.15)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(740 216.2)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(740 233.25)"><circle r="11" fill="#FFC90E"/><circle r="6.8" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.8" stroke-dasharray="3.3 1.8"/><circle r="2.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(480 180) scale(1.15)"><path d="M-46 150 C-50 70 -34 34 0 34 C34 34 50 70 46 150 Z" fill="#FFC90E"/><path d="M-30 46 C-8 74 20 108 44 128 L46 150 L20 150 C4 112 -18 78 -36 62 Z" fill="rgba(255,255,255,.28)"/><path d="M-30 34 C-36 -22 36 -22 30 34 C24 48 -24 48 -30 34 Z" fill="#FFC90E"/><circle cy="14" r="19" fill="#8A5136"/><path d="M-19 9 C-14 -8 14 -8 19 9 C8 2 -8 2 -19 9 Z" fill="#2B1220"/></g><g transform="translate(270 214) scale(0.95)"><path d="M-46 150 C-50 70 -34 34 0 34 C34 34 50 70 46 150 Z" fill="#D84724"/><path d="M-30 46 C-8 74 20 108 44 128 L46 150 L20 150 C4 112 -18 78 -36 62 Z" fill="rgba(255,255,255,.28)"/><path d="M-30 34 C-36 -22 36 -22 30 34 C24 48 -24 48 -30 34 Z" fill="#D84724"/><circle cy="14" r="19" fill="#8A5136"/><path d="M-19 9 C-14 -8 14 -8 19 9 C8 2 -8 2 -19 9 Z" fill="#2B1220"/></g><rect y="372" width="880" height="28" fill="#6E0033"/><rect x="380" y="316" width="330" height="62" rx="6" fill="#FFF8E4"/><path d="M380 336 H710" stroke="rgba(43,18,32,.12)" stroke-width="4"/><g transform="translate(404 306)"><circle r="20" fill="#FFC90E"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(440 312)"><circle r="20" fill="#D84724"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(476 306)"><circle r="20" fill="#E86A9A"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(512 312)"><circle r="20" fill="#FFC90E"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(548 306)"><circle r="20" fill="#FFF8E4"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(584 312)"><circle r="20" fill="#D84724"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(620 306)"><circle r="20" fill="#FFC90E"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(656 312)"><circle r="20" fill="#E86A9A"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(692 306)"><circle r="20" fill="#D84724"/><circle r="12.4" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3.2" stroke-dasharray="6.0 3.2"/><circle r="4.4" fill="rgba(0,0,0,.14)"/></g><g transform="translate(576 330)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(600 335)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(624 330)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(648 335)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(672 330)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><g transform="translate(696 335)"><circle r="17" fill="#FFC90E"/><circle r="10.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.7" stroke-dasharray="5.1 2.7"/><circle r="3.7" fill="rgba(0,0,0,.14)"/></g><path d="M554 338 H720 L710 406 H564 Z" fill="#7DA81E"/><path d="M574 360 H700 M576 380 H698" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-dasharray="14 8"/></svg></div>
+            <div class="fw-day-foot">
+              <div class="fw-day-steps" role="tablist" aria-label="Nirmala’s day in five steps">
+                <button type="button" role="tab" id="day-t1" aria-controls="day-1" aria-selected="true">Wake up</button>
+                <button type="button" role="tab" id="day-t2" aria-controls="day-2" aria-selected="false" tabindex="-1">Travel</button>
+                <button type="button" role="tab" id="day-t3" aria-controls="day-3" aria-selected="false" tabindex="-1">Buy</button>
+                <button type="button" role="tab" id="day-t4" aria-controls="day-4" aria-selected="false" tabindex="-1">Return</button>
+                <button type="button" role="tab" id="day-t5" aria-controls="day-5" aria-selected="false" tabindex="-1">Sell</button>
+              </div>
+              <div class="fw-day-text">
+                <p role="tabpanel" id="day-1" aria-labelledby="day-t1">She wakes up at around 4:00 am and gets ready to go and buy flowers.</p>
+                <p role="tabpanel" id="day-2" aria-labelledby="day-t2" hidden>She takes an early local train to beat the crowd and source flowers from the main city.</p>
+                <p role="tabpanel" id="day-3" aria-labelledby="day-t3" hidden>At Dadar Flower Market she buys fresh flowers at wholesale prices.</p>
+                <p role="tabpanel" id="day-4" aria-labelledby="day-t4" hidden>She carries the best flowers back to her shop, again by local train. By now it is crowded.</p>
+                <p role="tabpanel" id="day-5" aria-labelledby="day-t5" hidden>With a few family members, she sorts and displays the flowers, and makes garlands and other items to sell.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Stalls ================= -->
+        <section class="pj-sec" id="stalls" aria-labelledby="h-stalls">
+          <h2 class="pj-h" id="h-stalls">The stalls</h2>
+          <p class="pj-big">Three sellers, a short walk apart, storing flowers in crates, bags and thermocol boxes.</p>
+          <p class="fw-lead">We picked three places to observe near the NIFT Mumbai campus: a wholesale shop, a roadside stall and Nirmala’s own stall.</p>
+
+          <div class="fw-plans">
+            <figure><svg viewBox="0 0 430 330" role="img" aria-label="Simplified map: stall 01, a wholesale shop, at the bottom; stall 02, a roadside stall, in the middle; stall 03, Nirmala’s stall, at the top; the campus is to the right">
+<rect width="430" height="330" fill="#EEF3DF"/><g fill="#DDE6C4"><rect x="20" y="24" width="92" height="66" rx="8"/><rect x="20" y="112" width="76" height="70" rx="8"/><rect x="24" y="230" width="86" height="76" rx="8"/><rect x="284" y="20" width="126" height="54" rx="8"/></g>
+<path d="M128 -10 C150 90 176 130 160 200 S190 300 214 340" fill="none" stroke="#fff" stroke-width="30"/><path d="M150 96 C230 104 330 96 440 112" fill="none" stroke="#fff" stroke-width="20"/>
+<path d="M222 150 L394 138 L404 288 L238 300 Z" fill="#FFC90E"/><path d="M270 184 L352 178 L357 250 L276 256 Z" fill="#EEF3DF"/><text x="314" y="214" class="c">NIFT</text><text x="314" y="232" class="c">Mumbai</text>
+<g class="pin"><g transform="translate(152 62)"><circle r="17"/><text>03</text></g><g transform="translate(182 172)"><circle r="17"/><text>02</text></g><g transform="translate(168 268)"><circle r="17"/><text>01</text></g></g>
+<g class="lb"><text x="176" y="56">Nirmala’s</text><text x="176" y="72">stall</text><text x="156" y="200" text-anchor="end" >Roadside</text><text x="156" y="216" text-anchor="end">stall</text><text x="142" y="264" text-anchor="end">Wholesale</text><text x="142" y="280" text-anchor="end">shop</text></g></svg><figcaption>Where the three stalls sit around the campus. Simplified, not to scale.</figcaption></figure>
+            <figure><svg viewBox="0 0 430 330" role="img" aria-label="Plan of the stall: storage boxes at the back right, an arrangement area on the left and a display area along the front, facing the pedestrian path">
+<rect width="430" height="330" fill="#EDEAE2"/><rect y="246" width="430" height="84" fill="#DAD5C8"/><path d="M0 246 H430" stroke="#fff" stroke-width="4" stroke-dasharray="16 10"/>
+<rect x="58" y="52" width="314" height="176" rx="6" fill="#2C5BA8"/><path d="M58 52 L372 228 M372 52 L58 228" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+<g fill="#5E3A22"><circle cx="66" cy="60" r="6"/><circle cx="364" cy="60" r="6"/><circle cx="66" cy="220" r="6"/><circle cx="364" cy="220" r="6"/></g>
+<g fill="#FFF8E4"><rect x="258" y="70" width="28" height="44" rx="3"/><rect x="292" y="64" width="28" height="44" rx="3"/><rect x="326" y="70" width="28" height="44" rx="3"/></g><rect x="80" y="140" width="62" height="68" rx="4" fill="#FFC90E"/><g fill="#D84724"><rect x="160" y="166" width="66" height="42" rx="4"/><rect x="230" y="166" width="66" height="42" rx="4"/></g><rect x="312" y="166" width="38" height="42" rx="4" fill="#D84724"/>
+<g fill="#7DA81E" opacity=".78"><circle cx="70" cy="34" r="40"/><circle cx="118" cy="22" r="44"/><circle cx="168" cy="34" r="36"/><circle cx="20" cy="26" r="34"/></g>
+<g transform="translate(212 124)"><ellipse rx="25" ry="15" fill="#A00048"/><circle r="11" fill="#8A5136"/></g><g transform="translate(200 284)"><ellipse rx="24" ry="14" fill="#6B6470"/><circle r="10" fill="#A9683F"/></g>
+<g class="pl"><text x="306" y="132" fill="#fff" text-anchor="middle">Storage boxes</text><text x="111" y="171" text-anchor="middle">Making</text><text x="111" y="187" text-anchor="middle">area</text><text x="228" y="192" fill="#fff" text-anchor="middle">Display area</text><text x="418" y="290" text-anchor="end">Pedestrian path</text><text x="24" y="40" fill="#fff">Tree</text></g></svg><figcaption>Plan of Nirmala’s stall: a blue tarpaulin on four poles, under a tree and open to the footpath.</figcaption></figure>
+          </div>
+
+          <h3 class="pj-h3">What each stall is made of</h3>
+          <p>We drew over our photos to see how much of each stall is storage. Open a picture to read the notes.</p>
+          <div class="fw-study">
+            <figure class="zoom"><img src="images/flowers-without-waste/study-shop.jpg" width="922" height="1224" alt="A local flower shop with hand-drawn outlines marking internal storage, external storage and the weighing counter" loading="lazy"><figcaption>A local flower shop in the residential area of Kharghar</figcaption></figure>
+            <figure class="zoom"><img src="images/flowers-without-waste/study-stall.jpg" width="1024" height="1348" alt="A stall under a banyan tree with outlines marking the making zone, the display of arranged flowers and the storage of procured flowers" loading="lazy"><figcaption>A small stall that sells decorative and arranged flowers</figcaption></figure>
+            <figure class="zoom"><img src="images/flowers-without-waste/study-making.jpg" width="922" height="1224" alt="A woman making garlands, with outlines marking packed flowers, arranged flowers and the box of procured flowers" loading="lazy"><figcaption>A seller making and packing arranged flowers</figcaption></figure>
+          </div>
+
+          <h3 class="pj-h3">From the field</h3>
+          <div class="fw-photos">
+            <figure class="zoom"><img src="images/flowers-without-waste/stall-front.jpg" width="922" height="1224" alt="A seller in a blue sari strings flowers among hanging garlands, roses and bags of marigolds" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/flowers-without-waste/crates.jpg" width="1100" height="1461" alt="Red, blue and green plastic crates filled with pink, white and orange flowers" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/flowers-without-waste/garlands.jpg" width="482" height="640" alt="Garlands of roses, marigolds and jasmine packed in clear plastic" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/flowers-without-waste/arranging.jpg" width="1100" height="1461" alt="A woman in a teal kurta arranges marigolds on the ground beside a thermocol box" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/flowers-without-waste/hanging.jpg" width="681" height="1210" alt="Rows of marigold garlands hanging from a stall roof" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/flowers-without-waste/shop.jpg" width="610" height="815" alt="A wholesale shop stacked with flower crates, with loose marigolds on the steps" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <!-- ================= Stakeholders ================= -->
+        <section class="pj-sec" id="stakeholders" aria-labelledby="h-stakeholders">
+          <h2 class="pj-h" id="h-stakeholders">Stakeholder mapping</h2>
+          <p class="pj-big">The local vendor stands at the centre of a much wider circle.</p>
+          <div class="fw-rings" data-fw-rings data-at="0">
+            <svg viewBox="0 0 440 440" aria-hidden="true">
+              <circle class="r3" data-i="2" cx="220" cy="220" r="214"/>
+              <circle class="r2" data-i="1" cx="220" cy="272" r="156"/>
+              <circle class="r1" data-i="0" cx="220" cy="324" r="96"/>
+              <text x="220" y="66">Tertiary</text><text x="220" y="176">Secondary</text><text x="220" y="332">Primary</text>
+            </svg>
+            <div>
+              <div class="fw-seg" role="tablist" aria-label="Stakeholder groups">
+                <button type="button" role="tab" id="sk-t1" aria-controls="sk-1" aria-selected="true">Primary</button>
+                <button type="button" role="tab" id="sk-t2" aria-controls="sk-2" aria-selected="false" tabindex="-1">Secondary</button>
+                <button type="button" role="tab" id="sk-t3" aria-controls="sk-3" aria-selected="false" tabindex="-1">Tertiary</button>
+              </div>
+              <div class="fw-stackpanels">
+                <ul role="tabpanel" id="sk-1" aria-labelledby="sk-t1"><li><b>Local flower vendors</b></li><li>Flower farmers and growers</li><li>Wholesale traders</li><li>End consumers</li></ul>
+                <ul role="tabpanel" id="sk-2" aria-labelledby="sk-t2" hidden><li>Event planners</li><li>Exporters</li><li>Government bodies</li><li>R&amp;D institutes</li><li>Financial institutes</li><li>Logistics providers</li></ul>
+                <ul role="tabpanel" id="sk-3" aria-labelledby="sk-t3" hidden><li>Input suppliers, such as seed and fertiliser companies</li><li>Online flower marketplaces</li><li>NGOs</li><li>Technology providers</li></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Iceberg ================= -->
+        <section class="pj-sec" id="iceberg" aria-labelledby="h-iceberg">
+          <h2 class="pj-h" id="h-iceberg">Iceberg model</h2>
+          <p class="pj-big">What we see at the stall is only the tip.</p>
+          <p class="fw-lead">Below each sale sit patterns, structures and beliefs that keep the market running the way it does. Choose a level to go deeper.</p>
+          <div class="fw-ice" data-fw-ice data-at="0">
+            <svg viewBox="0 0 360 470" aria-hidden="true">
+              <rect class="sea" x="0" y="150" width="360" height="320" rx="22"/>
+              <g data-i="0"><path d="M58 142 L92 84 L132 70 L176 14 L214 62 L246 74 L302 142 Z"/><path class="fc" d="M176 14 L160 78 L198 142 L132 70 Z"/></g>
+              <g data-i="1"><path d="M44 158 L316 158 L298 226 L64 226 Z"/><path class="fc" d="M44 158 L150 158 L118 226 L64 226 Z"/></g>
+              <g data-i="2"><path d="M68 236 L295 236 L270 312 L96 312 Z"/><path class="fc" d="M68 236 L166 236 L140 312 L96 312 Z"/></g>
+              <g data-i="3"><path d="M100 322 L266 322 L236 384 L212 392 L184 452 L160 400 L130 392 Z"/><path class="fc" d="M100 322 L176 322 L160 400 L130 392 Z"/></g>
+            </svg>
+            <div>
+              <div class="fw-ice-tabs" role="tablist" aria-label="Levels of the iceberg">
+                <button type="button" role="tab" id="ice-t1" aria-controls="ice-1" aria-selected="true">Event</button>
+                <button type="button" role="tab" id="ice-t2" aria-controls="ice-2" aria-selected="false" tabindex="-1">Pattern</button>
+                <button type="button" role="tab" id="ice-t3" aria-controls="ice-3" aria-selected="false" tabindex="-1">System structures</button>
+                <button type="button" role="tab" id="ice-t4" aria-controls="ice-4" aria-selected="false" tabindex="-1">Mental models</button>
+              </div>
+              <div class="fw-stackpanels">
+                <ul role="tabpanel" id="ice-1" aria-labelledby="ice-t1"><li>Customers buy flower arrangements for daily rituals, festivals and celebrations.</li><li>Fresh flowers in vibrant colours attract passers-by to the stall.</li><li>Flower availability changes with the seasons.</li></ul>
+                <ul role="tabpanel" id="ice-2" aria-labelledby="ice-t2" hidden><li>Sales rise during festivals, weddings and pujas.</li><li>Regular customers buy flowers for worship in the morning.</li><li>Footfall drops in the off-season and in bad weather.</li></ul>
+                <ul role="tabpanel" id="ice-3" aria-labelledby="ice-t3" hidden><li>Flowers matter in Indian traditions, such as temple offerings and ceremonies.</li><li>Prices stay low to compete with nearby stalls and vendors.</li><li>A spot near a busy street or temple keeps the stall visible and easy to reach.</li><li>Many vendors work without formal permits and rely on informal set-ups.</li></ul>
+                <ul role="tabpanel" id="ice-4" aria-labelledby="ice-t4" hidden><li>Flowers stand for beauty and devotion in Indian culture, so demand stays steady.</li><li>Selling flowers is a traditional livelihood, passed down through generations.</li><li>Customers expect freshness, bright colour and fragrance as signs of the real thing.</li></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Secondary research ================= -->
+        <section class="pj-sec" id="research" aria-labelledby="h-research">
+          <h2 class="pj-h" id="h-research">Secondary research</h2>
+          <p class="pj-big">A “sunrise industry” that runs almost entirely on the street.</p>
+
+          <div class="fw-share">
+            <div class="fw-share-grid" data-fw-petals role="img" aria-label="85 of 100 flowers are coloured in: about 85% of flower sales happen through street sellers, local florists and roaming vendors"></div>
+            <div>
+              <p class="fw-num">85%</p>
+              <p>of flower sales in India happen through roadside vendors, neighbourhood florists and roaming sellers. Only 15% go through other channels.</p>
+              <p class="fw-cite"><a href="https://yourstory.com/2019/05/startup-pune-la-fleur-disrupt-indian-floriculture-market" target="_blank" rel="noopener">YourStory, 2019<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </div>
+          <p class="fw-lead">Around one million people sell flowers informally, on streets, at temples and markets, and during festivals. Cultural habits keep demand steady all year, yet the trade stays unregulated and lacks proper support. Working without licences leaves sellers open to harassment by the authorities and rivalry from other vendors.</p>
+
+          <h3 class="pj-h3">Life behind the stall</h3>
+          <div class="fw-life">
+            <div class="is-wide"><p class="fw-num">₹400–600</p><p>is what a seller makes in a day. It often fails to cover basic living costs, and it changes with the place, the season and the number of buyers.</p></div>
+            <div><h4>Work hours</h4><p>Days start early at the wholesale market and run until the last sale, with little time to rest.</p></div>
+            <div><h4>Family</h4><p>Relatives help to cut costs, which adds stress to household duties.</p></div>
+            <div><h4>Infrastructure</h4><p>Many markets have no clean water, sanitation or waste management.</p></div>
+            <div><h4>Storage</h4><p>Without refrigeration, sellers rely on ice-filled thermocol boxes.</p></div>
+            <div><h4>Health</h4><p>Poor hygiene and long hours in the sun are risks, and most sellers have no health care or social security.</p></div>
+          </div>
+          <p class="fw-cite">Sources: <a href="https://www.jetir.org/papers/JETIR2304C39.pdf" target="_blank" rel="noopener">JETIR<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://timesofindia.indiatimes.com/city/guwahati/city-flower-vendors-suffer-due-to-unsanitary-conditions-and-poor-infrastructure-in-guwahati/articleshow/112790454.cms" target="_blank" rel="noopener">The Times of India<span class="sr-only"> (opens in a new tab)</span></a></p>
+
+          <h3 class="pj-h3">How a flower reaches the buyer</h3>
+          <p>Three channels are common. In cities such as Mumbai, Delhi and Bengaluru, more than half of all flowers take the longest one.</p>
+          <ol class="fw-routes">
+            <li class="is-main"><h4>Channel I <span>More than 50% of flowers in metros</span></h4><div><span>Producer</span><span>Commission agent</span><span>Retailer</span><span>Consumer</span></div></li>
+            <li><h4>Channel II</h4><div><span>Producer</span><i></i><span>Retailer</span><span>Consumer</span></div></li>
+            <li><h4>Channel III</h4><div><span>Producer</span><i></i><i></i><span>Consumer</span></div></li>
+          </ol>
+          <p class="fw-cite"><a href="https://www.bioinfopublication.org/include/download.php?id=BIA0005897" target="_blank" rel="noopener">Bioinfo Publications<span class="sr-only"> (opens in a new tab)</span></a></p>
+
+          <div class="fw-three">
+            <div><h4>Transport</h4><p>Insulated or refrigerated vehicles usually bring flowers from rural areas to the city. Bengaluru’s vendors, for example, get theirs from nearby Tumkur and Mysore.</p></div>
+            <div><h4>Cold storage</h4><p>Cooling protects quality during transport and after it. Many vendors have no access to it, and flowers go to waste.</p></div>
+            <div><h4>Market access</h4><p>Vendors who can reach a main market, such as KR Market in Bengaluru, build relationships with suppliers and negotiate better prices.</p></div>
+          </div>
+          <p class="fw-cite">Sources: <a href="https://citizenmatters.in/where-does-bengaluru-get-its-flowers-from/" target="_blank" rel="noopener">Citizen Matters<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://www.arcjournals.org/pdfs/ijmsr/v10-i8/4.pdf" target="_blank" rel="noopener">IJMSR<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://iglus.org/wp-content/uploads/2019/10/Do-street-vendors-have-a-right-to-the-city-IGLUS.pdf" target="_blank" rel="noopener">IGLUS<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </section>
+
+        <!-- ================= Interviews ================= -->
+        <section class="pj-sec" id="survey" aria-labelledby="h-survey">
+          <h2 class="pj-h" id="h-survey">Vendor interviews</h2>
+          <p class="pj-big">Most vendors told us the same story: short-lived flowers, thin margins and no way to keep stock cool.</p>
+          <div class="fw-ask">
+            <figure class="zoom"><img src="images/flowers-without-waste/interview.jpg" width="723" height="960" alt="Two members of the team with backpacks talk to a flower seller at the front of the shop" loading="lazy"></figure>
+            <p>We asked roadside flower vendors in Kharghar how they buy, move, store and sell their flowers, and where it hurts. With ten answers, these charts describe the people we met, not every vendor in the city.</p>
+          </div>
+
+          <div class="pj-survey">
+            <figure class="pj-chart" data-chart="donut" data-n="10">
+              <figcaption><span class="pj-chart-t">How long do your flowers usually last?</span><span class="pj-chart-n">10 responses</span></figcaption>
+              <ul class="pj-chart-data"><li data-v="8">2–3 days</li><li data-v="2">5–6 days</li></ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="10">
+              <figcaption><span class="pj-chart-t">What do you do with waste flowers?</span><span class="pj-chart-n">10 responses</span></figcaption>
+              <ul class="pj-chart-data"><li data-v="8">Dump them</li><li data-v="2">Make something to sell</li></ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="10">
+              <figcaption><span class="pj-chart-t">Do you have access to cold storage?</span><span class="pj-chart-n">10 responses</span></figcaption>
+              <ul class="pj-chart-data"><li data-v="8">No</li><li data-v="2">Yes</li></ul>
+            </figure>
+            <figure class="pj-chart" data-chart="donut" data-n="10">
+              <figcaption><span class="pj-chart-t">How do you bring flowers from the supplier to your stall?</span><span class="pj-chart-n">10 responses</span></figcaption>
+              <ul class="pj-chart-data"><li data-v="5">Public transport</li><li data-v="3">Bicycle</li><li data-v="2">Personal vehicle</li></ul>
+            </figure>
+            <figure class="pj-chart" data-chart="bars" data-n="10">
+              <figcaption><span class="pj-chart-t">What makes it hard to keep flowers fresh on the way?</span><span class="pj-chart-n">10 responses, more than one answer allowed</span></figcaption>
+              <ul class="pj-chart-data"><li data-v="7">Temperature control</li><li data-v="5">Humidity management</li><li data-v="4">Handling during transport</li><li data-v="3">Access to cooling</li><li data-v="0">Duration of transport</li></ul>
+            </figure>
+            <figure class="pj-chart" data-chart="bars" data-n="10">
+              <figcaption><span class="pj-chart-t">What are your biggest financial challenges?</span><span class="pj-chart-n">10 responses, more than one answer allowed</span></figcaption>
+              <ul class="pj-chart-data"><li data-v="8">Low profit margins</li><li data-v="6">Unexpected losses or expenses</li><li data-v="4">Seasonal changes in sales</li><li data-v="3">High cost of goods</li></ul>
+            </figure>
+            <figure class="pj-chart" data-chart="bars" data-n="10">
+              <figcaption><span class="pj-chart-t">Where do you source your flowers?</span><span class="pj-chart-n">10 responses, more than one answer allowed</span></figcaption>
+              <ul class="pj-chart-data"><li data-v="9">Wholesalers</li><li data-v="4">Producers</li><li data-v="0">Self-grown</li></ul>
+            </figure></div>
+
+          <h3 class="pj-h3">“Has the weather affected your sales?”</h3>
+          <ul class="fw-says">
+            <li class="is-big">We face immense losses at times in the rainy season. All our flowers go to waste because of the weather.</li>
+            <li>Great losses during the rainy season</li><li>Continuous rain</li><li>Extreme heat</li><li>Not as such. At times some flowers rot. That’s it.</li>
+          </ul>
+          <p class="pj-survey-note">Selected answers, lightly edited for spelling.</p>
+        </section>
+
+        <!-- ================= Insights ================= -->
+        <section class="pj-sec" id="insights" aria-labelledby="h-insights">
+          <h2 class="pj-h" id="h-insights">Research insights</h2>
+          <p class="pj-big">Every problem we found leads back to the same moment: a flower that spoils before it sells.</p>
+          <ul class="fw-ins">
+            <li><h3>Flower spoilage</h3><p>A shelf life of two to three days is too short to stay profitable, especially in humid or rainy weather.</p></li>
+            <li><h3>Storage issues</h3><p>Most vendors have no cold storage, so many flowers spoil in transport and during the day.</p></li>
+            <li><h3>Environmental challenges</h3><p>The rainy season does the most damage: humidity rises, and there is no good way to dry or cool the flowers.</p></li>
+            <li><h3>Waste management</h3><p>Spoiled flowers are thrown away, although they could still be turned into something of value.</p></li>
+            <li><h3>Profitability</h3><p>Low margins and sudden losses in the rains put vendors under immense financial pressure.</p></li>
+          </ul>
+        </section>
+
+        <!-- ================= Loops ================= -->
+        <section class="pj-sec" id="loops" aria-labelledby="h-loops">
+          <h2 class="pj-h" id="h-loops">System loops</h2>
+          <p class="pj-big">From scribbled words to a map of cause and effect.</p>
+          <p class="fw-lead">We listed everything that touches a local flower shop, joined the words that influence each other into loops, and layered those loops into one base map.</p>
+
+          <div class="pj-tabs" data-tabs>
+            <div class="pj-tabbar" role="tablist" aria-label="Sketches">
+              <span class="pj-tabpill" aria-hidden="true"></span>
+              <button type="button" role="tab" id="dr-t1" aria-controls="dr-1" aria-selected="true">Elements</button>
+              <button type="button" role="tab" id="dr-t2" aria-controls="dr-2" aria-selected="false" tabindex="-1">First loops</button>
+              <button type="button" role="tab" id="dr-t3" aria-controls="dr-3" aria-selected="false" tabindex="-1">Base map</button>
+            </div>
+            <figure class="pj-fig zoom fw-draw" role="tabpanel" id="dr-1" aria-labelledby="dr-t1"><img src="images/flowers-without-waste/sketch-elements.jpg" width="1700" height="922" alt="Handwritten mind map around “Local flower shop”, branching into customer, quality, prices, supply and shop" loading="lazy"><figcaption>Brainstorming the elements around a local flower shop</figcaption></figure>
+            <figure class="pj-fig zoom fw-draw" role="tabpanel" id="dr-2" aria-labelledby="dr-t2" hidden><img src="images/flowers-without-waste/sketch-loops.jpg" width="1666" height="760" alt="Six handwritten loops: price and demand, quality and customer satisfaction, seasonal demand and supply, inventory and wastage, purchase frequency and revenue, seasonal changes" loading="lazy"><figcaption>Six loops based on our observations</figcaption></figure>
+            <figure class="pj-fig zoom fw-draw" role="tabpanel" id="dr-3" aria-labelledby="dr-t3" hidden><img src="images/flowers-without-waste/sketch-base-map.jpg" width="1700" height="880" alt="Handwritten base map joining all the loops with coloured lines" loading="lazy"><figcaption>All the loops joined into one base map</figcaption></figure>
+          </div>
+
+          <h3 class="pj-h3">Causal loop diagram</h3>
+          <p>The finished map. A <b class="fw-b">balancing loop</b> pushes back against change and holds the system where it is. A <b class="fw-r">reinforcing loop</b> feeds itself, for better or worse. Choose a loop to trace it.</p>
+          <div class="fw-map" data-fw-map="loops"></div>
+        </section>
+
+        <!-- ================= Gaps ================= -->
+        <section class="pj-sec" id="gaps" aria-labelledby="h-gaps">
+          <h2 class="pj-h" id="h-gaps">The gaps</h2>
+          <p class="pj-big">Four weak spots, and one belief that holds them in place: “wastage is inevitable”.</p>
+          <p class="fw-lead">Looking at the map, we found four areas where a missing link keeps the vendor from growing. Choose a gap to see where it sits.</p>
+          <div class="fw-map" data-fw-map="gaps"></div>
+
+          <h3 class="pj-h3">The gap we chose</h3>
+          <div class="fw-chose">
+            <figure class="zoom"><img src="images/flowers-without-waste/shop-restock.jpg" width="922" height="1224" alt="A woman in a pink sari carries a bag of flowers past stacked crates and heaps of greens" loading="lazy"></figure>
+            <div>
+              <p>Many flower vendors in Mumbai lose a significant amount of money to wasted flowers, above all during the city’s long rainy season.</p>
+              <p>We saw an opportunity in two parts: help vendors <b>store flowers better</b>, and help them <b>earn from the flowers that still go to waste</b> by turning them into other products. Together, these soften both seasonal change and sudden losses.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= System solution ================= -->
+        <section class="pj-sec" id="solution" aria-labelledby="h-solution">
+          <h2 class="pj-h" id="h-solution">System solution</h2>
+          <p class="pj-big">Who should buy the waste? Two routes broke before one held.</p>
+          <p class="fw-lead">Waste flowers can become incense sticks, incense cones or compost. The question was who could buy them from small vendors and still make it work.</p>
+
+          <div class="fw-try" data-fw-try>
+            <div class="fw-seg" role="tablist" aria-label="Three routes for waste flowers">
+              <button type="button" role="tab" id="try-t1" aria-controls="try-1" aria-selected="true">1. Sell to brands</button>
+              <button type="button" role="tab" id="try-t2" aria-controls="try-2" aria-selected="false" tabindex="-1">2. Use a middleman</button>
+              <button type="button" role="tab" id="try-t3" aria-controls="try-3" aria-selected="false" tabindex="-1">3. Work with NGOs and small businesses</button>
+            </div>
+            <div class="fw-stackpanels">
+              <div role="tabpanel" id="try-1" aria-labelledby="try-t1">
+                <ol class="fw-chain"><li>Flowers go to waste</li><li class="is-break">Brands buy the waste flowers</li><li>Brands make incense or compost</li><li>Brands make a profit</li><li>Brands invest more in vendors’ waste</li><li>Vendors earn from waste</li></ol>
+                <p class="fw-verdict"><b>Not sustainable for brands.</b> They already collect waste flowers from temples by the tonne, for less money.</p>
+              </div>
+              <div role="tabpanel" id="try-2" aria-labelledby="try-t2" hidden>
+                <ol class="fw-chain"><li>Flowers go to waste</li><li>A middleman buys them</li><li class="is-break">The middleman sells to brands</li><li class="is-break">Brands buy from the middleman</li><li>Brands make new products and a profit</li><li>Vendors earn from waste</li></ol>
+                <p class="fw-verdict"><b>Not feasible for either side.</b> The extra step does not work for the middleman or the brand.</p>
+              </div>
+              <div role="tabpanel" id="try-3" aria-labelledby="try-t3" hidden>
+                <ol class="fw-chain is-ok"><li>Flowers go to waste</li><li>An NGO or small business buys them</li><li>The vendor’s income grows</li><li>The vendor invests in handling waste</li><li>Supply becomes steady</li><li>The NGO or business buys again</li></ol>
+                <p class="fw-verdict is-ok"><b>This is the loop we finalised.</b> Each purchase pays for the next one.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">What the new loop gives back</h3>
+          <div class="fw-gives">
+            <div><h4>Economic benefits for vendors</h4><ol><li>NGO/SMB purchases</li><li>Vendor income</li><li>Investment in handling waste</li><li>Supply</li><li class="is-loop">NGO/SMB purchases</li></ol></div>
+            <div><h4>Economic benefits for the NGO/SMB</h4><ol><li>Investment</li><li>New products</li><li>Income</li><li>Demand</li><li class="is-loop">Investment</li></ol></div>
+            <div><h4>Environmental sustainability</h4><ol><li>Investment</li><li>Flower wastage</li><li>Sustainability</li><li>Environmental impact</li></ol></div>
+            <div><h4>Market expansion</h4><ol><li>NGO/SMB income</li><li>Operations</li><li>Product supply</li><li>Higher market reach</li></ol></div>
+          </div>
+          <p class="pj-survey-note">SMB: small and medium-sized business.</p>
+        </section>
+
+        <!-- ================= Storage ================= -->
+        <section class="pj-sec" id="storage" aria-labelledby="h-storage">
+          <h2 class="pj-h" id="h-storage">Storage solution</h2>
+          <p class="pj-big">Less waste to begin with: six ideas that start from the thermocol box vendors already use.</p>
+          <div class="fw-seg fw-filter" role="group" aria-label="Show ideas for" data-fw-filter>
+            <button type="button" aria-pressed="true" data-k="all">All six</button>
+            <button type="button" aria-pressed="false" data-k="cold">Cold storage</button>
+            <button type="button" aria-pressed="false" data-k="move">Easier transport</button>
+          </div>
+          <ul class="fw-box">
+            <li data-k="cold"><figure class="zoom"><img src="images/flowers-without-waste/box-compartments.jpg" width="820" height="653" alt="Pencil sketch of a thermocol box divided into three compartments" loading="lazy"></figure><h3>Compartments</h3><p>Dividers inside the existing thermocol box keep flowers apart.</p></li>
+            <li data-k="cold"><figure class="zoom"><img src="images/flowers-without-waste/box-convection.jpg" width="615" height="820" alt="Pencil sketch of a tall box with a tray at the top and arrows showing air moving around inside" loading="lazy"></figure><h3>Ice tray on top</h3><p>A taller box with an ice-packed metal tray at the top. Convection currents keep the whole box cool.</p></li>
+            <li data-k="cold"><figure class="zoom"><img src="images/flowers-without-waste/box-expand-tupperware.jpg" width="922" height="1229" alt="Pencil sketch of a box with stacked, folding sides" loading="lazy"></figure><h3>Fold-flat box</h3><p>Expandable storage, inspired by Tupperware’s flat-out containers.</p></li>
+            <li data-k="cold"><figure class="zoom"><img src="images/flowers-without-waste/box-expand-pens.jpg" width="615" height="820" alt="Pencil sketch of a box made of sections that slide into each other" loading="lazy"></figure><h3>Sliding box</h3><p>Expandable storage, inspired by capsule pens.</p></li>
+            <li data-k="move"><figure class="zoom"><img src="images/flowers-without-waste/box-basket.jpg" width="615" height="820" alt="Pencil sketch of a tall container with a lid and a carrying strap" loading="lazy"></figure><h3>Carry basket</h3><p>A thermocol cold box for the train ride, inspired by the baskets used to collect tea leaves.</p></li>
+            <li data-k="move"><figure class="zoom"><img src="images/flowers-without-waste/box-jute.jpg" width="820" height="615" alt="Pencil sketch of a soft basket, standing open and folded flat" loading="lazy"></figure><h3>Jute body</h3><p>Swapping the basket’s body for jute fabric makes it lighter to carry, and flexible.</p></li>
+          </ul>
+        </section>
+
+        <!-- ================= Final loop ================= -->
+        <section class="pj-sec" id="outcome" aria-labelledby="h-outcome">
+          <h2 class="pj-h" id="h-outcome">Final causal loop</h2>
+          <p class="pj-big">The same system, with a second life for every flower.</p>
+          <p class="fw-lead">Cold storage now replaces plain flower storage, which slows down spoilage. The flowers that still go to waste feed a new set of loops that bring income back to the vendor.</p>
+          <div class="fw-map" data-fw-map="final"></div>
+
+          <div class="fw-end">
+            <p>Waste stops being the end of the story and becomes the start of the next sale.</p>
+          </div>
+
+          <h3 class="pj-h3">References</h3>
+          <ol class="fw-refs">
+            <li><a href="https://yourstory.com/2019/05/startup-pune-la-fleur-disrupt-indian-floriculture-market" target="_blank" rel="noopener">YourStory: a Pune start-up in the Indian floriculture market<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.jetir.org/papers/JETIR2304C39.pdf" target="_blank" rel="noopener">JETIR: paper JETIR2304C39 (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://timesofindia.indiatimes.com/city/guwahati/city-flower-vendors-suffer-due-to-unsanitary-conditions-and-poor-infrastructure-in-guwahati/articleshow/112790454.cms" target="_blank" rel="noopener">The Times of India: flower vendors and poor infrastructure in Guwahati<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.arcjournals.org/pdfs/ijmsr/v10-i8/4.pdf" target="_blank" rel="noopener">IJMSR, volume 10, issue 8 (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://citizenmatters.in/where-does-bengaluru-get-its-flowers-from/" target="_blank" rel="noopener">Citizen Matters: where does Bengaluru get its flowers from?<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <section class="section pj-next">
+      <a class="pj-next-card" href="warli-shapeshaala.html">
+        <span class="small">Next project</span>
+        <span class="pj-next-title">Warli Shapeshaala <span aria-hidden="true">→</span></span>
+        <img src="images/warli-shapeshaala/card.jpg" width="1000" height="750" alt="" loading="lazy">
+      </a>
+      <div class="pj-next-top"><a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="section footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand">Rouf Ahmed</span>
+        <p>A product cum experience designer from India who makes complicated things simple.</p>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Index</p>
+        <a class="btn-text" href="index.html#work">Work</a>
+        <a class="btn-text" href="index.html#profile">Profile</a>
+        <a class="btn-text" href="index.html#experience">Experience</a>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Contact</p>
+        <button class="btn-text" type="button" data-copy="rouf.work@gmail.com"><span class="swap"><span class="before">rouf.work@gmail.com</span><span class="after" aria-live="polite">Email copied ✓</span></span></button>
+        <a class="btn-text" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-text" href="https://www.behance.net/roufahmed2" target="_blank" rel="noopener">Behance</a>
+        <a class="btn-text" href="https://drive.google.com/file/d/1zDSdz2PlfT1r32KTzUBUhzSn94oXMGzk/view?usp=sharing" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="small">© 2026 Rouf Ahmed</span>
+      <span class="dot">·</span>
+      <span class="btn-text">Design with love!</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <script src="assets/project.js"></script>
+  <script src="assets/flowers-without-waste.js"></script>
+</body>
+</html>
