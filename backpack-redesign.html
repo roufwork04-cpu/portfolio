@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backpack redesign for design students · Rouf Ahmed</title>
+  <meta name="description" content="A user research and product design study: 86 survey responses, tool measurements, Six Hats and SCAMPER lead to a backpack for design and architecture students, inspired by elephant ears. Case study by Rouf Ahmed.">
+  <link rel="canonical" href="https://www.roufahmed.com/backpack-redesign.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rouf Ahmed">
+  <meta property="og:title" content="Backpack redesign for design students · Rouf Ahmed">
+  <meta property="og:description" content="A user research and product design study: 86 survey responses, tool measurements, Six Hats and SCAMPER lead to a backpack for design and architecture students, inspired by elephant ears. Case study by Rouf Ahmed.">
+  <meta property="og:url" content="https://www.roufahmed.com/backpack-redesign.html">
+  <meta property="og:image" content="https://www.roufahmed.com/images/backpack/card.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project.css">
+  <link rel="stylesheet" href="assets/backpack-redesign.css">
+</head>
+<body class="pj bp nav-top one-page" style="--pj: #FAB414; --pj-ink: #4A4135; --pj-soft: #FFEFC4;">
+
+  <a class="bp-skip" href="#main">Skip to the case study</a>
+  <div class="pj-progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- Top Bar -->
+  <header class="section topbar">
+    <a class="brand" href="index.html">Rouf Ahmed</a>
+    <nav class="rt-bar rt-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="index.html#profile">Profile</a>
+      <a class="on" href="index.html#work" aria-current="page">Work</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="clock" id="clock" data-tz="Asia/Kolkata"><b>--:--</b> in India</div>
+      <a class="btn btn-dark btn-sm" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">Let’s Connect!<span class="sr-only"> (opens LinkedIn in a new tab)</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="section pj-hero" aria-label="Introduction">
+      <div class="pj-hero-top">
+        <p class="pj-kicker"><span class="pj-dot"></span>User research · Product design</p>
+        <a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a>
+      </div>
+      <h1 class="sr-only">Backpack redesign for design students</h1>
+
+      <!-- Cover: the bag, measured the way the tools were -->
+      <figure class="pj-cover bp-cover" role="img" aria-label="Cover: Backpack redesign for design students. A tan canvas backpack with a laptop and sketchbooks rising from the top and two tool pouches pulled out of its side, marked 48 cm high and 34 cm wide.">
+        <div class="bp-cover-word" aria-hidden="true">
+          <p>Backpack<br>redesign</p>
+          <span>for design students</span>
+        </div>
+        <div class="bp-cover-bag" aria-hidden="true">
+          <img src="images/backpack/bag-tan.webp" width="1305" height="985" alt="">
+          <span class="bp-dim is-v"><b>48 cm</b></span>
+          <span class="bp-dim is-h"><b>34 cm</b></span>
+        </div>
+      </figure>
+
+      <dl class="pj-meta">
+        <div><dt>Project</dt><dd>Backpack for design and architecture students</dd></div>
+        <div><dt>Users</dt><dd>Students in India, aged 18 to 30</dd></div>
+        <div><dt>Research</dt><dd>86 survey responses, tool measurements and published studies</dd></div>
+        <div><dt>Outcome</dt><dd>One concept bag, shown in three colourways</dd></div>
+      </dl>
+
+      <div class="pj-actions">
+        <a class="btn btn-soft" href="#final">See the final bag</a>
+        <a class="btn btn-soft" href="#fit">Try the fit test</a>
+      </div>
+    </section>
+
+    <div class="section pj-layout">
+      <!-- Section index -->
+      <div class="pj-side">
+        <a class="pj-back" href="index.html#work"><span aria-hidden="true">←</span>All Works</a>
+        <nav class="pj-nav" id="pj-nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#contents">What’s in the bag</a>
+          <a href="#fit">Fit test</a>
+          <a href="#body">Body and material</a>
+          <a href="#market">Market</a>
+          <a href="#survey">Survey</a>
+          <a href="#users">Users</a>
+          <a href="#hats">Six Hats</a>
+          <a href="#concept">Concept</a>
+          <a href="#scamper">SCAMPER</a>
+          <a href="#final">Final bag</a>
+          <a href="#next">What’s next</a>
+          <span class="pj-nav-pill" aria-hidden="true"></span>
+        </nav>
+      </div>
+
+      <div class="pj-body">
+
+        <!-- ================= Overview ================= -->
+        <section class="pj-sec" id="overview" aria-labelledby="h-overview">
+          <h2 class="pj-h" id="h-overview">Overview</h2>
+          <p class="pj-big">Design students carry a studio on their backs, in <em class="bp-em">bags made for textbooks.</em></p>
+          <p class="bp-lead">Design and architecture students in India, aged 18 to 30, struggle to find a versatile, organised and ergonomic bag. Their day needs drawing tools, sketchbooks, a laptop, measuring instruments and other delicate materials, all in one place.</p>
+          <p class="bp-lead">Existing bags lack enough compartments, ergonomic design and durability, which leads to discomfort, disorganisation and lost time. This project studies what students carry, where it hurts and what a better bag could be.</p>
+
+          <div class="bp-duo">
+            <figure class="pj-fig zoom"><img src="images/backpack/studio.jpg" width="800" height="533" alt="Students sit on a brick floor painting, with sketchbooks, palettes, phones and paint boxes spread between them" loading="lazy"></figure>
+            <figure class="pj-fig zoom"><img src="images/backpack/classroom.jpg" width="512" height="383" alt="Students work around a long table covered with laptops, notebooks, cables and pens" loading="lazy"></figure>
+          </div>
+
+          <h3 class="pj-h3">Three questions for the idea</h3>
+          <p>A good concept has to pass all three. Choose one.</p>
+          <div class="bp-box" data-bp-tabs>
+            <div class="bp-seg" role="tablist" aria-label="Three aspects">
+              <button type="button" role="tab" aria-selected="true" aria-controls="as-1" id="ast-1">Do users want it?</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="as-2" id="ast-2">Can it be built?</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="as-3" id="ast-3">Is it sustainable?</button>
+            </div>
+            <div class="bp-stack">
+              <div role="tabpanel" id="as-1" aria-labelledby="ast-1"><p class="bp-tag">Desirability</p><ul class="pj-list"><li>Wide, padded straps for comfort</li><li>Expandable compartments that adapt to college, fieldwork or travel</li><li>A clean, minimalist look</li><li>Patches, colours and detachable parts to make it personal</li></ul></div>
+              <div role="tabpanel" id="as-2" aria-labelledby="ast-2" hidden><p class="bp-tag">Feasibility</p><ul class="pj-list"><li>A basic structure with few components, so it is easy and cost-effective to make</li><li>Expandable compartments and detachable pouches that are simple to design and integrate</li><li>Recycled canvas and cotton, which are easy to find and budget-friendly</li><li>Minimal hardware and straightforward assembly, to cut production time and cost</li></ul></div>
+              <div role="tabpanel" id="as-3" aria-labelledby="ast-3" hidden><p class="bp-tag">Viability</p><ul class="pj-list"><li>Budget-friendly materials and processes keep the bag affordable for students</li><li>Reinforced seams and good materials make it last longer</li><li>It answers a practical need, so demand is ongoing</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Contents ================= -->
+        <section class="pj-sec" id="contents" aria-labelledby="h-contents">
+          <h2 class="pj-h" id="h-contents">What’s in the bag</h2>
+          <p class="pj-big">Eighteen things on the table, <em class="bp-em">all from one bag.</em></p>
+          <p class="bp-lead">A laptop, a drawing tablet, sketchbooks, a pencil case, chargers and cables. Small items sit next to large, flat and fragile ones, and each needs a different kind of space.</p>
+          <figure class="pj-fig zoom"><img src="images/backpack/contents.jpg" width="1100" height="731" alt="A brown bag on a wooden desk, numbered 1, with its contents laid out and numbered 2 to 19: laptop, drawing tablet, notebooks, pencil case, mouse, phone, chargers and cables" loading="lazy"></figure>
+
+          <h3 class="pj-h3">The tools no bag plans for</h3>
+          <p>Four everyday drafting tools, measured by hand. Three of them are longer than any backpack in the size guide.</p>
+          <ul class="bp-tools">
+            <li><figure class="zoom"><img src="images/backpack/tool-curve.jpg" width="413" height="896" alt="A long curved ruler on a steel surface, marked 61 cm by 13 cm" loading="lazy"></figure><b>Curved ruler</b><span>61 × 13 cm</span></li>
+            <li><figure class="zoom"><img src="images/backpack/tool-drafter.jpg" width="413" height="896" alt="A folded mini drafter with red joints and steel rods, marked 51 cm by 20 cm" loading="lazy"></figure><b>Mini drafter, folded</b><span>51 × 20 cm</span></li>
+            <li><figure class="zoom"><img src="images/backpack/tool-square.jpg" width="413" height="896" alt="A black L-square, marked 62 cm by 32 cm" loading="lazy"></figure><b>L-square</b><span>62 × 32 cm</span></li>
+            <li><figure class="zoom"><img src="images/backpack/tool-scale.jpg" width="413" height="896" alt="A clear grid scale, marked 46 cm by 5 cm" loading="lazy"></figure><b>Grid scale</b><span>46 × 5 cm</span></li>
+          </ul>
+        </section>
+
+        <!-- ================= Fit test ================= -->
+        <section class="pj-sec" id="fit" aria-labelledby="h-fit">
+          <h2 class="pj-h" id="h-fit">Fit test</h2>
+          <p class="pj-big">Will it fit? <em class="bp-em">Pack it and see.</em></p>
+          <p class="bp-lead">Eight JanSport backpacks served as the size reference. Choose a bag and a tool. Both are drawn to the same scale.</p>
+
+          <div class="bp-fit" data-bp-fit>
+            <div class="bp-fit-stage">
+              <svg viewBox="0 0 84 76" role="img" aria-label="The chosen bag and tool, drawn to scale" data-fit-svg></svg>
+            </div>
+            <div class="bp-fit-side">
+              <label class="bp-tag" for="fit-bag">Bag</label>
+              <select id="fit-bag" data-fit-bag></select>
+              <p class="bp-fit-specs" data-fit-specs></p>
+              <p class="bp-tag" id="fit-item-l">Tool</p>
+              <div class="bp-chips" role="group" aria-labelledby="fit-item-l" data-fit-items></div>
+              <p class="bp-fit-say" data-fit-say aria-live="polite"></p>
+              <p class="bp-fit-sum" data-fit-sum></p>
+            </div>
+          </div>
+          <p class="pj-hint small">Compared on outer height and width, so the real space inside is a little smaller. The width of the chart tube is approximate. Bag sizes: JanSport size guide, via gh-bags.com. The proposed bag uses the 48 × 34 cm marked on the concept sketch.</p>
+          <p class="bp-note">The longest tools stand taller than every bag, including the new one. A bigger box is not the answer. Long tools need an open top or side to stand in.</p>
+        </section>
+
+        <!-- ================= Body and material ================= -->
+        <section class="pj-sec" id="body" aria-labelledby="h-body">
+          <h2 class="pj-h" id="h-body">Body and material</h2>
+          <p class="pj-big">A backpack is sized <em class="bp-em">to the spine that carries it.</em></p>
+          <p class="bp-lead">Torso length runs along the curve of the spine, from the base of the neck to the top of the hip. It decides the bag size. Move the slider.</p>
+
+          <div class="bp-torso" data-bp-torso>
+            <svg viewBox="0 0 240 300" aria-hidden="true">
+              <path class="man" d="M152 14c19 0 32 14 32 33 0 7 0 12 5 20l-8 4c0 10-3 14-13 13l-4 13c20 8 30 26 32 52 2 28-4 50-8 72-3 20-2 48 0 79h-66c-2-28-2-52 2-72 4-22-4-42-2-70 2-28 10-44 16-56 2-7 2-12-2-19-5-8-9-15-9-26 0-26 8-43 25-43z"/>
+              <path class="spine" d="M144 98c-14 26-16 62-8 92 3 14 2 26-2 38"/>
+              <g data-torso-bag><rect class="bag" x="66" y="98" width="60" height="126" rx="16"/><rect class="pocket" x="76" y="160" width="40" height="50" rx="9"/><path class="strap" d="M118 106c42-8 60 22 56 56-3 26-26 44-54 50"/></g>
+              <g class="ruler"><path data-torso-rule d="M40 98V228"/><path data-torso-a d="M32 98h16"/><path data-torso-b d="M32 228h16"/></g>
+            </svg>
+            <div class="bp-torso-side">
+              <label class="bp-tag" for="torso">Torso length</label>
+              <p class="bp-torso-v"><output for="torso" data-torso-v>47</output> cm</p>
+              <input type="range" id="torso" min="36" max="56" value="47" step="1">
+              <dl>
+                <div><dt>Backpack size</dt><dd data-torso-size aria-live="polite">Medium</dd></div>
+                <div><dt>Hip measurement</dt><dd data-torso-hip>70–87 cm</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="pj-hint small">Source: Bag Design by Fashionary, from the Resource Centre at NIFT.</p>
+
+          <h3 class="pj-h3">Strap lengths</h3>
+          <div class="bp-table-wrap" tabindex="0" role="region" aria-label="Strap length and drop table">
+            <table class="bp-table">
+              <thead><tr><th scope="col">Strap</th><th scope="col">Length</th><th scope="col">Drop</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Wristlet</th><td>Around 30 cm<i style="--a:0;--b:30"></i></td><td>–</td></tr>
+                <tr><th scope="row">Top handle</th><td>30–45 cm<i style="--a:30;--b:45"></i></td><td>Around 18 cm</td></tr>
+                <tr><th scope="row">Shoulder strap</th><td>45–66 cm<i style="--a:45;--b:66"></i></td><td>20–30 cm</td></tr>
+                <tr><th scope="row">Long shoulder strap</th><td>66–101 cm<i style="--a:66;--b:101"></i></td><td>30–55 cm</td></tr>
+                <tr><th scope="row">Crossbody strap</th><td>101–127 cm<i style="--a:101;--b:127"></i></td><td>55 cm or more</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="pj-h3">Materials on the market</h3>
+          <ul class="bp-mats">
+            <li><i class="m-canvas" aria-hidden="true"></i><b>Canvas</b><span>A simple woven fabric, usually cotton or linen. Sturdy, and holds its shape.</span></li>
+            <li><i class="m-mesh" aria-hidden="true"></i><b>Mesh</b><span>Tightly woven nylon or polyester threads that form a net-like fabric.</span></li>
+            <li><i class="m-leather" aria-hidden="true"></i><b>Leather</b><span>Animal hide, tanned to strengthen it and give it texture.</span></li>
+            <li><i class="m-straw" aria-hidden="true"></i><b>Straw</b><span>A natural fibre from plants such as wheat or rattan. Light, breathable and flexible.</span></li>
+          </ul>
+          <p class="bp-fibres"><b>Natural:</b> cotton, jute, linen. <b>Synthetic:</b> nylon, polyester, PVC, polyurethane (PU leather).</p>
+          <p class="pj-hint small">Source: diriana.com, Understanding Different Bag Materials.</p>
+        </section>
+
+        <!-- ================= Market ================= -->
+        <section class="pj-sec" id="market" aria-labelledby="h-market">
+          <h2 class="pj-h" id="h-market">Market</h2>
+          <p class="pj-big">India’s student bag market is set to grow <em class="bp-em">6.4% a year.</em></p>
+          <div class="bp-box" data-bp-tabs>
+            <div class="bp-seg" role="tablist" aria-label="Market">
+              <button type="button" role="tab" aria-selected="true" aria-controls="mk-1" id="mkt-1">India</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="mk-2" id="mkt-2">Global</button>
+            </div>
+            <div class="bp-stack">
+              <div role="tabpanel" id="mk-1" aria-labelledby="mkt-1">
+                <ul class="bp-bars"><li style="--v:.617"><span>2021</span><i></i><b>$0.79 billion</b></li><li class="is-end" style="--v:1"><span>2029, expected</span><i></i><b>$1.28 billion</b></li></ul>
+                <p><b>Yearly growth:</b> 6.4%, from 2022 to 2029.</p>
+                <p><b>Key players:</b> Nike, Puma, Adidas, Skybags, Safari, Wildcraft, Uppercase, Arctic Fox, Mokobara and DailyObjects.</p>
+              </div>
+              <div role="tabpanel" id="mk-2" aria-labelledby="mkt-2" hidden>
+                <ul class="bp-bars"><li style="--v:.636"><span>2021</span><i></i><b>$19.86 billion</b></li><li class="is-end" style="--v:1"><span>2029, expected</span><i></i><b>$31.25 billion</b></li></ul>
+                <p><b>Yearly growth:</b> 6.1%, from 2022 to 2029. Asia-Pacific held 39.04% of revenue in 2021.</p>
+                <p><b>Key players:</b> Nike, Puma, Delsey, Targus, VIP Industries, Oasis Bags and Louis Vuitton.</p>
+              </div>
+            </div>
+          </div>
+          <p class="pj-hint small">Source: Greyviews, School Bags Market report. India and Global are drawn on separate scales.</p>
+        </section>
+
+        <!-- ================= Survey ================= -->
+        <section class="pj-sec" id="survey" aria-labelledby="h-survey">
+          <h2 class="pj-h" id="h-survey">Survey</h2>
+          <p class="pj-big">86 students answered. <em class="bp-em">65% lack the right compartments.</em></p>
+          <p class="bp-lead">Each bag below is one student. Choose a finding to see how many said it.</p>
+          <div class="bp-survey" data-bp-survey>
+            <div class="bp-survey-tabs" role="group" aria-label="Findings">
+              <button type="button" aria-pressed="true" data-p="65" data-t="They struggle to find tools quickly, because their bag lacks efficient compartments."><b>65%</b>Too few compartments</button>
+              <button type="button" aria-pressed="false" data-p="58" data-t="They worry about fragile electronics, and need padded sections and secure storage."><b>58%</b>Not enough protection</button>
+              <button type="button" aria-pressed="false" data-p="52" data-t="Style and appearance are very important to them, so looks belong in the brief."><b>52%</b>Looks matter</button>
+              <button type="button" aria-pressed="false" data-p="45" data-t="Their bag is uncomfortable when fully loaded, which calls for better ergonomics."><b>45%</b>Uncomfortable when full</button>
+            </div>
+            <div class="bp-survey-main">
+              <svg width="0" height="0" class="bp-defs" aria-hidden="true"><symbol id="bp-ic" viewBox="0 0 20 24"><path d="M7 5V4a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="currentColor"/></symbol></svg>
+              <div class="bp-dots" data-dots aria-hidden="true"></div>
+              <p class="bp-survey-say" aria-live="polite"><b data-say-n>About 56 of 86 students.</b> <span data-say-t>They struggle to find tools quickly, because their bag lacks efficient compartments.</span></p>
+            </div>
+          </div>
+          <div class="pj-reveal-btn bp-more"><button class="btn btn-soft" type="button" data-collapse-btn aria-controls="qs" aria-expanded="true" data-open-label="Hide the questions" data-closed-label="See the ten questions"><span class="lbl">Hide the questions</span> <span class="chev" aria-hidden="true">↓</span></button></div>
+          <div class="pj-collapse" id="qs"><div class="pj-collapse-in">
+            <ol class="bp-qs">
+              <li>What is the most essential item you carry daily for your work?</li>
+              <li>What challenges do you face with your current bag’s organisation?</li>
+              <li>How important is durability for carrying delicate tools and electronics?</li>
+              <li>Which feature would you prioritise in a design or architecture bag?</li>
+              <li>How often do you carry both digital and traditional tools together?</li>
+              <li>Is your current bag comfortable when fully loaded?</li>
+              <li>How easy is it to access your tools from your current bag?</li>
+              <li>Do you prefer specialised compartments or a customisable interior?</li>
+              <li>How important is the bag’s aesthetic to you?</li>
+              <li>What unique feature would you add to a design or architecture bag?</li>
+            </ol>
+          </div></div>
+
+          <h3 class="pj-h3">Published research agrees</h3>
+          <ul class="bp-refs">
+            <li><p>Most backpacks on the market do not keep architecture students’ tools safely apart, which causes inefficiency and discomfort.</p><span>National Association of Students of Architecture, India</span></li>
+            <li><p>College students and young professionals value bags that adapt to more than one use.</p><span>Gajo and Parreño, study of a tote-to-backpack convertible canvas bag</span></li>
+            <li><p>Weight distribution, padding and adjustable straps are crucial to reducing long-term muscle fatigue.</p><span>Porciuncula, in Advances in Ergonomics in Design</span></li>
+            <li><p>Ergonomics is central to function and comfort in bags that carry art supplies, tools and devices.</p><span>Alshamrani and Abdel Basset, Ergonomic Design of Smart Bags</span></li>
+          </ul>
+        </section>
+
+        <!-- ================= Users ================= -->
+        <section class="pj-sec" id="users" aria-labelledby="h-users">
+          <h2 class="pj-h" id="h-users">Users</h2>
+          <p class="pj-big">Three students, <em class="bp-em">three heavy bags.</em></p>
+          <div class="bp-pers" data-bp-tabs>
+            <div class="bp-pers-tabs" role="tablist" aria-label="Personas">
+              <button type="button" role="tab" aria-selected="true" aria-controls="pe-1" id="pet-1"><i aria-hidden="true">A</i><b>Ananya Singh, 18</b><span>Fashion Design, 1st semester, NIFT</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="pe-2" id="pet-2"><i aria-hidden="true">K</i><b>Kunal K, 24</b><span>JJ School of Architecture</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="pe-3" id="pet-3"><i aria-hidden="true">R</i><b>Riya Gupta, 28</b><span>M.Des, 4th semester, NID</span></button>
+            </div>
+            <div class="bp-stack">
+              <div role="tabpanel" id="pe-1" aria-labelledby="pet-1">
+                <div><p class="bp-tag">Behaviour</p><p>Values mobility and convenience. Her backpack is always packed, so she can move between college and her hostel.</p></div>
+                <div><p class="bp-tag">Goals</p><ul class="pj-list"><li>A comfortable, ergonomic bag for digital devices and traditional tools</li><li>Light and durable, with compartments that separate electronics from sketchbooks and pens</li></ul></div>
+                <div><p class="bp-tag">Frustrations</p><ul class="pj-list"><li>The weight is sometimes overwhelming</li><li>Pens and USB drives get lost, and finding them wastes time</li></ul></div>
+              </div>
+              <div role="tabpanel" id="pe-2" aria-labelledby="pet-2" hidden>
+                <div><p class="bp-tag">Behaviour</p><p>Carries drafting tools, a laptop and a sketchbook, plus a DSLR for reference photos on site.</p></div>
+                <div><p class="bp-tag">Goals</p><ul class="pj-list"><li>A spacious bag that keeps architectural tools, model-making materials and electronics apart</li><li>Water-resistant compartments for devices and delicate sketches outdoors</li></ul></div>
+                <div><p class="bp-tag">Frustrations</p><ul class="pj-list"><li>The bag feels heavy and cumbersome with so many tools and materials</li></ul></div>
+              </div>
+              <div role="tabpanel" id="pe-3" aria-labelledby="pet-3" hidden>
+                <div><p class="bp-tag">Behaviour</p><p>Her backpack is a creative toolkit: laptop, drawing tablet, portable charger, sketchbook and many design tools.</p></div>
+                <div><p class="bp-tag">Goals</p><ul class="pj-list"><li>Padded straps and an ergonomic design to ease the strain</li><li>Organisers inside for USB drives, stylus pens and chargers</li></ul></div>
+                <div><p class="bp-tag">Frustrations</p><ul class="pj-list"><li>Worries about damage to her laptop and tablet without proper padding</li><li>Not enough room for sketchbooks next to digital tools</li></ul></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Empathy map</h3>
+          <div class="bp-emp">
+            <div class="e-says"><p class="bp-tag">Says</p><ul><li>“This bag feels too heavy to carry all day.”</li><li>“Better organisation inside would save time searching for small items.”</li><li>“I worry about protecting my devices from damage and the elements.”</li></ul></div>
+            <div class="e-thinks"><p class="bp-tag">Thinks</p><ul><li>How can we keep our electronics safe and separate from other tools?</li><li>Will this strain our shoulders and back?</li><li>Are the devices protected from rain?</li></ul></div>
+            <div class="e-does"><p class="bp-tag">Does</p><ul><li>Moves between college, hostel and site visits</li><li>Carries a mix of devices, design tools and sometimes cameras</li><li>Rearranges the bag often, to balance weight or reach things faster</li></ul></div>
+            <div class="e-feels"><p class="bp-tag">Feels</p><ul><li>Frustrated by losing small items</li><li>Anxious about damaging expensive electronics</li><li>Overburdened by a fully packed bag</li></ul></div>
+          </div>
+
+          <h3 class="pj-h3">From pain to gain</h3>
+          <p>Six pains, each with an answer the bag has to give. Turn a card over.</p>
+          <ul class="bp-flips">
+            <li><button type="button" aria-pressed="false"><span class="f"><small>Pain</small><b>Heavy load</b>Discomfort and strain on shoulders and back.</span><span class="k"><small>Gain</small><b>Light and durable</b>Less strain, and long-lasting use.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="f"><small>Pain</small><b>Disorganised</b>Small items go missing without proper compartments.</span><span class="k"><small>Gain</small><b>Better organisation</b>Structured compartments keep small items in place.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="f"><small>Pain</small><b>Time wasted</b>Digging through the bag delays access to items.</span><span class="k"><small>Gain</small><b>Quick access</b>Well-placed compartments for things used often.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="f"><small>Pain</small><b>Weather worries</b>Devices are exposed to rain outdoors.</span><span class="k"><small>Gain</small><b>Weatherproof</b>Water-resistant material shields electronics.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="f"><small>Pain</small><b>Device risk</b>Thin padding leaves electronics vulnerable.</span><span class="k"><small>Gain</small><b>Padded sections</b>Dedicated space for laptop, tablet and camera.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="f"><small>Pain</small><b>Constant rebalancing</b>Contents get moved again and again to balance weight.</span><span class="k"><small>Gain</small><b>Ergonomic design</b>Weight spreads evenly over long hours.</span></button></li>
+          </ul>
+        </section>
+
+        <!-- ================= Six Hats ================= -->
+        <section class="pj-sec" id="hats" aria-labelledby="h-hats">
+          <h2 class="pj-h" id="h-hats">Six Hats</h2>
+          <p class="pj-big">One bag, looked at <em class="bp-em">from six sides.</em></p>
+          <p class="bp-lead">The Six Thinking Hats method separates facts, feelings, risks and ideas. Put one on.</p>
+          <svg width="0" height="0" class="bp-defs" aria-hidden="true"><symbol id="bp-hat" viewBox="0 0 100 52"><ellipse cx="50" cy="35" rx="48" ry="15" style="fill:var(--h)"/><path d="M2 35c2 9 23 15 48 15s46-6 48-15c-6 7-25 11-48 11S8 42 2 35z" fill="#000" opacity=".14"/><path d="M24 34c1-15 4-25 9-30 6-5 11 0 17 0s12-5 17 0c5 5 8 15 9 30-14 7-38 7-52 0z" style="fill:var(--h)"/><path d="M24 34c0-4 1-7 2-11 14 7 34 7 48 0 1 4 2 7 2 11-14 7-38 7-52 0z" style="fill:var(--b)"/></symbol></svg>
+          <div class="bp-hats" data-bp-tabs>
+            <div class="bp-hat-tabs" role="tablist" aria-label="Six thinking hats">
+              <button type="button" role="tab" aria-selected="true" aria-controls="ha-1" id="hat-1" style="--h:#FFFFFF;--b:#7A8592"><svg aria-hidden="true"><use href="#bp-hat"/></svg>Information</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ha-2" id="hat-2" style="--h:#C01B23;--b:#E0807D"><svg aria-hidden="true"><use href="#bp-hat"/></svg>Emotions</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ha-3" id="hat-3" style="--h:#3A3129;--b:#8A96A3"><svg aria-hidden="true"><use href="#bp-hat"/></svg>Judgement</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ha-4" id="hat-4" style="--h:#FFCE45;--b:#E89F00"><svg aria-hidden="true"><use href="#bp-hat"/></svg>Benefits</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ha-5" id="hat-5" style="--h:#0C7A1C;--b:#5DB75F"><svg aria-hidden="true"><use href="#bp-hat"/></svg>Creativity</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ha-6" id="hat-6" style="--h:#155FA6;--b:#4AA3F5"><svg aria-hidden="true"><use href="#bp-hat"/></svg>Process</button>
+            </div>
+            <div class="bp-stack">
+              <div role="tabpanel" id="ha-1" aria-labelledby="hat-1"><p class="bp-hat-n">White hat</p><ul class="pj-list"><li><b>Known:</b> students carry A3 art copies, rolls of chart paper, laptops, pencils, colours, brushes, scales, iPads and chargers.</li><li><b>Known:</b> existing bags do not hold large items or organise small ones efficiently.</li><li><b>Known:</b> durability and versatility matter, because students keep moving between classrooms, studios and outdoor sites.</li><li><b>Not known yet:</b> exact weight distribution, and which designs, materials and styles students prefer.</li></ul></div>
+              <div role="tabpanel" id="ha-2" aria-labelledby="hat-2" hidden><p class="bp-hat-n">Red hat</p><ul class="pj-list"><li><b>Frustration:</b> A3 sheets and rolls of chart paper don’t fit, so work gets damaged.</li><li><b>Stress:</b> heavy or awkward items without support affect posture.</li><li><b>Pride:</b> a bag that reflects their creativity creates a connection.</li><li><b>Confidence:</b> a well-organised, stylish bag helps students manage and present their work.</li></ul></div>
+              <div role="tabpanel" id="ha-3" aria-labelledby="hat-3" hidden><p class="bp-hat-n">Black hat</p><ul class="pj-list"><li><b>Overcomplication:</b> too many compartments could make the bag bulky.</li><li><b>Durability:</b> weak materials wear out fast with paint, tools and heavy use.</li><li><b>Comfort:</b> without padded straps and good weight distribution, it still strains the back.</li><li><b>Limited appeal:</b> it has to work and look good, or students may not accept it.</li></ul></div>
+              <div role="tabpanel" id="ha-4" aria-labelledby="hat-4" hidden><p class="bp-hat-n">Yellow hat</p><ul class="pj-list"><li><b>Organisation:</b> a dedicated place for every item, easy to reach and protected.</li><li><b>Comfort:</b> padded, adjustable straps make heavy loads easier to carry.</li><li><b>Versatility:</b> room for A3 sheets and chart paper as well as small tools.</li><li><b>Style:</b> a sleek bag becomes an extension of personal style.</li><li><b>Sustainability:</b> eco-friendly, durable materials could reduce waste.</li></ul></div>
+              <div role="tabpanel" id="ha-5" aria-labelledby="hat-5" hidden><p class="bp-hat-n">Green hat</p><ul class="pj-list"><li><b>Modular:</b> removable compartments and dividers for each day’s needs.</li><li><b>Convertible:</b> a tote that becomes a backpack.</li><li><b>Built-in protection:</b> sleeves for laptops and iPads, and a holder for rolled paper.</li><li><b>Sustainable:</b> recycled or biodegradable materials.</li><li><b>Weatherproof:</b> water-resistant fabric for outdoor work.</li></ul></div>
+              <div role="tabpanel" id="ha-6" aria-labelledby="hat-6" hidden><p class="bp-hat-n">Blue hat</p><ul class="pj-list"><li><b>Objective:</b> a versatile, organised and comfortable bag for design and architecture students.</li><li><b>Steps:</b> gather detailed feedback, then prototype and test for comfort, capacity and usability.</li><li><b>Tracking:</b> feed real-world use back into each version.</li><li><b>Outcome:</b> one product that solves the functional, aesthetic and ergonomic problems together.</li></ul></div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Objectives</h3>
+          <ol class="bp-obj">
+            <li><b>Efficient organisation</b><span>Specialised compartments for a wide range of tools and materials, with quick access.</span></li>
+            <li><b>Ergonomic comfort</b><span>Padded straps and an ergonomic back panel for heavy equipment.</span></li>
+            <li><b>Durability and protection</b><span>Strong, water-resistant materials that protect tools, devices and documents.</span></li>
+          </ol>
+        </section>
+
+        <!-- ================= Concept ================= -->
+        <section class="pj-sec" id="concept" aria-labelledby="h-concept">
+          <h2 class="pj-h" id="h-concept">Concept</h2>
+          <p class="pj-big">Comfort, protection and adaptability, <em class="bp-em">borrowed from an elephant’s ears.</em></p>
+          <p class="bp-lead">The whole animal stands for strength and size. Its ears are closer to what students need: comfort, protection and adaptability. Choose a quality to see what it became.</p>
+
+          <div class="bp-ele" data-bp-ele data-on="1">
+            <svg viewBox="0 0 480 360" aria-hidden="true">
+              <g class="ear l"><path d="M206 70C160 26 78 16 38 56 4 90 14 168 44 218c22 36 58 50 82 30 28-22 56-46 84-60z"/><path class="in" d="M178 92C138 60 86 54 60 82c-22 26-12 82 10 118 14 22 34 26 48 12 20-20 36-40 58-54z"/><path class="fold" d="M66 96c18 26 28 60 24 104M96 80c20 24 30 58 26 112M128 82c14 20 22 46 20 84"/></g>
+              <g class="ear r"><path d="M274 70c46-44 128-54 168-14 34 34 24 112-6 162-22 36-58 50-82 30-28-22-56-46-84-60z"/><path class="in" d="M302 92c40-32 92-38 118-10 22 26 12 82-10 118-14 22-34 26-48 12-20-20-36-40-58-54z"/><path class="fold" d="M414 96c-18 26-28 60-24 104M384 80c-20 24-30 58-26 112M352 82c-14 20-22 46-20 84"/></g>
+              <path class="tusk" d="M206 206c-12 32-12 60 8 84-2-28 4-52 14-74zM274 206c12 32 12 60-8 84 2-28-4-52-14-74z"/>
+              <path class="head" d="M240 40c42 0 66 32 64 76-2 34-16 54-26 78-10 26-14 58-12 88 2 24 6 44-6 56-10 9-26 4-26-9 0-9 8-12 12-7 3-14-2-26-8-42-8-24-14-52-22-76-10-28-38-46-40-88-2-44 22-76 64-76z"/>
+              <path class="wr" d="M218 226c13 5 31 5 44 0M223 246c11 5 27 5 40 0M229 266c10 4 24 4 36 0M234 286c9 3 21 3 32 0M238 306c8 2 18 2 28 0M216 74c14-8 34-8 48 0"/>
+              <circle class="eye" cx="204" cy="138" r="5"/><circle class="eye" cx="276" cy="138" r="5"/>
+              <g class="air"><path d="M20 296c18-10 30 10 48 0s30 10 48 0M364 296c18-10 30 10 48 0s30 10 48 0M34 318c14-8 24 8 38 0s24 8 38 0M370 318c14-8 24 8 38 0s24 8 38 0"/></g>
+            </svg>
+            <div class="bp-ele-side" data-bp-tabs>
+              <div class="bp-ele-tabs" role="tablist" aria-label="Qualities of the ear" aria-orientation="vertical">
+                <button type="button" role="tab" aria-selected="true" aria-controls="el-1" id="elt-1" data-k="1">Large surface</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="el-2" id="elt-2" data-k="2">Curved, flowing shape</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="el-3" id="elt-3" data-k="3">Protective and sensitive</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="el-4" id="elt-4" data-k="4">Natural ventilation</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="el-5" id="elt-5" data-k="5">Many jobs at once</button>
+              </div>
+              <div class="bp-stack">
+                <p role="tabpanel" id="el-1" aria-labelledby="elt-1"><b>Foldable, expandable compartments</b> that give easy access to large items such as sketchbooks and portfolios.</p>
+                <p role="tabpanel" id="el-2" aria-labelledby="elt-2" hidden><b>An organic, non-boxy silhouette</b> that still holds all the compartments and sections.</p>
+                <p role="tabpanel" id="el-3" aria-labelledby="elt-3" hidden><b>Protective compartments for delicate tools,</b> with a light, soft feel like the ear itself.</p>
+                <p role="tabpanel" id="el-4" aria-labelledby="elt-4" hidden><b>Breathable materials and mesh sections</b> that let air through, the way ears keep an elephant cool.</p>
+                <p role="tabpanel" id="el-5" aria-labelledby="elt-5" hidden><b>Adjustable straps, hidden compartments and foldable sections</b> that adapt to different needs.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">Inspiration</h3>
+          <div class="bp-insp">
+            <figure class="zoom"><img src="images/backpack/ear-large.jpg" width="994" height="660" alt="An elephant with its ears spread wide" loading="lazy"><figcaption>Large</figcaption></figure>
+            <figure class="zoom"><img src="images/backpack/ear-flap.jpg" width="700" height="933" alt="Close view of an elephant’s ear, its edge folding forward" loading="lazy"><figcaption>Flappable</figcaption></figure>
+            <figure class="zoom"><img src="images/backpack/ear-protect.jpg" width="452" height="684" alt="Black and white side view of an elephant, the ear covering its neck" loading="lazy"><figcaption>Protective</figcaption></figure>
+          </div>
+
+          <h3 class="pj-h3">Colour and mood</h3>
+          <p>Earthy tones, guided by the WGSN Autumn/Winter 26/27 forecast. The bag should feel confident, durable, stylish and close to nature.</p>
+          <ul class="bp-pal">
+            <li style="--c:#231F20;--t:#fff"><b>#231F20</b></li><li style="--c:#4A4135;--t:#fff"><b>#4A4135</b></li><li style="--c:#776556;--t:#fff"><b>#776556</b></li><li style="--c:#776D49;--t:#fff"><b>#776D49</b></li><li style="--c:#B3AC9D;--t:#231F20"><b>#B3AC9D</b></li>
+          </ul>
+
+          <h3 class="pj-h3">Silhouette sketches</h3>
+          <div class="bp-sil">
+            <figure class="zoom"><img src="images/backpack/silhouettes-1.jpg" width="908" height="1210" alt="Ink sketches of bag silhouettes: slings, satchels, rolls and backpacks" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/backpack/silhouettes-2.jpg" width="1210" height="1613" alt="Ink sketches of a tool tote, a strap with buckles, a tool caddy and small bags" loading="lazy"></figure>
+            <figure class="zoom"><img src="images/backpack/silhouettes-3.jpg" width="908" height="1210" alt="Ink sketches of folding bags, backpacks and a roll for paper" loading="lazy"></figure>
+          </div>
+        </section>
+
+        <!-- ================= SCAMPER ================= -->
+        <section class="pj-sec" id="scamper" aria-labelledby="h-scamper">
+          <h2 class="pj-h" id="h-scamper">SCAMPER</h2>
+          <p class="pj-big">Seven prompts, seven sketches, <em class="bp-em">one ear.</em></p>
+          <p class="bp-lead">Each letter asks a different question of the elephant-ear idea. Choose a letter.</p>
+          <div class="bp-sc" data-bp-tabs>
+            <div class="bp-sc-tabs" role="tablist" aria-label="SCAMPER">
+              <button type="button" role="tab" aria-selected="true" aria-controls="sc-1" id="sct-1"><b>S</b><span>Substitute</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sc-2" id="sct-2"><b>C</b><span>Combine</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sc-3" id="sct-3"><b>A</b><span>Adapt</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sc-4" id="sct-4"><b>M</b><span>Modify</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sc-5" id="sct-5"><b>P</b><span>Put to another use</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sc-6" id="sct-6"><b>E</b><span>Eliminate</span></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="sc-7" id="sct-7"><b>R</b><span>Rearrange</span></button>
+            </div>
+            <div class="bp-stack">
+              <article role="tabpanel" id="sc-1" aria-labelledby="sct-1">
+                <figure class="zoom"><img src="images/backpack/sketch-substitute.jpg" width="1500" height="1114" alt="Substitute sketch: a backpack with foldable ear-like panels, chart paper on top and velcro fasteners" loading="lazy"></figure>
+                <p class="bp-sc-t">Swap the usual bag shape for wide flaps</p>
+                <div class="bp-sc-cols"><p>Flaps shaped like elephant ears work as large protective covers. Opened, they become extra storage for A3 sketchbooks and tools.</p><p><b>Inspired by</b> bags with wide, foldable side panels that shield their contents, much as ears give cover and airflow.</p></div>
+              </article>
+              <article role="tabpanel" id="sc-2" aria-labelledby="sct-2" hidden>
+                <figure class="zoom"><img src="images/backpack/sketch-combine.jpg" width="1500" height="1091" alt="Combine sketch: a layered bag that changes from tote to backpack, with mesh straps and cushioned pads" loading="lazy"></figure>
+                <p class="bp-sc-t">Combine a backpack with a tote</p>
+                <div class="bp-sc-cols"><p>The flaps fold over to turn the tote into a compact backpack or sling, for college, travel or outdoor work.</p><p><b>Inspired by</b> convertible bags and modular accessories that change how a bag is carried.</p></div>
+              </article>
+              <article role="tabpanel" id="sc-3" aria-labelledby="sct-3" hidden>
+                <figure class="zoom"><img src="images/backpack/sketch-adapt.jpg" width="1500" height="1067" alt="Adapt sketch: wide padded straps with extra cushioning, and a bag opening into two ear-like halves" loading="lazy"></figure>
+                <p class="bp-sc-t">Adapt the way ears cool and comfort</p>
+                <div class="bp-sc-cols"><p>Wide, padded “ear” straps adjust in size and width. Ear-like sections double as extra cushioning where it is needed.</p><p><b>Inspired by</b> ergonomic backpacks whose wide straps spread weight evenly across the shoulders.</p></div>
+              </article>
+              <article role="tabpanel" id="sc-4" aria-labelledby="sct-4" hidden>
+                <figure class="zoom"><img src="images/backpack/sketch-modify.jpg" width="1500" height="1084" alt="Modify sketch: a backpack whose side pockets fan open, with a workstation pocket and net pockets" loading="lazy"></figure>
+                <p class="bp-sc-t">Modify the outside so pockets fan out</p>
+                <div class="bp-sc-cols"><p>Large flaps on both sides hold modular compartments that expand outward for sketchbooks, laptops or architecture tools.</p><p><b>Inspired by</b> how ears open and close: pockets expand when space is needed, then fold away.</p></div>
+              </article>
+              <article role="tabpanel" id="sc-5" aria-labelledby="sct-5" hidden>
+                <figure class="zoom"><img src="images/backpack/sketch-put-to-use.jpg" width="1500" height="1061" alt="Put to another use sketch: a 48 by 34 cm backpack whose top flap unfolds into a mesh drawing board for outdoor work" loading="lazy"></figure>
+                <p class="bp-sc-t">Put the flap to work as a drawing board</p>
+                <div class="bp-sc-cols"><p>Unfolded, the large panel becomes a makeshift surface, so architecture students can make quick sketches on the go.</p><p><b>Inspired by</b> portable desks and fold-out chairs that change from one function to another.</p></div>
+              </article>
+              <article role="tabpanel" id="sc-6" aria-labelledby="sct-6" hidden>
+                <figure class="zoom"><img src="images/backpack/sketch-eliminate.jpg" width="1500" height="1109" alt="Eliminate sketch: one bag that expands from 25 to 40 litres with buckle straps and a magnetic closure" loading="lazy"></figure>
+                <p class="bp-sc-t">Eliminate the second bag</p>
+                <div class="bp-sc-cols"><p>Larger storage goes straight into the flaps, with slots for laptops, sketchbooks and drawing tools. The sketch expands from 25 to 40 litres.</p><p><b>Inspired by</b> the ear itself: simple, yet highly functional.</p></div>
+              </article>
+              <article role="tabpanel" id="sc-7" aria-labelledby="sct-7" hidden>
+                <figure class="zoom"><img src="images/backpack/sketch-rearrange.jpg" width="1500" height="1077" alt="Rearrange sketch: a front-opening backpack with sketchbooks and a laptop rising out, and two tool pouches pulled from the side" loading="lazy"></figure>
+                <p class="bp-sc-t">Rearrange the opening</p>
+                <div class="bp-sc-cols"><p>The large front flaps become the main way in, so A3 sketchbooks and models are easier to reach than from the top.</p><p><b>Inspired by</b> messenger bags and duffels that open wide from the side or front.</p></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Final ================= -->
+        <section class="pj-sec" id="final" aria-labelledby="h-final">
+          <h2 class="pj-h" id="h-final">Final bag</h2>
+          <p class="pj-big">Ears in front, a desk on top, <em class="bp-em">and tools that slide out.</em></p>
+          <p class="bp-lead">The final concept brings together the front flaps and pull-out pouches from Rearrange and the fold-out top from Put to another use. Drag to go from sketch to render.</p>
+
+          <div class="bp-cmp" data-bp-cmp style="--x:50%">
+            <img src="images/backpack/compare-render.jpg" width="1426" height="1080" alt="Render of the final backpack in tan canvas, with a laptop and sketchbooks on top and two pouches pulled out" loading="lazy">
+            <img class="top" src="images/backpack/compare-sketch.jpg" width="1426" height="1080" alt="The original ink and marker sketch of the same bag" loading="lazy">
+            <i aria-hidden="true"></i>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare the sketch and the render">
+          </div>
+
+          <h3 class="pj-h3">What it does</h3>
+          <p>Choose a feature to find it on the bag.</p>
+          <div class="bp-hot" data-bp-hot>
+            <div class="bp-hot-img">
+              <img src="images/backpack/three-views.jpg" width="1884" height="1080" alt="Three views of the tan backpack: front with ear-like flaps, back with the top panel raised, and back with padded straps and mesh" loading="lazy">
+            </div>
+            <ol>
+              <li><button type="button" aria-pressed="true" data-x="54.5" data-y="26"><b>Fold-out table top</b><span>A flat surface for outdoor work or study.</span></button></li>
+              <li><button type="button" aria-pressed="false" data-x="46" data-y="50"><b>Mesh structure</b><span>Ventilation for comfort during long hours.</span></button></li>
+              <li><button type="button" aria-pressed="false" data-x="16.4" data-y="36"><b>Padded compartments</b><span>Dedicated protection for electronic devices.</span></button></li>
+              <li><button type="button" aria-pressed="false" data-x="85.8" data-y="53"><b>Ergonomic straps</b><span>Less strain when it is worn for long hours.</span></button></li>
+              <li><button type="button" aria-pressed="false" data-x="75" data-y="57"><b>Easy-access pouches</b><span>Pens and small tools slide out from the side.</span></button></li>
+            </ol>
+          </div>
+
+          <h3 class="pj-h3">Three colourways</h3>
+          <div class="bp-col" data-bp-col data-c="tan">
+            <div class="bp-col-stage">
+              <img class="c-tan" src="images/backpack/bag-tan.webp" width="1305" height="985" alt="The backpack in tan canvas" loading="lazy">
+              <img class="c-charcoal" src="images/backpack/bag-charcoal.webp" width="1305" height="985" alt="The backpack in charcoal" loading="lazy">
+              <img class="c-violet" src="images/backpack/bag-violet.webp" width="1305" height="985" alt="The backpack in violet, teal and lime" loading="lazy">
+            </div>
+            <div class="bp-seg" role="group" aria-label="Colourway">
+              <button type="button" aria-pressed="true" data-c="tan"><i style="background:#A9763A" aria-hidden="true"></i>Tan</button>
+              <button type="button" aria-pressed="false" data-c="charcoal"><i style="background:#4C4C4E" aria-hidden="true"></i>Charcoal</button>
+              <button type="button" aria-pressed="false" data-c="violet"><i style="background:linear-gradient(135deg,#8B4FC4 50%,#25B59B 50%)" aria-hidden="true"></i>Violet</button>
+            </div>
+          </div>
+
+          <h3 class="pj-h3">On campus</h3>
+          <figure class="pj-fig zoom"><img src="images/backpack/campus.jpg" width="1884" height="1080" alt="Concept image: a student on a tree-lined campus path wearing the tan backpack" loading="lazy"></figure>
+          <figure class="pj-fig zoom"><img src="images/backpack/group.jpg" width="1884" height="1080" alt="Concept image: five students walk together with the backpack in green, grey, blue, maroon and tan" loading="lazy"><figcaption>Concept images of the proposed bag.</figcaption></figure>
+        </section>
+
+        <!-- ================= Next ================= -->
+        <section class="pj-sec" id="next" aria-labelledby="h-next">
+          <h2 class="pj-h" id="h-next">What’s next</h2>
+          <p class="pj-big">The concept answers the survey. <em class="bp-em">Next, it has to carry real weight.</em></p>
+          <ol class="bp-obj">
+            <li><b>Prototype</b><span>Make a full-size bag, and check that the compartments don’t make it bulky.</span></li>
+            <li><b>Test</b><span>Load it with real tools, and test comfort, capacity and usability with students.</span></li>
+            <li><b>Refine</b><span>Feed what happens in daily use back into the next version.</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <section class="section pj-next">
+      <a class="pj-next-card" href="miniso.html">
+        <span class="small">Next project</span>
+        <span class="pj-next-title">Reimagining MINISO <span aria-hidden="true">→</span></span>
+        <img src="images/miniso/card.jpg" width="1000" height="750" alt="" loading="lazy">
+      </a>
+      <div class="pj-next-top"><a class="pj-allwork" href="index.html#work">Go back to all projects<span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="section footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand">Rouf Ahmed</span>
+        <p>A product cum experience designer from India who makes complicated things simple.</p>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Index</p>
+        <a class="btn-text" href="index.html#work">Work</a>
+        <a class="btn-text" href="index.html#profile">Profile</a>
+        <a class="btn-text" href="index.html#experience">Experience</a>
+      </div>
+      <div class="footer-col">
+        <p class="strong">Contact</p>
+        <button class="btn-text" type="button" data-copy="rouf.work04@gmail.com"><span class="swap"><span class="before">rouf.work04@gmail.com</span><span class="after" aria-live="polite">Email copied ✓</span></span></button>
+        <a class="btn-text" href="https://www.linkedin.com/in/roufahmed/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-text" href="https://www.behance.net/roufahmed2" target="_blank" rel="noopener">Behance</a>
+        <a class="btn-text" href="https://drive.google.com/file/d/1zDSdz2PlfT1r32KTzUBUhzSn94oXMGzk/view?usp=sharing" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="small">© 2026 Rouf Ahmed</span>
+      <span class="dot">·</span>
+      <span class="btn-text">Design with love!</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <script src="assets/project.js"></script>
+  <script src="assets/backpack-redesign.js"></script>
+</body>
+</html>
