@@ -1,5 +1,5 @@
 /* =====================================================================
-   Warli Shapeshaala case study: page-only interactions.
+   Warli Shape-Shala case study: page-only interactions.
    Every piece is manual (nothing moves by itself, apart from the question
    timer once a player starts a question), works with a mouse, touch and
    the keyboard, and respects reduced motion.

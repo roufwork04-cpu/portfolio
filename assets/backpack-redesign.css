@@ -87,6 +87,8 @@ body.bp main:focus { outline: none; }
 .bp-dim.is-v::before { left: -4px; top: -5px; } .bp-dim.is-v::after { left: -4px; bottom: -5px; }
 .bp-dim.is-h { left: 1%; bottom: -1.5%; width: 41%; height: 2px; }
 .bp-dim.is-h::before { left: -5px; top: -4px; } .bp-dim.is-h::after { right: -5px; top: -4px; }
+.bp-cover-img { position: absolute; inset: 0; height: 100%; }
+.bp-cover:has(.bp-cover-img) > :not(.bp-cover-img) { visibility: hidden; }
 
 /* ---------- Overview ---------- */
 .bp-duo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 32px; }
@@ -339,7 +341,7 @@ body.bp main:focus { outline: none; }
 
 /* ---------- Phone ---------- */
 @media (max-width: 809.98px) {
-  .bp-cover { aspect-ratio: 4 / 5; }
+  .bp-cover:not(:has(.bp-cover-img)) { aspect-ratio: 4 / 5; }
   .bp-cover-word { left: 7%; top: 7%; }
   .bp-cover-word p { font-size: clamp(46px, 15.5vw, 92px); }
   .bp-cover-word span { margin-top: 12px; font-size: var(--t-lg); }

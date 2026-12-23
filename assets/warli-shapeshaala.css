@@ -1,5 +1,5 @@
 /* =====================================================================
-   Warli Shapeshaala case study: a page-only skin on project.css.
+   Warli Shape-Shala case study: a page-only skin on project.css.
    Everything is scoped to body.wl, and new pieces use wl- class names,
    so nothing here touches the home page or the other case studies.
    Page skin: a Warli wall. Red ochre earth (#9E2B25) with chalk-white line
@@ -98,6 +98,8 @@ body.wl main:focus { outline: none; }
 .wl-cover-shapes .t, .wl-tally .t { clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
 .wl-cover-shapes .s { transform: scale(.85); }
 .wl-cover-shapes .l, .wl-tally .l { height: 3px; width: 20px; border-radius: 2px; }
+.wl-cover-img { position: absolute; inset: 0; height: 100%; }
+.wl-cover:has(.wl-cover-img) > :not(.wl-cover-img) { display: none; }
 
 /* ---------- Overview ---------- */
 .wl-paper { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; margin: 36px 0 0; padding: 22px 24px; border-radius: var(--r-lg); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
@@ -390,7 +392,8 @@ body.wl main:focus { outline: none; }
 
 /* ---------- Phone ---------- */
 @media (max-width: 809.98px) {
-  .wl-cover { aspect-ratio: 4 / 5; border-radius: var(--r-xl); }
+  .wl-cover { border-radius: var(--r-xl); }
+  .wl-cover:not(:has(.wl-cover-img)) { aspect-ratio: 4 / 5; }
   .wl-ring { top: 33%; left: 50%; height: auto; width: 72%; }
   .wl-cover { align-items: end; padding-bottom: 11%; }
   .wl-cover-word { gap: 10px; }
