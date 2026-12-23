@@ -17,9 +17,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/project.css">
   <link rel="stylesheet" href="assets/flowers-without-waste.css">
+  <!-- Fetches a page of this site when a link to it is hovered or pressed, so it opens faster -->
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="pj fw nav-top one-page" style="--pj: #A00048; --pj-ink: #7A0038; --pj-soft: #FFF0BF;">
 
@@ -57,11 +60,12 @@
           <p>Flowers without Waste</p>
         </div>
         <i class="b1" aria-hidden="true"></i><i class="b2" aria-hidden="true"></i>
-        <img class="p1" src="images/flowers-without-waste/crates.jpg" width="1100" height="1461" alt="">
+        <img class="p1" data-src="images/flowers-without-waste/crates.jpg" width="1100" height="1461" alt="">
         <i class="b3" aria-hidden="true"></i><i class="b4" aria-hidden="true"></i><i class="b5" aria-hidden="true"></i>
-        <img class="p2" src="images/flowers-without-waste/marigold-crate.jpg" width="351" height="471" alt="">
+        <img class="p2" data-src="images/flowers-without-waste/marigold-crate.jpg" width="351" height="471" alt="">
         <!-- Replaces the colour-block cover above; if the file is missing, the colour blocks show instead -->
-        <img class="fw-cover-img" fetchpriority="high" src="images/flowers-without-waste/cover.jpg" width="1920" height="1080" alt="" onerror="this.remove()">
+        <!-- The images of the hidden cover above use data-src, so they download only if this file is missing -->
+        <img class="fw-cover-img" fetchpriority="high" src="images/flowers-without-waste/cover.jpg" width="1920" height="1080" alt="" onerror="this.parentNode.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.dataset.src});this.remove()">
       </figure>
 
       <dl class="pj-meta">

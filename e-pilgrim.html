@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/project.css">
   <link rel="stylesheet" href="assets/e-pilgrim.css">
+  <!-- Fetches a page of this site when a link to it is hovered or pressed, so it opens faster -->
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="pj ep nav-top one-page" style="--pj: #56602F; --pj-ink: #39411F; --pj-soft: #ECE6D6;">
 
@@ -254,7 +256,7 @@
           <div class="ep-empathy">
             <div class="ep-emp-q"><p class="ep-emp-k">Says</p><ul><li>“I wish I could visit again.”</li><li>“I wish I could pray with others like before.”</li><li>“I don’t want to trouble my children.”</li></ul></div>
             <div class="ep-emp-q"><p class="ep-emp-k">Thinks</p><ul><li>“My faith gives me peace.”</li><li>The temple is far, the body is tired.</li></ul></div>
-            <div class="ep-emp-c" aria-hidden="true"><img src="images/e-pilgrim/persona-shanta.jpg" width="500" height="500" alt=""></div>
+            <div class="ep-emp-c" aria-hidden="true"><img src="images/e-pilgrim/persona-shanta.jpg" width="500" height="500" alt="" loading="lazy"></div>
             <div class="ep-emp-q"><p class="ep-emp-k">Does</p><ul><li>Watches bhajans on TV or phone</li><li>Prays at home</li></ul></div>
             <div class="ep-emp-q"><p class="ep-emp-k">Feels</p><ul class="ep-tags"><li>Nostalgic</li><li>Dependent</li><li>Spiritually unfulfilled</li><li>Emotionally isolated</li><li>Hopeful</li></ul></div>
           </div>
@@ -642,7 +644,7 @@
               <li role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ep-phone-panel" data-img="s17-live-cover" data-alt="Live darshan of the Dhoop aarti at Sai Mandir, 412 devotees watching" data-note="Live, with the number of devotees watching together. Large controls, and a prayer offering in one tap."><span>13</span>Join the darshan</button></li>
             </ol>
             <div class="ep-phone-stage" id="ep-phone-panel" role="tabpanel">
-              <div class="ep-device"><img src="images/e-pilgrim/s01-splash.webp" width="390" height="844" alt="Splash screen in deep olive: the pilgrim logo and the line Darshan from home, made simple"></div>
+              <div class="ep-device"><img src="images/e-pilgrim/s01-splash.webp" width="390" height="844" alt="Splash screen in deep olive: the pilgrim logo and the line Darshan from home, made simple" loading="lazy"></div>
               <div class="ep-phone-side">
                 <p class="ep-phone-n"><b>01</b> / 13</p>
                 <p class="ep-phone-note" aria-live="polite">One promise on the first screen, in large cream type on deep olive. Nothing to tap until it’s ready.</p>

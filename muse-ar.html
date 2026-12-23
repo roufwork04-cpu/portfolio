@@ -19,6 +19,8 @@
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/project.css">
+  <!-- Fetches a page of this site when a link to it is hovered or pressed, so it opens faster -->
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="pj nav-top one-page" style="--pj: #18C0C1; --pj-ink: #0B5E5F; --pj-soft: #E3F6F6;">
 
@@ -699,7 +701,7 @@
           <p>The finished space for the Department of MCD: framed student work behind rope barriers, 3D pieces on lit plinths, and plants to soften the room.</p>
           <div class="pj-viewer" id="viewer">
             <div class="pj-viewer-stage">
-              <img src="images/muse/gallery-entry.jpg" width="1600" height="948" alt="Entrance wall of the gallery, Department of MCD" data-cap="The entrance, Department of MCD">
+              <img src="images/muse/gallery-entry.jpg" width="1600" height="948" alt="Entrance wall of the gallery, Department of MCD" data-cap="The entrance, Department of MCD" loading="lazy">
               <img src="images/muse/gallery-6.jpg" width="1600" height="901" alt="Wide view of the circular gallery" data-cap="The full room" loading="lazy">
               <img src="images/muse/gallery-1.jpg" width="1600" height="901" alt="Two framed paintings" data-cap="Wall works" loading="lazy">
               <img src="images/muse/gallery-2.jpg" width="1600" height="901" alt="Three framed illustrations" data-cap="Wall works" loading="lazy">
